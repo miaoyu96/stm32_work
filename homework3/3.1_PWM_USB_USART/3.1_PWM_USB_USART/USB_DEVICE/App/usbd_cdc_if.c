@@ -33,9 +33,9 @@
 /* Private variables ---------------------------------------------------------*/
 uint8_t usb_rx_copy[64];             //接收的副本
 uint8_t usb_tx_copy[64];             //发送的副本
-static volatile uint32_t usb_rx_pending = 0U; 
-static volatile uint32_t usb_rx_len = 0U; 
-static volatile uint32_t usb_error_count = 0U; 
+volatile uint32_t usb_rx_pending = 0U; 
+volatile uint32_t usb_rx_len = 0U; 
+volatile uint32_t usb_error_count = 0U; 
 /* USER CODE END PV */
 
 /** @addtogroup STM32_USB_OTG_DEVICE_LIBRARY

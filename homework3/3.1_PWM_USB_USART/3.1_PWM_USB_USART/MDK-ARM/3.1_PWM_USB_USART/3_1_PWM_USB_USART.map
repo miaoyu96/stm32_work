@@ -55,9 +55,11 @@ Section Cross References
     main.o(.text.main) refers to main.o(.bss.huart1) for huart1
     main.o(.text.main) refers to main.o(.bss.usart_rx_buf) for usart_rx_buf
     main.o(.text.main) refers to stm32f1xx_hal_uart.o(.text.HAL_UART_Receive_DMA) for HAL_UART_Receive_DMA
-    main.o(.text.main) refers to main.o(.bss.CDC_RX_buf_len) for CDC_RX_buf_len
+    main.o(.text.main) refers to usbd_cdc_if.o(.bss.usb_rx_pending) for usb_rx_pending
+    main.o(.text.main) refers to stm32f1xx_hal_gpio.o(.text.HAL_GPIO_TogglePin) for HAL_GPIO_TogglePin
+    main.o(.text.main) refers to usbd_cdc_if.o(.bss.usb_rx_len) for usb_rx_len
     main.o(.text.main) refers to usbd_cdc_if.o(.bss.usb_rx_copy) for usb_rx_copy
-    main.o(.text.main) refers to crcs.o(.text.CRC08_Verify) for CRC08_Verify
+    main.o(.text.main) refers to crcs.o(.text.CRC08_Calculate) for CRC08_Calculate
     main.o(.text.main) refers to main.o(.bss.servo_angle) for servo_angle
     main.o(.text.main) refers to main.o(.text.Angle_to_CCR) for Angle_to_CCR
     main.o(.text.main) refers to usbd_cdc_if.o(.text.CDC_Transmit_FS) for CDC_Transmit_FS
@@ -70,6 +72,8 @@ Section Cross References
     main.o(.text.SystemClock_Config) refers to stm32f1xx_hal_rcc.o(.text.HAL_RCC_ClockConfig) for HAL_RCC_ClockConfig
     main.o(.text.SystemClock_Config) refers to stm32f1xx_hal_rcc_ex.o(.text.HAL_RCCEx_PeriphCLKConfig) for HAL_RCCEx_PeriphCLKConfig
     main.o(.ARM.exidx.text.SystemClock_Config) refers to main.o(.text.SystemClock_Config) for [Anonymous Symbol]
+    main.o(.text.MX_GPIO_Init) refers to stm32f1xx_hal_gpio.o(.text.HAL_GPIO_WritePin) for HAL_GPIO_WritePin
+    main.o(.text.MX_GPIO_Init) refers to stm32f1xx_hal_gpio.o(.text.HAL_GPIO_Init) for HAL_GPIO_Init
     main.o(.ARM.exidx.text.MX_GPIO_Init) refers to main.o(.text.MX_GPIO_Init) for [Anonymous Symbol]
     main.o(.text.MX_DMA_Init) refers to stm32f1xx_hal_cortex.o(.text.HAL_NVIC_SetPriority) for HAL_NVIC_SetPriority
     main.o(.text.MX_DMA_Init) refers to stm32f1xx_hal_cortex.o(.text.HAL_NVIC_EnableIRQ) for HAL_NVIC_EnableIRQ
@@ -88,9 +92,10 @@ Section Cross References
     main.o(.text.MX_USART1_UART_Init) refers to main.o(.text.Error_Handler) for Error_Handler
     main.o(.ARM.exidx.text.MX_USART1_UART_Init) refers to main.o(.text.MX_USART1_UART_Init) for [Anonymous Symbol]
     main.o(.ARM.exidx.text.Error_Handler) refers to main.o(.text.Error_Handler) for [Anonymous Symbol]
+    main.o(.text.HAL_UART_RxCpltCallback) refers to main.o(.bss.usart_rx_buf) for usart_rx_buf
+    main.o(.text.HAL_UART_RxCpltCallback) refers to crcs.o(.text.CRC08_Calculate) for CRC08_Calculate
     main.o(.text.HAL_UART_RxCpltCallback) refers to main.o(.bss.rx_done) for rx_done
     main.o(.text.HAL_UART_RxCpltCallback) refers to main.o(.bss.huart1) for huart1
-    main.o(.text.HAL_UART_RxCpltCallback) refers to main.o(.bss.usart_rx_buf) for usart_rx_buf
     main.o(.text.HAL_UART_RxCpltCallback) refers to stm32f1xx_hal_uart.o(.text.HAL_UART_Receive_DMA) for HAL_UART_Receive_DMA
     main.o(.ARM.exidx.text.HAL_UART_RxCpltCallback) refers to main.o(.text.HAL_UART_RxCpltCallback) for [Anonymous Symbol]
     stm32f1xx_it.o(.ARM.exidx.text.NMI_Handler) refers to stm32f1xx_it.o(.text.NMI_Handler) for [Anonymous Symbol]
@@ -1432,6 +1437,7 @@ Removing Unused input sections from the image.
 
     Removing crcs.o(.text), (0 bytes).
     Removing crcs.o(.ARM.exidx.text.CRC08_Calculate), (8 bytes).
+    Removing crcs.o(.text.CRC08_Verify), (66 bytes).
     Removing crcs.o(.ARM.exidx.text.CRC08_Verify), (8 bytes).
     Removing crcs.o(.text.CRC08_Append), (60 bytes).
     Removing crcs.o(.ARM.exidx.text.CRC08_Append), (8 bytes).
@@ -1457,7 +1463,6 @@ Removing Unused input sections from the image.
     Removing main.o(.ARM.exidx.text.Error_Handler), (8 bytes).
     Removing main.o(.ARM.exidx.text.HAL_UART_RxCpltCallback), (8 bytes).
     Removing main.o(.bss.tx_done), (1 bytes).
-    Removing main.o(.bss.USB_RX_buf), (3 bytes).
     Removing main.o(.ARM.use_no_argv), (4 bytes).
     Removing stm32f1xx_it.o(.text), (0 bytes).
     Removing stm32f1xx_it.o(.ARM.exidx.text.NMI_Handler), (8 bytes).
@@ -1682,9 +1687,7 @@ Removing Unused input sections from the image.
     Removing stm32f1xx_hal_gpio.o(.ARM.exidx.text.HAL_GPIO_DeInit), (8 bytes).
     Removing stm32f1xx_hal_gpio.o(.text.HAL_GPIO_ReadPin), (46 bytes).
     Removing stm32f1xx_hal_gpio.o(.ARM.exidx.text.HAL_GPIO_ReadPin), (8 bytes).
-    Removing stm32f1xx_hal_gpio.o(.text.HAL_GPIO_WritePin), (46 bytes).
     Removing stm32f1xx_hal_gpio.o(.ARM.exidx.text.HAL_GPIO_WritePin), (8 bytes).
-    Removing stm32f1xx_hal_gpio.o(.text.HAL_GPIO_TogglePin), (38 bytes).
     Removing stm32f1xx_hal_gpio.o(.ARM.exidx.text.HAL_GPIO_TogglePin), (8 bytes).
     Removing stm32f1xx_hal_gpio.o(.text.HAL_GPIO_LockPin), (86 bytes).
     Removing stm32f1xx_hal_gpio.o(.ARM.exidx.text.HAL_GPIO_LockPin), (8 bytes).
@@ -2428,7 +2431,7 @@ Removing Unused input sections from the image.
     Removing usbd_cdc.o(.ARM.exidx.text.USBD_CDC_TransmitPacket), (8 bytes).
     Removing usbd_cdc.o(.ARM.exidx.text.USBD_CDC_ReceivePacket), (8 bytes).
 
-997 unused section(s) (total 54354 bytes) removed from the image.
+995 unused section(s) (total 54333 bytes) removed from the image.
 
 ==============================================================================
 
@@ -2596,285 +2599,280 @@ Image Symbol Table
     [Anonymous Symbol]                       0x080004e4   Section        0  usbd_cdc_if.o(.text.CDC_Receive_FS)
     [Anonymous Symbol]                       0x08000580   Section        0  usbd_cdc_if.o(.text.CDC_Transmit_FS)
     [Anonymous Symbol]                       0x080005e0   Section        0  crcs.o(.text.CRC08_Calculate)
-    [Anonymous Symbol]                       0x08000620   Section        0  crcs.o(.text.CRC08_Verify)
-    [Anonymous Symbol]                       0x08000664   Section        0  stm32f1xx_it.o(.text.DMA1_Channel5_IRQHandler)
-    DMA_SetConfig                            0x08000675   Thumb Code    80  stm32f1xx_hal_dma.o(.text.DMA_SetConfig)
-    [Anonymous Symbol]                       0x08000674   Section        0  stm32f1xx_hal_dma.o(.text.DMA_SetConfig)
-    [Anonymous Symbol]                       0x080006c4   Section        0  stm32f1xx_it.o(.text.DebugMon_Handler)
-    [Anonymous Symbol]                       0x080006c8   Section        0  main.o(.text.Error_Handler)
-    Get_SerialNum                            0x080006d9   Thumb Code    92  usbd_desc.o(.text.Get_SerialNum)
-    [Anonymous Symbol]                       0x080006d8   Section        0  usbd_desc.o(.text.Get_SerialNum)
-    [Anonymous Symbol]                       0x08000734   Section        0  stm32f1xx_hal_dma.o(.text.HAL_DMA_Abort)
-    [Anonymous Symbol]                       0x080007b0   Section        0  stm32f1xx_hal_dma.o(.text.HAL_DMA_Abort_IT)
-    [Anonymous Symbol]                       0x080008cc   Section        0  stm32f1xx_hal_dma.o(.text.HAL_DMA_IRQHandler)
-    [Anonymous Symbol]                       0x08000b54   Section        0  stm32f1xx_hal_dma.o(.text.HAL_DMA_Init)
-    [Anonymous Symbol]                       0x08000c04   Section        0  stm32f1xx_hal_dma.o(.text.HAL_DMA_Start_IT)
-    [Anonymous Symbol]                       0x08000cd0   Section        0  stm32f1xx_hal_gpio.o(.text.HAL_GPIO_Init)
-    [Anonymous Symbol]                       0x08000ff0   Section        0  stm32f1xx_hal.o(.text.HAL_GetTick)
-    [Anonymous Symbol]                       0x08000ffc   Section        0  stm32f1xx_hal.o(.text.HAL_IncTick)
-    [Anonymous Symbol]                       0x08001018   Section        0  stm32f1xx_hal.o(.text.HAL_Init)
-    [Anonymous Symbol]                       0x08001040   Section        0  stm32f1xx_hal.o(.text.HAL_InitTick)
-    [Anonymous Symbol]                       0x080010b0   Section        0  stm32f1xx_hal_msp.o(.text.HAL_MspInit)
-    [Anonymous Symbol]                       0x08001114   Section        0  stm32f1xx_hal_cortex.o(.text.HAL_NVIC_EnableIRQ)
-    [Anonymous Symbol]                       0x08001128   Section        0  stm32f1xx_hal_cortex.o(.text.HAL_NVIC_SetPriority)
-    [Anonymous Symbol]                       0x0800115c   Section        0  stm32f1xx_hal_cortex.o(.text.HAL_NVIC_SetPriorityGrouping)
-    [Anonymous Symbol]                       0x0800116c   Section        0  stm32f1xx_hal_pcd_ex.o(.text.HAL_PCDEx_PMAConfig)
-    [Anonymous Symbol]                       0x080011e8   Section        0  usbd_conf.o(.text.HAL_PCDEx_SetConnectionState)
-    [Anonymous Symbol]                       0x08001204   Section        0  usbd_conf.o(.text.HAL_PCD_DataInStageCallback)
-    [Anonymous Symbol]                       0x0800122c   Section        0  usbd_conf.o(.text.HAL_PCD_DataOutStageCallback)
-    [Anonymous Symbol]                       0x08001254   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Close)
-    [Anonymous Symbol]                       0x080012fc   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_ClrStall)
-    HAL_PCD_EP_DB_Receive                    0x080013c5   Thumb Code   508  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_DB_Receive)
-    [Anonymous Symbol]                       0x080013c4   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_DB_Receive)
-    HAL_PCD_EP_DB_Transmit                   0x080015c1   Thumb Code  1868  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_DB_Transmit)
-    [Anonymous Symbol]                       0x080015c0   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_DB_Transmit)
-    [Anonymous Symbol]                       0x08001d0c   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_GetRxCount)
-    [Anonymous Symbol]                       0x08001d30   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Open)
-    [Anonymous Symbol]                       0x08001e0c   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Receive)
-    [Anonymous Symbol]                       0x08001e68   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_SetStall)
-    [Anonymous Symbol]                       0x08001f44   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Transmit)
-    [Anonymous Symbol]                       0x08001fac   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_IRQHandler)
-    [Anonymous Symbol]                       0x080021b0   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_Init)
-    [Anonymous Symbol]                       0x080023b4   Section        0  usbd_conf.o(.text.HAL_PCD_MspInit)
-    [Anonymous Symbol]                       0x08002404   Section        0  usbd_conf.o(.text.HAL_PCD_ResetCallback)
-    [Anonymous Symbol]                       0x0800243c   Section        0  usbd_conf.o(.text.HAL_PCD_ResumeCallback)
-    [Anonymous Symbol]                       0x08002450   Section        0  usbd_conf.o(.text.HAL_PCD_SOFCallback)
-    [Anonymous Symbol]                       0x08002464   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_SetAddress)
-    [Anonymous Symbol]                       0x080024c0   Section        0  usbd_conf.o(.text.HAL_PCD_SetupStageCallback)
-    [Anonymous Symbol]                       0x080024d8   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_Start)
-    [Anonymous Symbol]                       0x08002534   Section        0  usbd_conf.o(.text.HAL_PCD_SuspendCallback)
-    [Anonymous Symbol]                       0x08002564   Section        0  stm32f1xx_hal_rcc_ex.o(.text.HAL_RCCEx_PeriphCLKConfig)
-    [Anonymous Symbol]                       0x0800272c   Section        0  stm32f1xx_hal_rcc.o(.text.HAL_RCC_ClockConfig)
-    [Anonymous Symbol]                       0x08002984   Section        0  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetHCLKFreq)
-    [Anonymous Symbol]                       0x08002990   Section        0  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetPCLK1Freq)
-    [Anonymous Symbol]                       0x080029b4   Section        0  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetPCLK2Freq)
-    [Anonymous Symbol]                       0x080029d8   Section        0  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetSysClockFreq)
-    [Anonymous Symbol]                       0x08002a94   Section        0  stm32f1xx_hal_rcc.o(.text.HAL_RCC_OscConfig)
-    [Anonymous Symbol]                       0x08003110   Section        0  stm32f1xx_hal_cortex.o(.text.HAL_SYSTICK_Config)
-    [Anonymous Symbol]                       0x08003120   Section        0  stm32f1xx_hal_tim_ex.o(.text.HAL_TIMEx_MasterConfigSynchronization)
-    [Anonymous Symbol]                       0x080031fc   Section        0  stm32f1xx_hal_tim.o(.text.HAL_TIM_Base_Init)
-    [Anonymous Symbol]                       0x08003298   Section        0  stm32f1xx_hal_msp.o(.text.HAL_TIM_Base_MspInit)
-    [Anonymous Symbol]                       0x080032cc   Section        0  stm32f1xx_hal_tim.o(.text.HAL_TIM_ConfigClockSource)
-    [Anonymous Symbol]                       0x08003450   Section        0  stm32f1xx_hal_msp.o(.text.HAL_TIM_MspPostInit)
-    [Anonymous Symbol]                       0x080034a8   Section        0  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_ConfigChannel)
-    [Anonymous Symbol]                       0x080035ec   Section        0  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_Init)
-    [Anonymous Symbol]                       0x08003688   Section        0  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_MspInit)
-    [Anonymous Symbol]                       0x08003690   Section        0  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_Start)
-    [Anonymous Symbol]                       0x080037f0   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UARTEx_RxEventCallback)
-    [Anonymous Symbol]                       0x080037fc   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_ErrorCallback)
-    [Anonymous Symbol]                       0x08003804   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_IRQHandler)
-    [Anonymous Symbol]                       0x08003c30   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_Init)
-    [Anonymous Symbol]                       0x08003cd0   Section        0  stm32f1xx_hal_msp.o(.text.HAL_UART_MspInit)
-    [Anonymous Symbol]                       0x08003dc4   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_Receive_DMA)
-    [Anonymous Symbol]                       0x08003e1c   Section        0  main.o(.text.HAL_UART_RxCpltCallback)
-    [Anonymous Symbol]                       0x08003e5c   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_RxHalfCpltCallback)
-    [Anonymous Symbol]                       0x08003e64   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_Transmit)
-    [Anonymous Symbol]                       0x08003f94   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_TxCpltCallback)
-    [Anonymous Symbol]                       0x08003f9c   Section        0  stm32f1xx_it.o(.text.HardFault_Handler)
-    IntToUnicode                             0x08003fa1   Thumb Code   122  usbd_desc.o(.text.IntToUnicode)
-    [Anonymous Symbol]                       0x08003fa0   Section        0  usbd_desc.o(.text.IntToUnicode)
-    MX_DMA_Init                              0x0800401d   Thumb Code    56  main.o(.text.MX_DMA_Init)
-    [Anonymous Symbol]                       0x0800401c   Section        0  main.o(.text.MX_DMA_Init)
-    MX_GPIO_Init                             0x08004055   Thumb Code    66  main.o(.text.MX_GPIO_Init)
-    [Anonymous Symbol]                       0x08004054   Section        0  main.o(.text.MX_GPIO_Init)
-    MX_TIM2_Init                             0x08004099   Thumb Code   212  main.o(.text.MX_TIM2_Init)
-    [Anonymous Symbol]                       0x08004098   Section        0  main.o(.text.MX_TIM2_Init)
-    MX_USART1_UART_Init                      0x0800416d   Thumb Code    64  main.o(.text.MX_USART1_UART_Init)
-    [Anonymous Symbol]                       0x0800416c   Section        0  main.o(.text.MX_USART1_UART_Init)
-    [Anonymous Symbol]                       0x080041ac   Section        0  usb_device.o(.text.MX_USB_DEVICE_Init)
-    [Anonymous Symbol]                       0x08004224   Section        0  stm32f1xx_it.o(.text.MemManage_Handler)
-    [Anonymous Symbol]                       0x08004228   Section        0  stm32f1xx_it.o(.text.NMI_Handler)
-    NVIC_EncodePriority                      0x0800422d   Thumb Code   108  stm32f1xx_hal_cortex.o(.text.NVIC_EncodePriority)
-    [Anonymous Symbol]                       0x0800422c   Section        0  stm32f1xx_hal_cortex.o(.text.NVIC_EncodePriority)
-    PCD_EP_ISR_Handler                       0x08004299   Thumb Code  1804  stm32f1xx_hal_pcd.o(.text.PCD_EP_ISR_Handler)
-    [Anonymous Symbol]                       0x08004298   Section        0  stm32f1xx_hal_pcd.o(.text.PCD_EP_ISR_Handler)
-    [Anonymous Symbol]                       0x080049a4   Section        0  stm32f1xx_it.o(.text.PendSV_Handler)
-    RCC_Delay                                0x080049a9   Thumb Code    58  stm32f1xx_hal_rcc.o(.text.RCC_Delay)
-    [Anonymous Symbol]                       0x080049a8   Section        0  stm32f1xx_hal_rcc.o(.text.RCC_Delay)
-    [Anonymous Symbol]                       0x080049e4   Section        0  stm32f1xx_it.o(.text.SVC_Handler)
-    SysTick_Config                           0x080049e9   Thumb Code    82  stm32f1xx_hal_cortex.o(.text.SysTick_Config)
-    [Anonymous Symbol]                       0x080049e8   Section        0  stm32f1xx_hal_cortex.o(.text.SysTick_Config)
-    [Anonymous Symbol]                       0x08004a3c   Section        0  stm32f1xx_it.o(.text.SysTick_Handler)
-    [Anonymous Symbol]                       0x08004a44   Section        0  main.o(.text.SystemClock_Config)
-    [Anonymous Symbol]                       0x08004ad4   Section        0  system_stm32f1xx.o(.text.SystemInit)
-    [Anonymous Symbol]                       0x08004ad8   Section        0  stm32f1xx_hal_tim.o(.text.TIM_Base_SetConfig)
-    [Anonymous Symbol]                       0x08004be0   Section        0  stm32f1xx_hal_tim.o(.text.TIM_CCxChannelCmd)
-    [Anonymous Symbol]                       0x08004c18   Section        0  stm32f1xx_hal_tim.o(.text.TIM_ETR_SetConfig)
-    TIM_ITRx_SetConfig                       0x08004c4d   Thumb Code    42  stm32f1xx_hal_tim.o(.text.TIM_ITRx_SetConfig)
-    [Anonymous Symbol]                       0x08004c4c   Section        0  stm32f1xx_hal_tim.o(.text.TIM_ITRx_SetConfig)
-    TIM_OC1_SetConfig                        0x08004c79   Thumb Code   206  stm32f1xx_hal_tim.o(.text.TIM_OC1_SetConfig)
-    [Anonymous Symbol]                       0x08004c78   Section        0  stm32f1xx_hal_tim.o(.text.TIM_OC1_SetConfig)
-    [Anonymous Symbol]                       0x08004d48   Section        0  stm32f1xx_hal_tim.o(.text.TIM_OC2_SetConfig)
-    TIM_OC3_SetConfig                        0x08004e21   Thumb Code   214  stm32f1xx_hal_tim.o(.text.TIM_OC3_SetConfig)
-    [Anonymous Symbol]                       0x08004e20   Section        0  stm32f1xx_hal_tim.o(.text.TIM_OC3_SetConfig)
-    TIM_OC4_SetConfig                        0x08004ef9   Thumb Code   150  stm32f1xx_hal_tim.o(.text.TIM_OC4_SetConfig)
-    [Anonymous Symbol]                       0x08004ef8   Section        0  stm32f1xx_hal_tim.o(.text.TIM_OC4_SetConfig)
-    TIM_TI1_ConfigInputStage                 0x08004f91   Thumb Code    80  stm32f1xx_hal_tim.o(.text.TIM_TI1_ConfigInputStage)
-    [Anonymous Symbol]                       0x08004f90   Section        0  stm32f1xx_hal_tim.o(.text.TIM_TI1_ConfigInputStage)
-    TIM_TI2_ConfigInputStage                 0x08004fe1   Thumb Code    82  stm32f1xx_hal_tim.o(.text.TIM_TI2_ConfigInputStage)
-    [Anonymous Symbol]                       0x08004fe0   Section        0  stm32f1xx_hal_tim.o(.text.TIM_TI2_ConfigInputStage)
-    UART_DMAAbortOnError                     0x08005035   Thumb Code    32  stm32f1xx_hal_uart.o(.text.UART_DMAAbortOnError)
-    [Anonymous Symbol]                       0x08005034   Section        0  stm32f1xx_hal_uart.o(.text.UART_DMAAbortOnError)
-    UART_DMAError                            0x08005055   Thumb Code   124  stm32f1xx_hal_uart.o(.text.UART_DMAError)
-    [Anonymous Symbol]                       0x08005054   Section        0  stm32f1xx_hal_uart.o(.text.UART_DMAError)
-    UART_DMAReceiveCplt                      0x080050d1   Thumb Code   244  stm32f1xx_hal_uart.o(.text.UART_DMAReceiveCplt)
-    [Anonymous Symbol]                       0x080050d0   Section        0  stm32f1xx_hal_uart.o(.text.UART_DMAReceiveCplt)
-    UART_DMARxHalfCplt                       0x080051c5   Thumb Code    52  stm32f1xx_hal_uart.o(.text.UART_DMARxHalfCplt)
-    [Anonymous Symbol]                       0x080051c4   Section        0  stm32f1xx_hal_uart.o(.text.UART_DMARxHalfCplt)
-    UART_EndRxTransfer                       0x080051f9   Thumb Code   148  stm32f1xx_hal_uart.o(.text.UART_EndRxTransfer)
-    [Anonymous Symbol]                       0x080051f8   Section        0  stm32f1xx_hal_uart.o(.text.UART_EndRxTransfer)
-    UART_EndTransmit_IT                      0x0800528d   Thumb Code    38  stm32f1xx_hal_uart.o(.text.UART_EndTransmit_IT)
-    [Anonymous Symbol]                       0x0800528c   Section        0  stm32f1xx_hal_uart.o(.text.UART_EndTransmit_IT)
-    UART_EndTxTransfer                       0x080052b5   Thumb Code    54  stm32f1xx_hal_uart.o(.text.UART_EndTxTransfer)
-    [Anonymous Symbol]                       0x080052b4   Section        0  stm32f1xx_hal_uart.o(.text.UART_EndTxTransfer)
-    UART_Receive_IT                          0x080052ed   Thumb Code   362  stm32f1xx_hal_uart.o(.text.UART_Receive_IT)
-    [Anonymous Symbol]                       0x080052ec   Section        0  stm32f1xx_hal_uart.o(.text.UART_Receive_IT)
-    UART_SetConfig                           0x08005459   Thumb Code   186  stm32f1xx_hal_uart.o(.text.UART_SetConfig)
-    [Anonymous Symbol]                       0x08005458   Section        0  stm32f1xx_hal_uart.o(.text.UART_SetConfig)
-    [Anonymous Symbol]                       0x08005514   Section        0  stm32f1xx_hal_uart.o(.text.UART_Start_Receive_DMA)
-    UART_Transmit_IT                         0x08005621   Thumb Code   148  stm32f1xx_hal_uart.o(.text.UART_Transmit_IT)
-    [Anonymous Symbol]                       0x08005620   Section        0  stm32f1xx_hal_uart.o(.text.UART_Transmit_IT)
-    UART_WaitOnFlagUntilTimeout              0x080056b5   Thumb Code   218  stm32f1xx_hal_uart.o(.text.UART_WaitOnFlagUntilTimeout)
-    [Anonymous Symbol]                       0x080056b4   Section        0  stm32f1xx_hal_uart.o(.text.UART_WaitOnFlagUntilTimeout)
-    [Anonymous Symbol]                       0x08005790   Section        0  stm32f1xx_it.o(.text.USART1_IRQHandler)
-    USBD_CDC_DataIn                          0x080057a1   Thumb Code   158  usbd_cdc.o(.text.USBD_CDC_DataIn)
-    [Anonymous Symbol]                       0x080057a0   Section        0  usbd_cdc.o(.text.USBD_CDC_DataIn)
-    USBD_CDC_DataOut                         0x08005841   Thumb Code    88  usbd_cdc.o(.text.USBD_CDC_DataOut)
-    [Anonymous Symbol]                       0x08005840   Section        0  usbd_cdc.o(.text.USBD_CDC_DataOut)
-    USBD_CDC_DeInit                          0x08005899   Thumb Code   110  usbd_cdc.o(.text.USBD_CDC_DeInit)
-    [Anonymous Symbol]                       0x08005898   Section        0  usbd_cdc.o(.text.USBD_CDC_DeInit)
-    USBD_CDC_EP0_RxReady                     0x08005909   Thumb Code    72  usbd_cdc.o(.text.USBD_CDC_EP0_RxReady)
-    [Anonymous Symbol]                       0x08005908   Section        0  usbd_cdc.o(.text.USBD_CDC_EP0_RxReady)
-    [Anonymous Symbol]                       0x08005950   Section        0  usbd_cdc.o(.text.USBD_CDC_GetDeviceQualifierDescriptor)
-    USBD_CDC_GetFSCfgDesc                    0x08005969   Thumb Code    22  usbd_cdc.o(.text.USBD_CDC_GetFSCfgDesc)
-    [Anonymous Symbol]                       0x08005968   Section        0  usbd_cdc.o(.text.USBD_CDC_GetFSCfgDesc)
-    USBD_CDC_GetHSCfgDesc                    0x08005981   Thumb Code    22  usbd_cdc.o(.text.USBD_CDC_GetHSCfgDesc)
-    [Anonymous Symbol]                       0x08005980   Section        0  usbd_cdc.o(.text.USBD_CDC_GetHSCfgDesc)
-    USBD_CDC_GetOtherSpeedCfgDesc            0x08005999   Thumb Code    22  usbd_cdc.o(.text.USBD_CDC_GetOtherSpeedCfgDesc)
-    [Anonymous Symbol]                       0x08005998   Section        0  usbd_cdc.o(.text.USBD_CDC_GetOtherSpeedCfgDesc)
-    USBD_CDC_Init                            0x080059b1   Thumb Code   252  usbd_cdc.o(.text.USBD_CDC_Init)
-    [Anonymous Symbol]                       0x080059b0   Section        0  usbd_cdc.o(.text.USBD_CDC_Init)
-    [Anonymous Symbol]                       0x08005aac   Section        0  usbd_cdc.o(.text.USBD_CDC_ReceivePacket)
-    [Anonymous Symbol]                       0x08005b0c   Section        0  usbd_cdc.o(.text.USBD_CDC_RegisterInterface)
-    [Anonymous Symbol]                       0x08005b38   Section        0  usbd_cdc.o(.text.USBD_CDC_SetRxBuffer)
-    [Anonymous Symbol]                       0x08005b54   Section        0  usbd_cdc.o(.text.USBD_CDC_SetTxBuffer)
-    USBD_CDC_Setup                           0x08005b81   Thumb Code   350  usbd_cdc.o(.text.USBD_CDC_Setup)
-    [Anonymous Symbol]                       0x08005b80   Section        0  usbd_cdc.o(.text.USBD_CDC_Setup)
-    [Anonymous Symbol]                       0x08005ce0   Section        0  usbd_cdc.o(.text.USBD_CDC_TransmitPacket)
-    [Anonymous Symbol]                       0x08005d48   Section        0  usbd_core.o(.text.USBD_ClrClassConfig)
-    USBD_ClrFeature                          0x08005d69   Thumb Code    64  usbd_ctlreq.o(.text.USBD_ClrFeature)
-    [Anonymous Symbol]                       0x08005d68   Section        0  usbd_ctlreq.o(.text.USBD_ClrFeature)
-    [Anonymous Symbol]                       0x08005da8   Section        0  usbd_ioreq.o(.text.USBD_CtlContinueRx)
-    [Anonymous Symbol]                       0x08005dcc   Section        0  usbd_ioreq.o(.text.USBD_CtlContinueSendData)
-    [Anonymous Symbol]                       0x08005df0   Section        0  usbd_ctlreq.o(.text.USBD_CtlError)
-    [Anonymous Symbol]                       0x08005e0c   Section        0  usbd_ioreq.o(.text.USBD_CtlPrepareRx)
-    [Anonymous Symbol]                       0x08005e4c   Section        0  usbd_ioreq.o(.text.USBD_CtlReceiveStatus)
-    [Anonymous Symbol]                       0x08005e70   Section        0  usbd_ioreq.o(.text.USBD_CtlSendData)
-    [Anonymous Symbol]                       0x08005eac   Section        0  usbd_ioreq.o(.text.USBD_CtlSendStatus)
-    [Anonymous Symbol]                       0x08005ed0   Section        0  usbd_desc.o(.text.USBD_FS_ConfigStrDescriptor)
-    [Anonymous Symbol]                       0x08005f20   Section        0  usbd_desc.o(.text.USBD_FS_DeviceDescriptor)
-    [Anonymous Symbol]                       0x08005f3c   Section        0  usbd_desc.o(.text.USBD_FS_InterfaceStrDescriptor)
-    [Anonymous Symbol]                       0x08005f8c   Section        0  usbd_desc.o(.text.USBD_FS_LangIDStrDescriptor)
-    [Anonymous Symbol]                       0x08005fa8   Section        0  usbd_desc.o(.text.USBD_FS_ManufacturerStrDescriptor)
-    [Anonymous Symbol]                       0x08005fd0   Section        0  usbd_desc.o(.text.USBD_FS_ProductStrDescriptor)
-    [Anonymous Symbol]                       0x08006020   Section        0  usbd_desc.o(.text.USBD_FS_SerialStrDescriptor)
-    USBD_GetConfig                           0x08006041   Thumb Code   100  usbd_ctlreq.o(.text.USBD_GetConfig)
-    [Anonymous Symbol]                       0x08006040   Section        0  usbd_ctlreq.o(.text.USBD_GetConfig)
-    USBD_GetDescriptor                       0x080060a5   Thumb Code   726  usbd_ctlreq.o(.text.USBD_GetDescriptor)
-    [Anonymous Symbol]                       0x080060a4   Section        0  usbd_ctlreq.o(.text.USBD_GetDescriptor)
-    USBD_GetLen                              0x0800637d   Thumb Code    46  usbd_ctlreq.o(.text.USBD_GetLen)
-    [Anonymous Symbol]                       0x0800637c   Section        0  usbd_ctlreq.o(.text.USBD_GetLen)
-    USBD_GetStatus                           0x080063ad   Thumb Code    98  usbd_ctlreq.o(.text.USBD_GetStatus)
-    [Anonymous Symbol]                       0x080063ac   Section        0  usbd_ctlreq.o(.text.USBD_GetStatus)
-    [Anonymous Symbol]                       0x08006410   Section        0  usbd_ctlreq.o(.text.USBD_GetString)
-    USBD_Get_USB_Status                      0x08006495   Thumb Code    82  usbd_conf.o(.text.USBD_Get_USB_Status)
-    [Anonymous Symbol]                       0x08006494   Section        0  usbd_conf.o(.text.USBD_Get_USB_Status)
-    [Anonymous Symbol]                       0x080064e8   Section        0  usbd_core.o(.text.USBD_Init)
-    [Anonymous Symbol]                       0x0800654c   Section        0  usbd_conf.o(.text.USBD_LL_ClearStallEP)
-    [Anonymous Symbol]                       0x08006588   Section        0  usbd_conf.o(.text.USBD_LL_CloseEP)
-    [Anonymous Symbol]                       0x080065c4   Section        0  usbd_core.o(.text.USBD_LL_DataInStage)
-    [Anonymous Symbol]                       0x08006728   Section        0  usbd_core.o(.text.USBD_LL_DataOutStage)
-    [Anonymous Symbol]                       0x0800682c   Section        0  usbd_conf.o(.text.USBD_LL_GetRxDataSize)
-    [Anonymous Symbol]                       0x08006848   Section        0  usbd_conf.o(.text.USBD_LL_Init)
-    [Anonymous Symbol]                       0x080068e8   Section        0  usbd_conf.o(.text.USBD_LL_IsStallEP)
-    [Anonymous Symbol]                       0x08006944   Section        0  usbd_conf.o(.text.USBD_LL_OpenEP)
-    [Anonymous Symbol]                       0x08006990   Section        0  usbd_conf.o(.text.USBD_LL_PrepareReceive)
-    [Anonymous Symbol]                       0x080069d8   Section        0  usbd_core.o(.text.USBD_LL_Reset)
-    [Anonymous Symbol]                       0x08006a4c   Section        0  usbd_core.o(.text.USBD_LL_Resume)
-    [Anonymous Symbol]                       0x08006a70   Section        0  usbd_core.o(.text.USBD_LL_SOF)
-    [Anonymous Symbol]                       0x08006aa4   Section        0  usbd_core.o(.text.USBD_LL_SetSpeed)
-    [Anonymous Symbol]                       0x08006abc   Section        0  usbd_conf.o(.text.USBD_LL_SetUSBAddress)
-    [Anonymous Symbol]                       0x08006af8   Section        0  usbd_core.o(.text.USBD_LL_SetupStage)
-    [Anonymous Symbol]                       0x08006b7c   Section        0  usbd_conf.o(.text.USBD_LL_StallEP)
-    [Anonymous Symbol]                       0x08006bb8   Section        0  usbd_conf.o(.text.USBD_LL_Start)
-    [Anonymous Symbol]                       0x08006bec   Section        0  usbd_core.o(.text.USBD_LL_Suspend)
-    [Anonymous Symbol]                       0x08006c08   Section        0  usbd_conf.o(.text.USBD_LL_Transmit)
-    [Anonymous Symbol]                       0x08006c50   Section        0  usbd_ctlreq.o(.text.USBD_ParseSetupRequest)
-    [Anonymous Symbol]                       0x08006c94   Section        0  usbd_core.o(.text.USBD_RegisterClass)
-    [Anonymous Symbol]                       0x08006cc8   Section        0  usbd_core.o(.text.USBD_RunTestMode)
-    USBD_SetAddress                          0x08006cd5   Thumb Code   140  usbd_ctlreq.o(.text.USBD_SetAddress)
-    [Anonymous Symbol]                       0x08006cd4   Section        0  usbd_ctlreq.o(.text.USBD_SetAddress)
-    [Anonymous Symbol]                       0x08006d60   Section        0  usbd_core.o(.text.USBD_SetClassConfig)
-    USBD_SetConfig                           0x08006da1   Thumb Code   312  usbd_ctlreq.o(.text.USBD_SetConfig)
-    [Anonymous Symbol]                       0x08006da0   Section        0  usbd_ctlreq.o(.text.USBD_SetConfig)
-    USBD_SetFeature                          0x08006ed9   Thumb Code    38  usbd_ctlreq.o(.text.USBD_SetFeature)
-    [Anonymous Symbol]                       0x08006ed8   Section        0  usbd_ctlreq.o(.text.USBD_SetFeature)
-    [Anonymous Symbol]                       0x08006f00   Section        0  usbd_core.o(.text.USBD_Start)
-    [Anonymous Symbol]                       0x08006f14   Section        0  usbd_ctlreq.o(.text.USBD_StdDevReq)
-    [Anonymous Symbol]                       0x08006fd0   Section        0  usbd_ctlreq.o(.text.USBD_StdEPReq)
-    [Anonymous Symbol]                       0x08007308   Section        0  usbd_ctlreq.o(.text.USBD_StdItfReq)
-    [Anonymous Symbol]                       0x080073a0   Section        0  usbd_conf.o(.text.USBD_static_free)
-    [Anonymous Symbol]                       0x080073a8   Section        0  usbd_conf.o(.text.USBD_static_malloc)
-    [Anonymous Symbol]                       0x080073b8   Section        0  stm32f1xx_ll_usb.o(.text.USB_ActivateEndpoint)
-    [Anonymous Symbol]                       0x08007a50   Section        0  stm32f1xx_ll_usb.o(.text.USB_CoreInit)
-    [Anonymous Symbol]                       0x08007a70   Section        0  stm32f1xx_ll_usb.o(.text.USB_DeactivateEndpoint)
-    [Anonymous Symbol]                       0x08007dd0   Section        0  stm32f1xx_ll_usb.o(.text.USB_DevConnect)
-    [Anonymous Symbol]                       0x08007ddc   Section        0  stm32f1xx_ll_usb.o(.text.USB_DevDisconnect)
-    [Anonymous Symbol]                       0x08007de8   Section        0  stm32f1xx_ll_usb.o(.text.USB_DevInit)
-    [Anonymous Symbol]                       0x08007e24   Section        0  stm32f1xx_ll_usb.o(.text.USB_DisableGlobalInt)
-    [Anonymous Symbol]                       0x08007e44   Section        0  stm32f1xx_ll_usb.o(.text.USB_EP0_OutStart)
-    [Anonymous Symbol]                       0x08007e50   Section        0  stm32f1xx_ll_usb.o(.text.USB_EPClearStall)
-    [Anonymous Symbol]                       0x08007f98   Section        0  stm32f1xx_ll_usb.o(.text.USB_EPSetStall)
-    [Anonymous Symbol]                       0x08008020   Section        0  stm32f1xx_ll_usb.o(.text.USB_EPStartXfer)
-    [Anonymous Symbol]                       0x08008e38   Section        0  stm32f1xx_ll_usb.o(.text.USB_EnableGlobalInt)
-    [Anonymous Symbol]                       0x08008e58   Section        0  stm32f1xx_it.o(.text.USB_LP_CAN1_RX0_IRQHandler)
-    [Anonymous Symbol]                       0x08008e68   Section        0  stm32f1xx_ll_usb.o(.text.USB_ReadInterrupts)
-    [Anonymous Symbol]                       0x08008e7c   Section        0  stm32f1xx_ll_usb.o(.text.USB_ReadPMA)
-    [Anonymous Symbol]                       0x08008f08   Section        0  stm32f1xx_ll_usb.o(.text.USB_SetCurrentMode)
-    [Anonymous Symbol]                       0x08008f18   Section        0  stm32f1xx_ll_usb.o(.text.USB_SetDevAddress)
-    [Anonymous Symbol]                       0x08008f38   Section        0  stm32f1xx_ll_usb.o(.text.USB_WritePMA)
-    [Anonymous Symbol]                       0x08008fbc   Section        0  stm32f1xx_it.o(.text.UsageFault_Handler)
-    __NVIC_EnableIRQ                         0x08008fc1   Thumb Code    48  stm32f1xx_hal_cortex.o(.text.__NVIC_EnableIRQ)
-    [Anonymous Symbol]                       0x08008fc0   Section        0  stm32f1xx_hal_cortex.o(.text.__NVIC_EnableIRQ)
-    __NVIC_GetPriorityGrouping               0x08008ff1   Thumb Code    16  stm32f1xx_hal_cortex.o(.text.__NVIC_GetPriorityGrouping)
-    [Anonymous Symbol]                       0x08008ff0   Section        0  stm32f1xx_hal_cortex.o(.text.__NVIC_GetPriorityGrouping)
-    __NVIC_SetPriority                       0x08009001   Thumb Code    66  stm32f1xx_hal_cortex.o(.text.__NVIC_SetPriority)
-    [Anonymous Symbol]                       0x08009000   Section        0  stm32f1xx_hal_cortex.o(.text.__NVIC_SetPriority)
-    __NVIC_SetPriorityGrouping               0x08009045   Thumb Code    60  stm32f1xx_hal_cortex.o(.text.__NVIC_SetPriorityGrouping)
-    [Anonymous Symbol]                       0x08009044   Section        0  stm32f1xx_hal_cortex.o(.text.__NVIC_SetPriorityGrouping)
-    [Anonymous Symbol]                       0x08009080   Section        0  main.o(.text.main)
-    HAL_RCC_GetSysClockFreq.aPLLMULFactorTable 0x080092b4   Data          16  stm32f1xx_hal_rcc.o(.rodata.HAL_RCC_GetSysClockFreq.aPLLMULFactorTable)
-    [Anonymous Symbol]                       0x080092b4   Section        0  stm32f1xx_hal_rcc.o(.rodata.HAL_RCC_GetSysClockFreq.aPLLMULFactorTable)
-    HAL_RCC_GetSysClockFreq.aPredivFactorTable 0x080092c4   Data           2  stm32f1xx_hal_rcc.o(.rodata.HAL_RCC_GetSysClockFreq.aPredivFactorTable)
-    [Anonymous Symbol]                       0x080092c4   Section        0  stm32f1xx_hal_rcc.o(.rodata.HAL_RCC_GetSysClockFreq.aPredivFactorTable)
-    .L.str.3                                 0x080092c6   Data          14  usbd_desc.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x080092c6   Section        0  usbd_desc.o(.rodata.str1.1)
-    .L.str.2                                 0x080092d4   Data          11  usbd_desc.o(.rodata.str1.1)
-    .L.str.1                                 0x080092df   Data          19  usbd_desc.o(.rodata.str1.1)
-    .L.str                                   0x080092f2   Data          22  usbd_desc.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08000620   Section        0  stm32f1xx_it.o(.text.DMA1_Channel5_IRQHandler)
+    DMA_SetConfig                            0x08000631   Thumb Code    80  stm32f1xx_hal_dma.o(.text.DMA_SetConfig)
+    [Anonymous Symbol]                       0x08000630   Section        0  stm32f1xx_hal_dma.o(.text.DMA_SetConfig)
+    [Anonymous Symbol]                       0x08000680   Section        0  stm32f1xx_it.o(.text.DebugMon_Handler)
+    [Anonymous Symbol]                       0x08000684   Section        0  main.o(.text.Error_Handler)
+    Get_SerialNum                            0x08000695   Thumb Code    92  usbd_desc.o(.text.Get_SerialNum)
+    [Anonymous Symbol]                       0x08000694   Section        0  usbd_desc.o(.text.Get_SerialNum)
+    [Anonymous Symbol]                       0x080006f0   Section        0  stm32f1xx_hal_dma.o(.text.HAL_DMA_Abort)
+    [Anonymous Symbol]                       0x0800076c   Section        0  stm32f1xx_hal_dma.o(.text.HAL_DMA_Abort_IT)
+    [Anonymous Symbol]                       0x08000888   Section        0  stm32f1xx_hal_dma.o(.text.HAL_DMA_IRQHandler)
+    [Anonymous Symbol]                       0x08000b10   Section        0  stm32f1xx_hal_dma.o(.text.HAL_DMA_Init)
+    [Anonymous Symbol]                       0x08000bc0   Section        0  stm32f1xx_hal_dma.o(.text.HAL_DMA_Start_IT)
+    [Anonymous Symbol]                       0x08000c8c   Section        0  stm32f1xx_hal_gpio.o(.text.HAL_GPIO_Init)
+    [Anonymous Symbol]                       0x08000fac   Section        0  stm32f1xx_hal_gpio.o(.text.HAL_GPIO_TogglePin)
+    [Anonymous Symbol]                       0x08000fd4   Section        0  stm32f1xx_hal_gpio.o(.text.HAL_GPIO_WritePin)
+    [Anonymous Symbol]                       0x08001004   Section        0  stm32f1xx_hal.o(.text.HAL_GetTick)
+    [Anonymous Symbol]                       0x08001010   Section        0  stm32f1xx_hal.o(.text.HAL_IncTick)
+    [Anonymous Symbol]                       0x0800102c   Section        0  stm32f1xx_hal.o(.text.HAL_Init)
+    [Anonymous Symbol]                       0x08001054   Section        0  stm32f1xx_hal.o(.text.HAL_InitTick)
+    [Anonymous Symbol]                       0x080010c4   Section        0  stm32f1xx_hal_msp.o(.text.HAL_MspInit)
+    [Anonymous Symbol]                       0x08001128   Section        0  stm32f1xx_hal_cortex.o(.text.HAL_NVIC_EnableIRQ)
+    [Anonymous Symbol]                       0x0800113c   Section        0  stm32f1xx_hal_cortex.o(.text.HAL_NVIC_SetPriority)
+    [Anonymous Symbol]                       0x08001170   Section        0  stm32f1xx_hal_cortex.o(.text.HAL_NVIC_SetPriorityGrouping)
+    [Anonymous Symbol]                       0x08001180   Section        0  stm32f1xx_hal_pcd_ex.o(.text.HAL_PCDEx_PMAConfig)
+    [Anonymous Symbol]                       0x080011fc   Section        0  usbd_conf.o(.text.HAL_PCDEx_SetConnectionState)
+    [Anonymous Symbol]                       0x08001218   Section        0  usbd_conf.o(.text.HAL_PCD_DataInStageCallback)
+    [Anonymous Symbol]                       0x08001240   Section        0  usbd_conf.o(.text.HAL_PCD_DataOutStageCallback)
+    [Anonymous Symbol]                       0x08001268   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Close)
+    [Anonymous Symbol]                       0x08001310   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_ClrStall)
+    HAL_PCD_EP_DB_Receive                    0x080013d9   Thumb Code   508  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_DB_Receive)
+    [Anonymous Symbol]                       0x080013d8   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_DB_Receive)
+    HAL_PCD_EP_DB_Transmit                   0x080015d5   Thumb Code  1868  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_DB_Transmit)
+    [Anonymous Symbol]                       0x080015d4   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_DB_Transmit)
+    [Anonymous Symbol]                       0x08001d20   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_GetRxCount)
+    [Anonymous Symbol]                       0x08001d44   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Open)
+    [Anonymous Symbol]                       0x08001e20   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Receive)
+    [Anonymous Symbol]                       0x08001e7c   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_SetStall)
+    [Anonymous Symbol]                       0x08001f58   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Transmit)
+    [Anonymous Symbol]                       0x08001fc0   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_IRQHandler)
+    [Anonymous Symbol]                       0x080021c4   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_Init)
+    [Anonymous Symbol]                       0x080023c8   Section        0  usbd_conf.o(.text.HAL_PCD_MspInit)
+    [Anonymous Symbol]                       0x08002418   Section        0  usbd_conf.o(.text.HAL_PCD_ResetCallback)
+    [Anonymous Symbol]                       0x08002450   Section        0  usbd_conf.o(.text.HAL_PCD_ResumeCallback)
+    [Anonymous Symbol]                       0x08002464   Section        0  usbd_conf.o(.text.HAL_PCD_SOFCallback)
+    [Anonymous Symbol]                       0x08002478   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_SetAddress)
+    [Anonymous Symbol]                       0x080024d4   Section        0  usbd_conf.o(.text.HAL_PCD_SetupStageCallback)
+    [Anonymous Symbol]                       0x080024ec   Section        0  stm32f1xx_hal_pcd.o(.text.HAL_PCD_Start)
+    [Anonymous Symbol]                       0x08002548   Section        0  usbd_conf.o(.text.HAL_PCD_SuspendCallback)
+    [Anonymous Symbol]                       0x08002578   Section        0  stm32f1xx_hal_rcc_ex.o(.text.HAL_RCCEx_PeriphCLKConfig)
+    [Anonymous Symbol]                       0x08002740   Section        0  stm32f1xx_hal_rcc.o(.text.HAL_RCC_ClockConfig)
+    [Anonymous Symbol]                       0x08002998   Section        0  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetHCLKFreq)
+    [Anonymous Symbol]                       0x080029a4   Section        0  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetPCLK1Freq)
+    [Anonymous Symbol]                       0x080029c8   Section        0  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetPCLK2Freq)
+    [Anonymous Symbol]                       0x080029ec   Section        0  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetSysClockFreq)
+    [Anonymous Symbol]                       0x08002aa8   Section        0  stm32f1xx_hal_rcc.o(.text.HAL_RCC_OscConfig)
+    [Anonymous Symbol]                       0x08003124   Section        0  stm32f1xx_hal_cortex.o(.text.HAL_SYSTICK_Config)
+    [Anonymous Symbol]                       0x08003134   Section        0  stm32f1xx_hal_tim_ex.o(.text.HAL_TIMEx_MasterConfigSynchronization)
+    [Anonymous Symbol]                       0x08003210   Section        0  stm32f1xx_hal_tim.o(.text.HAL_TIM_Base_Init)
+    [Anonymous Symbol]                       0x080032ac   Section        0  stm32f1xx_hal_msp.o(.text.HAL_TIM_Base_MspInit)
+    [Anonymous Symbol]                       0x080032e0   Section        0  stm32f1xx_hal_tim.o(.text.HAL_TIM_ConfigClockSource)
+    [Anonymous Symbol]                       0x08003464   Section        0  stm32f1xx_hal_msp.o(.text.HAL_TIM_MspPostInit)
+    [Anonymous Symbol]                       0x080034bc   Section        0  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_ConfigChannel)
+    [Anonymous Symbol]                       0x08003600   Section        0  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_Init)
+    [Anonymous Symbol]                       0x0800369c   Section        0  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_MspInit)
+    [Anonymous Symbol]                       0x080036a4   Section        0  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_Start)
+    [Anonymous Symbol]                       0x08003804   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UARTEx_RxEventCallback)
+    [Anonymous Symbol]                       0x08003810   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_ErrorCallback)
+    [Anonymous Symbol]                       0x08003818   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_IRQHandler)
+    [Anonymous Symbol]                       0x08003c44   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_Init)
+    [Anonymous Symbol]                       0x08003ce4   Section        0  stm32f1xx_hal_msp.o(.text.HAL_UART_MspInit)
+    [Anonymous Symbol]                       0x08003dd8   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_Receive_DMA)
+    [Anonymous Symbol]                       0x08003e30   Section        0  main.o(.text.HAL_UART_RxCpltCallback)
+    [Anonymous Symbol]                       0x08003ea8   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_RxHalfCpltCallback)
+    [Anonymous Symbol]                       0x08003eb0   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_Transmit)
+    [Anonymous Symbol]                       0x08003fe0   Section        0  stm32f1xx_hal_uart.o(.text.HAL_UART_TxCpltCallback)
+    [Anonymous Symbol]                       0x08003fe8   Section        0  stm32f1xx_it.o(.text.HardFault_Handler)
+    IntToUnicode                             0x08003fed   Thumb Code   122  usbd_desc.o(.text.IntToUnicode)
+    [Anonymous Symbol]                       0x08003fec   Section        0  usbd_desc.o(.text.IntToUnicode)
+    MX_DMA_Init                              0x08004069   Thumb Code    56  main.o(.text.MX_DMA_Init)
+    [Anonymous Symbol]                       0x08004068   Section        0  main.o(.text.MX_DMA_Init)
+    MX_GPIO_Init                             0x080040a1   Thumb Code   156  main.o(.text.MX_GPIO_Init)
+    [Anonymous Symbol]                       0x080040a0   Section        0  main.o(.text.MX_GPIO_Init)
+    MX_TIM2_Init                             0x0800413d   Thumb Code   212  main.o(.text.MX_TIM2_Init)
+    [Anonymous Symbol]                       0x0800413c   Section        0  main.o(.text.MX_TIM2_Init)
+    MX_USART1_UART_Init                      0x08004211   Thumb Code    64  main.o(.text.MX_USART1_UART_Init)
+    [Anonymous Symbol]                       0x08004210   Section        0  main.o(.text.MX_USART1_UART_Init)
+    [Anonymous Symbol]                       0x08004250   Section        0  usb_device.o(.text.MX_USB_DEVICE_Init)
+    [Anonymous Symbol]                       0x080042c8   Section        0  stm32f1xx_it.o(.text.MemManage_Handler)
+    [Anonymous Symbol]                       0x080042cc   Section        0  stm32f1xx_it.o(.text.NMI_Handler)
+    NVIC_EncodePriority                      0x080042d1   Thumb Code   108  stm32f1xx_hal_cortex.o(.text.NVIC_EncodePriority)
+    [Anonymous Symbol]                       0x080042d0   Section        0  stm32f1xx_hal_cortex.o(.text.NVIC_EncodePriority)
+    PCD_EP_ISR_Handler                       0x0800433d   Thumb Code  1804  stm32f1xx_hal_pcd.o(.text.PCD_EP_ISR_Handler)
+    [Anonymous Symbol]                       0x0800433c   Section        0  stm32f1xx_hal_pcd.o(.text.PCD_EP_ISR_Handler)
+    [Anonymous Symbol]                       0x08004a48   Section        0  stm32f1xx_it.o(.text.PendSV_Handler)
+    RCC_Delay                                0x08004a4d   Thumb Code    58  stm32f1xx_hal_rcc.o(.text.RCC_Delay)
+    [Anonymous Symbol]                       0x08004a4c   Section        0  stm32f1xx_hal_rcc.o(.text.RCC_Delay)
+    [Anonymous Symbol]                       0x08004a88   Section        0  stm32f1xx_it.o(.text.SVC_Handler)
+    SysTick_Config                           0x08004a8d   Thumb Code    82  stm32f1xx_hal_cortex.o(.text.SysTick_Config)
+    [Anonymous Symbol]                       0x08004a8c   Section        0  stm32f1xx_hal_cortex.o(.text.SysTick_Config)
+    [Anonymous Symbol]                       0x08004ae0   Section        0  stm32f1xx_it.o(.text.SysTick_Handler)
+    [Anonymous Symbol]                       0x08004ae8   Section        0  main.o(.text.SystemClock_Config)
+    [Anonymous Symbol]                       0x08004b78   Section        0  system_stm32f1xx.o(.text.SystemInit)
+    [Anonymous Symbol]                       0x08004b7c   Section        0  stm32f1xx_hal_tim.o(.text.TIM_Base_SetConfig)
+    [Anonymous Symbol]                       0x08004c84   Section        0  stm32f1xx_hal_tim.o(.text.TIM_CCxChannelCmd)
+    [Anonymous Symbol]                       0x08004cbc   Section        0  stm32f1xx_hal_tim.o(.text.TIM_ETR_SetConfig)
+    TIM_ITRx_SetConfig                       0x08004cf1   Thumb Code    42  stm32f1xx_hal_tim.o(.text.TIM_ITRx_SetConfig)
+    [Anonymous Symbol]                       0x08004cf0   Section        0  stm32f1xx_hal_tim.o(.text.TIM_ITRx_SetConfig)
+    TIM_OC1_SetConfig                        0x08004d1d   Thumb Code   206  stm32f1xx_hal_tim.o(.text.TIM_OC1_SetConfig)
+    [Anonymous Symbol]                       0x08004d1c   Section        0  stm32f1xx_hal_tim.o(.text.TIM_OC1_SetConfig)
+    [Anonymous Symbol]                       0x08004dec   Section        0  stm32f1xx_hal_tim.o(.text.TIM_OC2_SetConfig)
+    TIM_OC3_SetConfig                        0x08004ec5   Thumb Code   214  stm32f1xx_hal_tim.o(.text.TIM_OC3_SetConfig)
+    [Anonymous Symbol]                       0x08004ec4   Section        0  stm32f1xx_hal_tim.o(.text.TIM_OC3_SetConfig)
+    TIM_OC4_SetConfig                        0x08004f9d   Thumb Code   150  stm32f1xx_hal_tim.o(.text.TIM_OC4_SetConfig)
+    [Anonymous Symbol]                       0x08004f9c   Section        0  stm32f1xx_hal_tim.o(.text.TIM_OC4_SetConfig)
+    TIM_TI1_ConfigInputStage                 0x08005035   Thumb Code    80  stm32f1xx_hal_tim.o(.text.TIM_TI1_ConfigInputStage)
+    [Anonymous Symbol]                       0x08005034   Section        0  stm32f1xx_hal_tim.o(.text.TIM_TI1_ConfigInputStage)
+    TIM_TI2_ConfigInputStage                 0x08005085   Thumb Code    82  stm32f1xx_hal_tim.o(.text.TIM_TI2_ConfigInputStage)
+    [Anonymous Symbol]                       0x08005084   Section        0  stm32f1xx_hal_tim.o(.text.TIM_TI2_ConfigInputStage)
+    UART_DMAAbortOnError                     0x080050d9   Thumb Code    32  stm32f1xx_hal_uart.o(.text.UART_DMAAbortOnError)
+    [Anonymous Symbol]                       0x080050d8   Section        0  stm32f1xx_hal_uart.o(.text.UART_DMAAbortOnError)
+    UART_DMAError                            0x080050f9   Thumb Code   124  stm32f1xx_hal_uart.o(.text.UART_DMAError)
+    [Anonymous Symbol]                       0x080050f8   Section        0  stm32f1xx_hal_uart.o(.text.UART_DMAError)
+    UART_DMAReceiveCplt                      0x08005175   Thumb Code   244  stm32f1xx_hal_uart.o(.text.UART_DMAReceiveCplt)
+    [Anonymous Symbol]                       0x08005174   Section        0  stm32f1xx_hal_uart.o(.text.UART_DMAReceiveCplt)
+    UART_DMARxHalfCplt                       0x08005269   Thumb Code    52  stm32f1xx_hal_uart.o(.text.UART_DMARxHalfCplt)
+    [Anonymous Symbol]                       0x08005268   Section        0  stm32f1xx_hal_uart.o(.text.UART_DMARxHalfCplt)
+    UART_EndRxTransfer                       0x0800529d   Thumb Code   148  stm32f1xx_hal_uart.o(.text.UART_EndRxTransfer)
+    [Anonymous Symbol]                       0x0800529c   Section        0  stm32f1xx_hal_uart.o(.text.UART_EndRxTransfer)
+    UART_EndTransmit_IT                      0x08005331   Thumb Code    38  stm32f1xx_hal_uart.o(.text.UART_EndTransmit_IT)
+    [Anonymous Symbol]                       0x08005330   Section        0  stm32f1xx_hal_uart.o(.text.UART_EndTransmit_IT)
+    UART_EndTxTransfer                       0x08005359   Thumb Code    54  stm32f1xx_hal_uart.o(.text.UART_EndTxTransfer)
+    [Anonymous Symbol]                       0x08005358   Section        0  stm32f1xx_hal_uart.o(.text.UART_EndTxTransfer)
+    UART_Receive_IT                          0x08005391   Thumb Code   362  stm32f1xx_hal_uart.o(.text.UART_Receive_IT)
+    [Anonymous Symbol]                       0x08005390   Section        0  stm32f1xx_hal_uart.o(.text.UART_Receive_IT)
+    UART_SetConfig                           0x080054fd   Thumb Code   186  stm32f1xx_hal_uart.o(.text.UART_SetConfig)
+    [Anonymous Symbol]                       0x080054fc   Section        0  stm32f1xx_hal_uart.o(.text.UART_SetConfig)
+    [Anonymous Symbol]                       0x080055b8   Section        0  stm32f1xx_hal_uart.o(.text.UART_Start_Receive_DMA)
+    UART_Transmit_IT                         0x080056c5   Thumb Code   148  stm32f1xx_hal_uart.o(.text.UART_Transmit_IT)
+    [Anonymous Symbol]                       0x080056c4   Section        0  stm32f1xx_hal_uart.o(.text.UART_Transmit_IT)
+    UART_WaitOnFlagUntilTimeout              0x08005759   Thumb Code   218  stm32f1xx_hal_uart.o(.text.UART_WaitOnFlagUntilTimeout)
+    [Anonymous Symbol]                       0x08005758   Section        0  stm32f1xx_hal_uart.o(.text.UART_WaitOnFlagUntilTimeout)
+    [Anonymous Symbol]                       0x08005834   Section        0  stm32f1xx_it.o(.text.USART1_IRQHandler)
+    USBD_CDC_DataIn                          0x08005845   Thumb Code   158  usbd_cdc.o(.text.USBD_CDC_DataIn)
+    [Anonymous Symbol]                       0x08005844   Section        0  usbd_cdc.o(.text.USBD_CDC_DataIn)
+    USBD_CDC_DataOut                         0x080058e5   Thumb Code    88  usbd_cdc.o(.text.USBD_CDC_DataOut)
+    [Anonymous Symbol]                       0x080058e4   Section        0  usbd_cdc.o(.text.USBD_CDC_DataOut)
+    USBD_CDC_DeInit                          0x0800593d   Thumb Code   110  usbd_cdc.o(.text.USBD_CDC_DeInit)
+    [Anonymous Symbol]                       0x0800593c   Section        0  usbd_cdc.o(.text.USBD_CDC_DeInit)
+    USBD_CDC_EP0_RxReady                     0x080059ad   Thumb Code    72  usbd_cdc.o(.text.USBD_CDC_EP0_RxReady)
+    [Anonymous Symbol]                       0x080059ac   Section        0  usbd_cdc.o(.text.USBD_CDC_EP0_RxReady)
+    [Anonymous Symbol]                       0x080059f4   Section        0  usbd_cdc.o(.text.USBD_CDC_GetDeviceQualifierDescriptor)
+    USBD_CDC_GetFSCfgDesc                    0x08005a0d   Thumb Code    22  usbd_cdc.o(.text.USBD_CDC_GetFSCfgDesc)
+    [Anonymous Symbol]                       0x08005a0c   Section        0  usbd_cdc.o(.text.USBD_CDC_GetFSCfgDesc)
+    USBD_CDC_GetHSCfgDesc                    0x08005a25   Thumb Code    22  usbd_cdc.o(.text.USBD_CDC_GetHSCfgDesc)
+    [Anonymous Symbol]                       0x08005a24   Section        0  usbd_cdc.o(.text.USBD_CDC_GetHSCfgDesc)
+    USBD_CDC_GetOtherSpeedCfgDesc            0x08005a3d   Thumb Code    22  usbd_cdc.o(.text.USBD_CDC_GetOtherSpeedCfgDesc)
+    [Anonymous Symbol]                       0x08005a3c   Section        0  usbd_cdc.o(.text.USBD_CDC_GetOtherSpeedCfgDesc)
+    USBD_CDC_Init                            0x08005a55   Thumb Code   252  usbd_cdc.o(.text.USBD_CDC_Init)
+    [Anonymous Symbol]                       0x08005a54   Section        0  usbd_cdc.o(.text.USBD_CDC_Init)
+    [Anonymous Symbol]                       0x08005b50   Section        0  usbd_cdc.o(.text.USBD_CDC_ReceivePacket)
+    [Anonymous Symbol]                       0x08005bb0   Section        0  usbd_cdc.o(.text.USBD_CDC_RegisterInterface)
+    [Anonymous Symbol]                       0x08005bdc   Section        0  usbd_cdc.o(.text.USBD_CDC_SetRxBuffer)
+    [Anonymous Symbol]                       0x08005bf8   Section        0  usbd_cdc.o(.text.USBD_CDC_SetTxBuffer)
+    USBD_CDC_Setup                           0x08005c25   Thumb Code   350  usbd_cdc.o(.text.USBD_CDC_Setup)
+    [Anonymous Symbol]                       0x08005c24   Section        0  usbd_cdc.o(.text.USBD_CDC_Setup)
+    [Anonymous Symbol]                       0x08005d84   Section        0  usbd_cdc.o(.text.USBD_CDC_TransmitPacket)
+    [Anonymous Symbol]                       0x08005dec   Section        0  usbd_core.o(.text.USBD_ClrClassConfig)
+    USBD_ClrFeature                          0x08005e0d   Thumb Code    64  usbd_ctlreq.o(.text.USBD_ClrFeature)
+    [Anonymous Symbol]                       0x08005e0c   Section        0  usbd_ctlreq.o(.text.USBD_ClrFeature)
+    [Anonymous Symbol]                       0x08005e4c   Section        0  usbd_ioreq.o(.text.USBD_CtlContinueRx)
+    [Anonymous Symbol]                       0x08005e70   Section        0  usbd_ioreq.o(.text.USBD_CtlContinueSendData)
+    [Anonymous Symbol]                       0x08005e94   Section        0  usbd_ctlreq.o(.text.USBD_CtlError)
+    [Anonymous Symbol]                       0x08005eb0   Section        0  usbd_ioreq.o(.text.USBD_CtlPrepareRx)
+    [Anonymous Symbol]                       0x08005ef0   Section        0  usbd_ioreq.o(.text.USBD_CtlReceiveStatus)
+    [Anonymous Symbol]                       0x08005f14   Section        0  usbd_ioreq.o(.text.USBD_CtlSendData)
+    [Anonymous Symbol]                       0x08005f50   Section        0  usbd_ioreq.o(.text.USBD_CtlSendStatus)
+    [Anonymous Symbol]                       0x08005f74   Section        0  usbd_desc.o(.text.USBD_FS_ConfigStrDescriptor)
+    [Anonymous Symbol]                       0x08005fc4   Section        0  usbd_desc.o(.text.USBD_FS_DeviceDescriptor)
+    [Anonymous Symbol]                       0x08005fe0   Section        0  usbd_desc.o(.text.USBD_FS_InterfaceStrDescriptor)
+    [Anonymous Symbol]                       0x08006030   Section        0  usbd_desc.o(.text.USBD_FS_LangIDStrDescriptor)
+    [Anonymous Symbol]                       0x0800604c   Section        0  usbd_desc.o(.text.USBD_FS_ManufacturerStrDescriptor)
+    [Anonymous Symbol]                       0x08006074   Section        0  usbd_desc.o(.text.USBD_FS_ProductStrDescriptor)
+    [Anonymous Symbol]                       0x080060c4   Section        0  usbd_desc.o(.text.USBD_FS_SerialStrDescriptor)
+    USBD_GetConfig                           0x080060e5   Thumb Code   100  usbd_ctlreq.o(.text.USBD_GetConfig)
+    [Anonymous Symbol]                       0x080060e4   Section        0  usbd_ctlreq.o(.text.USBD_GetConfig)
+    USBD_GetDescriptor                       0x08006149   Thumb Code   726  usbd_ctlreq.o(.text.USBD_GetDescriptor)
+    [Anonymous Symbol]                       0x08006148   Section        0  usbd_ctlreq.o(.text.USBD_GetDescriptor)
+    USBD_GetLen                              0x08006421   Thumb Code    46  usbd_ctlreq.o(.text.USBD_GetLen)
+    [Anonymous Symbol]                       0x08006420   Section        0  usbd_ctlreq.o(.text.USBD_GetLen)
+    USBD_GetStatus                           0x08006451   Thumb Code    98  usbd_ctlreq.o(.text.USBD_GetStatus)
+    [Anonymous Symbol]                       0x08006450   Section        0  usbd_ctlreq.o(.text.USBD_GetStatus)
+    [Anonymous Symbol]                       0x080064b4   Section        0  usbd_ctlreq.o(.text.USBD_GetString)
+    USBD_Get_USB_Status                      0x08006539   Thumb Code    82  usbd_conf.o(.text.USBD_Get_USB_Status)
+    [Anonymous Symbol]                       0x08006538   Section        0  usbd_conf.o(.text.USBD_Get_USB_Status)
+    [Anonymous Symbol]                       0x0800658c   Section        0  usbd_core.o(.text.USBD_Init)
+    [Anonymous Symbol]                       0x080065f0   Section        0  usbd_conf.o(.text.USBD_LL_ClearStallEP)
+    [Anonymous Symbol]                       0x0800662c   Section        0  usbd_conf.o(.text.USBD_LL_CloseEP)
+    [Anonymous Symbol]                       0x08006668   Section        0  usbd_core.o(.text.USBD_LL_DataInStage)
+    [Anonymous Symbol]                       0x080067cc   Section        0  usbd_core.o(.text.USBD_LL_DataOutStage)
+    [Anonymous Symbol]                       0x080068d0   Section        0  usbd_conf.o(.text.USBD_LL_GetRxDataSize)
+    [Anonymous Symbol]                       0x080068ec   Section        0  usbd_conf.o(.text.USBD_LL_Init)
+    [Anonymous Symbol]                       0x0800698c   Section        0  usbd_conf.o(.text.USBD_LL_IsStallEP)
+    [Anonymous Symbol]                       0x080069e8   Section        0  usbd_conf.o(.text.USBD_LL_OpenEP)
+    [Anonymous Symbol]                       0x08006a34   Section        0  usbd_conf.o(.text.USBD_LL_PrepareReceive)
+    [Anonymous Symbol]                       0x08006a7c   Section        0  usbd_core.o(.text.USBD_LL_Reset)
+    [Anonymous Symbol]                       0x08006af0   Section        0  usbd_core.o(.text.USBD_LL_Resume)
+    [Anonymous Symbol]                       0x08006b14   Section        0  usbd_core.o(.text.USBD_LL_SOF)
+    [Anonymous Symbol]                       0x08006b48   Section        0  usbd_core.o(.text.USBD_LL_SetSpeed)
+    [Anonymous Symbol]                       0x08006b60   Section        0  usbd_conf.o(.text.USBD_LL_SetUSBAddress)
+    [Anonymous Symbol]                       0x08006b9c   Section        0  usbd_core.o(.text.USBD_LL_SetupStage)
+    [Anonymous Symbol]                       0x08006c20   Section        0  usbd_conf.o(.text.USBD_LL_StallEP)
+    [Anonymous Symbol]                       0x08006c5c   Section        0  usbd_conf.o(.text.USBD_LL_Start)
+    [Anonymous Symbol]                       0x08006c90   Section        0  usbd_core.o(.text.USBD_LL_Suspend)
+    [Anonymous Symbol]                       0x08006cac   Section        0  usbd_conf.o(.text.USBD_LL_Transmit)
+    [Anonymous Symbol]                       0x08006cf4   Section        0  usbd_ctlreq.o(.text.USBD_ParseSetupRequest)
+    [Anonymous Symbol]                       0x08006d38   Section        0  usbd_core.o(.text.USBD_RegisterClass)
+    [Anonymous Symbol]                       0x08006d6c   Section        0  usbd_core.o(.text.USBD_RunTestMode)
+    USBD_SetAddress                          0x08006d79   Thumb Code   140  usbd_ctlreq.o(.text.USBD_SetAddress)
+    [Anonymous Symbol]                       0x08006d78   Section        0  usbd_ctlreq.o(.text.USBD_SetAddress)
+    [Anonymous Symbol]                       0x08006e04   Section        0  usbd_core.o(.text.USBD_SetClassConfig)
+    USBD_SetConfig                           0x08006e45   Thumb Code   312  usbd_ctlreq.o(.text.USBD_SetConfig)
+    [Anonymous Symbol]                       0x08006e44   Section        0  usbd_ctlreq.o(.text.USBD_SetConfig)
+    USBD_SetFeature                          0x08006f7d   Thumb Code    38  usbd_ctlreq.o(.text.USBD_SetFeature)
+    [Anonymous Symbol]                       0x08006f7c   Section        0  usbd_ctlreq.o(.text.USBD_SetFeature)
+    [Anonymous Symbol]                       0x08006fa4   Section        0  usbd_core.o(.text.USBD_Start)
+    [Anonymous Symbol]                       0x08006fb8   Section        0  usbd_ctlreq.o(.text.USBD_StdDevReq)
+    [Anonymous Symbol]                       0x08007074   Section        0  usbd_ctlreq.o(.text.USBD_StdEPReq)
+    [Anonymous Symbol]                       0x080073ac   Section        0  usbd_ctlreq.o(.text.USBD_StdItfReq)
+    [Anonymous Symbol]                       0x08007444   Section        0  usbd_conf.o(.text.USBD_static_free)
+    [Anonymous Symbol]                       0x0800744c   Section        0  usbd_conf.o(.text.USBD_static_malloc)
+    [Anonymous Symbol]                       0x0800745c   Section        0  stm32f1xx_ll_usb.o(.text.USB_ActivateEndpoint)
+    [Anonymous Symbol]                       0x08007af4   Section        0  stm32f1xx_ll_usb.o(.text.USB_CoreInit)
+    [Anonymous Symbol]                       0x08007b14   Section        0  stm32f1xx_ll_usb.o(.text.USB_DeactivateEndpoint)
+    [Anonymous Symbol]                       0x08007e74   Section        0  stm32f1xx_ll_usb.o(.text.USB_DevConnect)
+    [Anonymous Symbol]                       0x08007e80   Section        0  stm32f1xx_ll_usb.o(.text.USB_DevDisconnect)
+    [Anonymous Symbol]                       0x08007e8c   Section        0  stm32f1xx_ll_usb.o(.text.USB_DevInit)
+    [Anonymous Symbol]                       0x08007ec8   Section        0  stm32f1xx_ll_usb.o(.text.USB_DisableGlobalInt)
+    [Anonymous Symbol]                       0x08007ee8   Section        0  stm32f1xx_ll_usb.o(.text.USB_EP0_OutStart)
+    [Anonymous Symbol]                       0x08007ef4   Section        0  stm32f1xx_ll_usb.o(.text.USB_EPClearStall)
+    [Anonymous Symbol]                       0x0800803c   Section        0  stm32f1xx_ll_usb.o(.text.USB_EPSetStall)
+    [Anonymous Symbol]                       0x080080c4   Section        0  stm32f1xx_ll_usb.o(.text.USB_EPStartXfer)
+    [Anonymous Symbol]                       0x08008edc   Section        0  stm32f1xx_ll_usb.o(.text.USB_EnableGlobalInt)
+    [Anonymous Symbol]                       0x08008efc   Section        0  stm32f1xx_it.o(.text.USB_LP_CAN1_RX0_IRQHandler)
+    [Anonymous Symbol]                       0x08008f0c   Section        0  stm32f1xx_ll_usb.o(.text.USB_ReadInterrupts)
+    [Anonymous Symbol]                       0x08008f20   Section        0  stm32f1xx_ll_usb.o(.text.USB_ReadPMA)
+    [Anonymous Symbol]                       0x08008fac   Section        0  stm32f1xx_ll_usb.o(.text.USB_SetCurrentMode)
+    [Anonymous Symbol]                       0x08008fbc   Section        0  stm32f1xx_ll_usb.o(.text.USB_SetDevAddress)
+    [Anonymous Symbol]                       0x08008fdc   Section        0  stm32f1xx_ll_usb.o(.text.USB_WritePMA)
+    [Anonymous Symbol]                       0x08009060   Section        0  stm32f1xx_it.o(.text.UsageFault_Handler)
+    __NVIC_EnableIRQ                         0x08009065   Thumb Code    48  stm32f1xx_hal_cortex.o(.text.__NVIC_EnableIRQ)
+    [Anonymous Symbol]                       0x08009064   Section        0  stm32f1xx_hal_cortex.o(.text.__NVIC_EnableIRQ)
+    __NVIC_GetPriorityGrouping               0x08009095   Thumb Code    16  stm32f1xx_hal_cortex.o(.text.__NVIC_GetPriorityGrouping)
+    [Anonymous Symbol]                       0x08009094   Section        0  stm32f1xx_hal_cortex.o(.text.__NVIC_GetPriorityGrouping)
+    __NVIC_SetPriority                       0x080090a5   Thumb Code    66  stm32f1xx_hal_cortex.o(.text.__NVIC_SetPriority)
+    [Anonymous Symbol]                       0x080090a4   Section        0  stm32f1xx_hal_cortex.o(.text.__NVIC_SetPriority)
+    __NVIC_SetPriorityGrouping               0x080090e9   Thumb Code    60  stm32f1xx_hal_cortex.o(.text.__NVIC_SetPriorityGrouping)
+    [Anonymous Symbol]                       0x080090e8   Section        0  stm32f1xx_hal_cortex.o(.text.__NVIC_SetPriorityGrouping)
+    [Anonymous Symbol]                       0x08009124   Section        0  main.o(.text.main)
+    HAL_RCC_GetSysClockFreq.aPLLMULFactorTable 0x0800938c   Data          16  stm32f1xx_hal_rcc.o(.rodata.HAL_RCC_GetSysClockFreq.aPLLMULFactorTable)
+    [Anonymous Symbol]                       0x0800938c   Section        0  stm32f1xx_hal_rcc.o(.rodata.HAL_RCC_GetSysClockFreq.aPLLMULFactorTable)
+    HAL_RCC_GetSysClockFreq.aPredivFactorTable 0x0800939c   Data           2  stm32f1xx_hal_rcc.o(.rodata.HAL_RCC_GetSysClockFreq.aPredivFactorTable)
+    [Anonymous Symbol]                       0x0800939c   Section        0  stm32f1xx_hal_rcc.o(.rodata.HAL_RCC_GetSysClockFreq.aPredivFactorTable)
+    .L.str.3                                 0x0800939e   Data          14  usbd_desc.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x0800939e   Section        0  usbd_desc.o(.rodata.str1.1)
+    .L.str.2                                 0x080093ac   Data          11  usbd_desc.o(.rodata.str1.1)
+    .L.str.1                                 0x080093b7   Data          19  usbd_desc.o(.rodata.str1.1)
+    .L.str                                   0x080093ca   Data          22  usbd_desc.o(.rodata.str1.1)
     USBD_CDC_DeviceQualifierDesc             0x200000e0   Data          10  usbd_cdc.o(.data.USBD_CDC_DeviceQualifierDesc)
     [Anonymous Symbol]                       0x200000e0   Section        0  usbd_cdc.o(.data.USBD_CDC_DeviceQualifierDesc)
     .bss                                     0x20000178   Section       96  libspace.o(.bss)
-    USBD_SetConfig.cfgidx                    0x200001d9   Data           1  usbd_ctlreq.o(.bss.USBD_SetConfig.cfgidx)
-    [Anonymous Symbol]                       0x200001d9   Section        0  usbd_ctlreq.o(.bss.USBD_SetConfig.cfgidx)
+    USBD_SetConfig.cfgidx                    0x200001d8   Data           1  usbd_ctlreq.o(.bss.USBD_SetConfig.cfgidx)
+    [Anonymous Symbol]                       0x200001d8   Section        0  usbd_ctlreq.o(.bss.USBD_SetConfig.cfgidx)
     USBD_static_malloc.mem                   0x200003dc   Data         544  usbd_conf.o(.bss.USBD_static_malloc.mem)
     [Anonymous Symbol]                       0x200003dc   Section        0  usbd_conf.o(.bss.USBD_static_malloc.mem)
-    usb_error_count                          0x20001474   Data           4  usbd_cdc_if.o(.bss.usb_error_count)
-    [Anonymous Symbol]                       0x20001474   Section        0  usbd_cdc_if.o(.bss.usb_error_count)
-    usb_rx_len                               0x200014b8   Data           4  usbd_cdc_if.o(.bss.usb_rx_len)
-    [Anonymous Symbol]                       0x200014b8   Section        0  usbd_cdc_if.o(.bss.usb_rx_len)
-    usb_rx_pending                           0x200014bc   Data           4  usbd_cdc_if.o(.bss.usb_rx_pending)
-    [Anonymous Symbol]                       0x200014bc   Section        0  usbd_cdc_if.o(.bss.usb_rx_pending)
     Heap_Mem                                 0x200014c8   Data         512  startup_stm32f103xb.o(HEAP)
     HEAP                                     0x200014c8   Section      512  startup_stm32f103xb.o(HEAP)
     Stack_Mem                                0x200016c8   Data        1024  startup_stm32f103xb.o(STACK)
@@ -3039,164 +3037,165 @@ Image Symbol Table
     BusFault_Handler                         0x08000425   Thumb Code     4  stm32f1xx_it.o(.text.BusFault_Handler)
     CDC_Transmit_FS                          0x08000581   Thumb Code    96  usbd_cdc_if.o(.text.CDC_Transmit_FS)
     CRC08_Calculate                          0x080005e1   Thumb Code    62  crcs.o(.text.CRC08_Calculate)
-    CRC08_Verify                             0x08000621   Thumb Code    66  crcs.o(.text.CRC08_Verify)
-    DMA1_Channel5_IRQHandler                 0x08000665   Thumb Code    16  stm32f1xx_it.o(.text.DMA1_Channel5_IRQHandler)
-    DebugMon_Handler                         0x080006c5   Thumb Code     2  stm32f1xx_it.o(.text.DebugMon_Handler)
-    Error_Handler                            0x080006c9   Thumb Code    14  main.o(.text.Error_Handler)
-    HAL_DMA_Abort                            0x08000735   Thumb Code   124  stm32f1xx_hal_dma.o(.text.HAL_DMA_Abort)
-    HAL_DMA_Abort_IT                         0x080007b1   Thumb Code   284  stm32f1xx_hal_dma.o(.text.HAL_DMA_Abort_IT)
-    HAL_DMA_IRQHandler                       0x080008cd   Thumb Code   646  stm32f1xx_hal_dma.o(.text.HAL_DMA_IRQHandler)
-    HAL_DMA_Init                             0x08000b55   Thumb Code   174  stm32f1xx_hal_dma.o(.text.HAL_DMA_Init)
-    HAL_DMA_Start_IT                         0x08000c05   Thumb Code   202  stm32f1xx_hal_dma.o(.text.HAL_DMA_Start_IT)
-    HAL_GPIO_Init                            0x08000cd1   Thumb Code   798  stm32f1xx_hal_gpio.o(.text.HAL_GPIO_Init)
-    HAL_GetTick                              0x08000ff1   Thumb Code    12  stm32f1xx_hal.o(.text.HAL_GetTick)
-    HAL_IncTick                              0x08000ffd   Thumb Code    26  stm32f1xx_hal.o(.text.HAL_IncTick)
-    HAL_Init                                 0x08001019   Thumb Code    38  stm32f1xx_hal.o(.text.HAL_Init)
-    HAL_InitTick                             0x08001041   Thumb Code   112  stm32f1xx_hal.o(.text.HAL_InitTick)
-    HAL_MspInit                              0x080010b1   Thumb Code   100  stm32f1xx_hal_msp.o(.text.HAL_MspInit)
-    HAL_NVIC_EnableIRQ                       0x08001115   Thumb Code    20  stm32f1xx_hal_cortex.o(.text.HAL_NVIC_EnableIRQ)
-    HAL_NVIC_SetPriority                     0x08001129   Thumb Code    50  stm32f1xx_hal_cortex.o(.text.HAL_NVIC_SetPriority)
-    HAL_NVIC_SetPriorityGrouping             0x0800115d   Thumb Code    16  stm32f1xx_hal_cortex.o(.text.HAL_NVIC_SetPriorityGrouping)
-    HAL_PCDEx_PMAConfig                      0x0800116d   Thumb Code   122  stm32f1xx_hal_pcd_ex.o(.text.HAL_PCDEx_PMAConfig)
-    HAL_PCDEx_SetConnectionState             0x080011e9   Thumb Code    26  usbd_conf.o(.text.HAL_PCDEx_SetConnectionState)
-    HAL_PCD_DataInStageCallback              0x08001205   Thumb Code    38  usbd_conf.o(.text.HAL_PCD_DataInStageCallback)
-    HAL_PCD_DataOutStageCallback             0x0800122d   Thumb Code    40  usbd_conf.o(.text.HAL_PCD_DataOutStageCallback)
-    HAL_PCD_EP_Close                         0x08001255   Thumb Code   168  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Close)
-    HAL_PCD_EP_ClrStall                      0x080012fd   Thumb Code   200  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_ClrStall)
-    HAL_PCD_EP_GetRxCount                    0x08001d0d   Thumb Code    34  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_GetRxCount)
-    HAL_PCD_EP_Open                          0x08001d31   Thumb Code   218  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Open)
-    HAL_PCD_EP_Receive                       0x08001e0d   Thumb Code    90  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Receive)
-    HAL_PCD_EP_SetStall                      0x08001e69   Thumb Code   220  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_SetStall)
-    HAL_PCD_EP_Transmit                      0x08001f45   Thumb Code   102  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Transmit)
-    HAL_PCD_IRQHandler                       0x08001fad   Thumb Code   516  stm32f1xx_hal_pcd.o(.text.HAL_PCD_IRQHandler)
-    HAL_PCD_Init                             0x080021b1   Thumb Code   516  stm32f1xx_hal_pcd.o(.text.HAL_PCD_Init)
-    HAL_PCD_MspInit                          0x080023b5   Thumb Code    78  usbd_conf.o(.text.HAL_PCD_MspInit)
-    HAL_PCD_ResetCallback                    0x08002405   Thumb Code    56  usbd_conf.o(.text.HAL_PCD_ResetCallback)
-    HAL_PCD_ResumeCallback                   0x0800243d   Thumb Code    20  usbd_conf.o(.text.HAL_PCD_ResumeCallback)
-    HAL_PCD_SOFCallback                      0x08002451   Thumb Code    20  usbd_conf.o(.text.HAL_PCD_SOFCallback)
-    HAL_PCD_SetAddress                       0x08002465   Thumb Code    92  stm32f1xx_hal_pcd.o(.text.HAL_PCD_SetAddress)
-    HAL_PCD_SetupStageCallback               0x080024c1   Thumb Code    24  usbd_conf.o(.text.HAL_PCD_SetupStageCallback)
-    HAL_PCD_Start                            0x080024d9   Thumb Code    92  stm32f1xx_hal_pcd.o(.text.HAL_PCD_Start)
-    HAL_PCD_SuspendCallback                  0x08002535   Thumb Code    46  usbd_conf.o(.text.HAL_PCD_SuspendCallback)
-    HAL_RCCEx_PeriphCLKConfig                0x08002565   Thumb Code   456  stm32f1xx_hal_rcc_ex.o(.text.HAL_RCCEx_PeriphCLKConfig)
-    HAL_RCC_ClockConfig                      0x0800272d   Thumb Code   598  stm32f1xx_hal_rcc.o(.text.HAL_RCC_ClockConfig)
-    HAL_RCC_GetHCLKFreq                      0x08002985   Thumb Code    12  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetHCLKFreq)
-    HAL_RCC_GetPCLK1Freq                     0x08002991   Thumb Code    34  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetPCLK1Freq)
-    HAL_RCC_GetPCLK2Freq                     0x080029b5   Thumb Code    34  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetPCLK2Freq)
-    HAL_RCC_GetSysClockFreq                  0x080029d9   Thumb Code   188  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetSysClockFreq)
-    HAL_RCC_OscConfig                        0x08002a95   Thumb Code  1658  stm32f1xx_hal_rcc.o(.text.HAL_RCC_OscConfig)
-    HAL_SYSTICK_Config                       0x08003111   Thumb Code    16  stm32f1xx_hal_cortex.o(.text.HAL_SYSTICK_Config)
-    HAL_TIMEx_MasterConfigSynchronization    0x08003121   Thumb Code   220  stm32f1xx_hal_tim_ex.o(.text.HAL_TIMEx_MasterConfigSynchronization)
-    HAL_TIM_Base_Init                        0x080031fd   Thumb Code   156  stm32f1xx_hal_tim.o(.text.HAL_TIM_Base_Init)
-    HAL_TIM_Base_MspInit                     0x08003299   Thumb Code    52  stm32f1xx_hal_msp.o(.text.HAL_TIM_Base_MspInit)
-    HAL_TIM_ConfigClockSource                0x080032cd   Thumb Code   388  stm32f1xx_hal_tim.o(.text.HAL_TIM_ConfigClockSource)
-    HAL_TIM_MspPostInit                      0x08003451   Thumb Code    88  stm32f1xx_hal_msp.o(.text.HAL_TIM_MspPostInit)
-    HAL_TIM_PWM_ConfigChannel                0x080034a9   Thumb Code   322  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_ConfigChannel)
-    HAL_TIM_PWM_Init                         0x080035ed   Thumb Code   156  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_Init)
-    HAL_TIM_PWM_MspInit                      0x08003689   Thumb Code     8  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_MspInit)
-    HAL_TIM_PWM_Start                        0x08003691   Thumb Code   352  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_Start)
-    HAL_UARTEx_RxEventCallback               0x080037f1   Thumb Code    12  stm32f1xx_hal_uart.o(.text.HAL_UARTEx_RxEventCallback)
-    HAL_UART_ErrorCallback                   0x080037fd   Thumb Code     8  stm32f1xx_hal_uart.o(.text.HAL_UART_ErrorCallback)
-    HAL_UART_IRQHandler                      0x08003805   Thumb Code  1066  stm32f1xx_hal_uart.o(.text.HAL_UART_IRQHandler)
-    HAL_UART_Init                            0x08003c31   Thumb Code   158  stm32f1xx_hal_uart.o(.text.HAL_UART_Init)
-    HAL_UART_MspInit                         0x08003cd1   Thumb Code   242  stm32f1xx_hal_msp.o(.text.HAL_UART_MspInit)
-    HAL_UART_Receive_DMA                     0x08003dc5   Thumb Code    86  stm32f1xx_hal_uart.o(.text.HAL_UART_Receive_DMA)
-    HAL_UART_RxCpltCallback                  0x08003e1d   Thumb Code    64  main.o(.text.HAL_UART_RxCpltCallback)
-    HAL_UART_RxHalfCpltCallback              0x08003e5d   Thumb Code     8  stm32f1xx_hal_uart.o(.text.HAL_UART_RxHalfCpltCallback)
-    HAL_UART_Transmit                        0x08003e65   Thumb Code   304  stm32f1xx_hal_uart.o(.text.HAL_UART_Transmit)
-    HAL_UART_TxCpltCallback                  0x08003f95   Thumb Code     8  stm32f1xx_hal_uart.o(.text.HAL_UART_TxCpltCallback)
-    HardFault_Handler                        0x08003f9d   Thumb Code     4  stm32f1xx_it.o(.text.HardFault_Handler)
-    MX_USB_DEVICE_Init                       0x080041ad   Thumb Code   118  usb_device.o(.text.MX_USB_DEVICE_Init)
-    MemManage_Handler                        0x08004225   Thumb Code     4  stm32f1xx_it.o(.text.MemManage_Handler)
-    NMI_Handler                              0x08004229   Thumb Code     4  stm32f1xx_it.o(.text.NMI_Handler)
-    PendSV_Handler                           0x080049a5   Thumb Code     2  stm32f1xx_it.o(.text.PendSV_Handler)
-    SVC_Handler                              0x080049e5   Thumb Code     2  stm32f1xx_it.o(.text.SVC_Handler)
-    SysTick_Handler                          0x08004a3d   Thumb Code     8  stm32f1xx_it.o(.text.SysTick_Handler)
-    SystemClock_Config                       0x08004a45   Thumb Code   142  main.o(.text.SystemClock_Config)
-    SystemInit                               0x08004ad5   Thumb Code     2  system_stm32f1xx.o(.text.SystemInit)
-    TIM_Base_SetConfig                       0x08004ad9   Thumb Code   262  stm32f1xx_hal_tim.o(.text.TIM_Base_SetConfig)
-    TIM_CCxChannelCmd                        0x08004be1   Thumb Code    54  stm32f1xx_hal_tim.o(.text.TIM_CCxChannelCmd)
-    TIM_ETR_SetConfig                        0x08004c19   Thumb Code    52  stm32f1xx_hal_tim.o(.text.TIM_ETR_SetConfig)
-    TIM_OC2_SetConfig                        0x08004d49   Thumb Code   216  stm32f1xx_hal_tim.o(.text.TIM_OC2_SetConfig)
-    UART_Start_Receive_DMA                   0x08005515   Thumb Code   268  stm32f1xx_hal_uart.o(.text.UART_Start_Receive_DMA)
-    USART1_IRQHandler                        0x08005791   Thumb Code    16  stm32f1xx_it.o(.text.USART1_IRQHandler)
-    USBD_CDC_GetDeviceQualifierDescriptor    0x08005951   Thumb Code    22  usbd_cdc.o(.text.USBD_CDC_GetDeviceQualifierDescriptor)
-    USBD_CDC_ReceivePacket                   0x08005aad   Thumb Code    94  usbd_cdc.o(.text.USBD_CDC_ReceivePacket)
-    USBD_CDC_RegisterInterface               0x08005b0d   Thumb Code    42  usbd_cdc.o(.text.USBD_CDC_RegisterInterface)
-    USBD_CDC_SetRxBuffer                     0x08005b39   Thumb Code    28  usbd_cdc.o(.text.USBD_CDC_SetRxBuffer)
-    USBD_CDC_SetTxBuffer                     0x08005b55   Thumb Code    42  usbd_cdc.o(.text.USBD_CDC_SetTxBuffer)
-    USBD_CDC_TransmitPacket                  0x08005ce1   Thumb Code   102  usbd_cdc.o(.text.USBD_CDC_TransmitPacket)
-    USBD_ClrClassConfig                      0x08005d49   Thumb Code    30  usbd_core.o(.text.USBD_ClrClassConfig)
-    USBD_CtlContinueRx                       0x08005da9   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlContinueRx)
-    USBD_CtlContinueSendData                 0x08005dcd   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlContinueSendData)
-    USBD_CtlError                            0x08005df1   Thumb Code    28  usbd_ctlreq.o(.text.USBD_CtlError)
-    USBD_CtlPrepareRx                        0x08005e0d   Thumb Code    62  usbd_ioreq.o(.text.USBD_CtlPrepareRx)
-    USBD_CtlReceiveStatus                    0x08005e4d   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlReceiveStatus)
-    USBD_CtlSendData                         0x08005e71   Thumb Code    58  usbd_ioreq.o(.text.USBD_CtlSendData)
-    USBD_CtlSendStatus                       0x08005ead   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlSendStatus)
-    USBD_FS_ConfigStrDescriptor              0x08005ed1   Thumb Code    78  usbd_desc.o(.text.USBD_FS_ConfigStrDescriptor)
-    USBD_FS_DeviceDescriptor                 0x08005f21   Thumb Code    26  usbd_desc.o(.text.USBD_FS_DeviceDescriptor)
-    USBD_FS_InterfaceStrDescriptor           0x08005f3d   Thumb Code    78  usbd_desc.o(.text.USBD_FS_InterfaceStrDescriptor)
-    USBD_FS_LangIDStrDescriptor              0x08005f8d   Thumb Code    26  usbd_desc.o(.text.USBD_FS_LangIDStrDescriptor)
-    USBD_FS_ManufacturerStrDescriptor        0x08005fa9   Thumb Code    40  usbd_desc.o(.text.USBD_FS_ManufacturerStrDescriptor)
-    USBD_FS_ProductStrDescriptor             0x08005fd1   Thumb Code    78  usbd_desc.o(.text.USBD_FS_ProductStrDescriptor)
-    USBD_FS_SerialStrDescriptor              0x08006021   Thumb Code    32  usbd_desc.o(.text.USBD_FS_SerialStrDescriptor)
-    USBD_GetString                           0x08006411   Thumb Code   130  usbd_ctlreq.o(.text.USBD_GetString)
-    USBD_Init                                0x080064e9   Thumb Code   100  usbd_core.o(.text.USBD_Init)
-    USBD_LL_ClearStallEP                     0x0800654d   Thumb Code    58  usbd_conf.o(.text.USBD_LL_ClearStallEP)
-    USBD_LL_CloseEP                          0x08006589   Thumb Code    58  usbd_conf.o(.text.USBD_LL_CloseEP)
-    USBD_LL_DataInStage                      0x080065c5   Thumb Code   354  usbd_core.o(.text.USBD_LL_DataInStage)
-    USBD_LL_DataOutStage                     0x08006729   Thumb Code   258  usbd_core.o(.text.USBD_LL_DataOutStage)
-    USBD_LL_GetRxDataSize                    0x0800682d   Thumb Code    28  usbd_conf.o(.text.USBD_LL_GetRxDataSize)
-    USBD_LL_Init                             0x08006849   Thumb Code   160  usbd_conf.o(.text.USBD_LL_Init)
-    USBD_LL_IsStallEP                        0x080068e9   Thumb Code    90  usbd_conf.o(.text.USBD_LL_IsStallEP)
-    USBD_LL_OpenEP                           0x08006945   Thumb Code    74  usbd_conf.o(.text.USBD_LL_OpenEP)
-    USBD_LL_PrepareReceive                   0x08006991   Thumb Code    70  usbd_conf.o(.text.USBD_LL_PrepareReceive)
-    USBD_LL_Reset                            0x080069d9   Thumb Code   116  usbd_core.o(.text.USBD_LL_Reset)
-    USBD_LL_Resume                           0x08006a4d   Thumb Code    34  usbd_core.o(.text.USBD_LL_Resume)
-    USBD_LL_SOF                              0x08006a71   Thumb Code    50  usbd_core.o(.text.USBD_LL_SOF)
-    USBD_LL_SetSpeed                         0x08006aa5   Thumb Code    22  usbd_core.o(.text.USBD_LL_SetSpeed)
-    USBD_LL_SetUSBAddress                    0x08006abd   Thumb Code    58  usbd_conf.o(.text.USBD_LL_SetUSBAddress)
-    USBD_LL_SetupStage                       0x08006af9   Thumb Code   130  usbd_core.o(.text.USBD_LL_SetupStage)
-    USBD_LL_StallEP                          0x08006b7d   Thumb Code    58  usbd_conf.o(.text.USBD_LL_StallEP)
-    USBD_LL_Start                            0x08006bb9   Thumb Code    50  usbd_conf.o(.text.USBD_LL_Start)
-    USBD_LL_Suspend                          0x08006bed   Thumb Code    28  usbd_core.o(.text.USBD_LL_Suspend)
-    USBD_LL_Transmit                         0x08006c09   Thumb Code    70  usbd_conf.o(.text.USBD_LL_Transmit)
-    USBD_ParseSetupRequest                   0x08006c51   Thumb Code    68  usbd_ctlreq.o(.text.USBD_ParseSetupRequest)
-    USBD_RegisterClass                       0x08006c95   Thumb Code    50  usbd_core.o(.text.USBD_RegisterClass)
-    USBD_RunTestMode                         0x08006cc9   Thumb Code    10  usbd_core.o(.text.USBD_RunTestMode)
-    USBD_SetClassConfig                      0x08006d61   Thumb Code    62  usbd_core.o(.text.USBD_SetClassConfig)
-    USBD_Start                               0x08006f01   Thumb Code    18  usbd_core.o(.text.USBD_Start)
-    USBD_StdDevReq                           0x08006f15   Thumb Code   188  usbd_ctlreq.o(.text.USBD_StdDevReq)
-    USBD_StdEPReq                            0x08006fd1   Thumb Code   822  usbd_ctlreq.o(.text.USBD_StdEPReq)
-    USBD_StdItfReq                           0x08007309   Thumb Code   152  usbd_ctlreq.o(.text.USBD_StdItfReq)
-    USBD_static_free                         0x080073a1   Thumb Code     8  usbd_conf.o(.text.USBD_static_free)
-    USBD_static_malloc                       0x080073a9   Thumb Code    16  usbd_conf.o(.text.USBD_static_malloc)
-    USB_ActivateEndpoint                     0x080073b9   Thumb Code  1686  stm32f1xx_ll_usb.o(.text.USB_ActivateEndpoint)
-    USB_CoreInit                             0x08007a51   Thumb Code    32  stm32f1xx_ll_usb.o(.text.USB_CoreInit)
-    USB_DeactivateEndpoint                   0x08007a71   Thumb Code   864  stm32f1xx_ll_usb.o(.text.USB_DeactivateEndpoint)
-    USB_DevConnect                           0x08007dd1   Thumb Code    10  stm32f1xx_ll_usb.o(.text.USB_DevConnect)
-    USB_DevDisconnect                        0x08007ddd   Thumb Code    10  stm32f1xx_ll_usb.o(.text.USB_DevDisconnect)
-    USB_DevInit                              0x08007de9   Thumb Code    58  stm32f1xx_ll_usb.o(.text.USB_DevInit)
-    USB_DisableGlobalInt                     0x08007e25   Thumb Code    30  stm32f1xx_ll_usb.o(.text.USB_DisableGlobalInt)
-    USB_EP0_OutStart                         0x08007e45   Thumb Code    12  stm32f1xx_ll_usb.o(.text.USB_EP0_OutStart)
-    USB_EPClearStall                         0x08007e51   Thumb Code   328  stm32f1xx_ll_usb.o(.text.USB_EPClearStall)
-    USB_EPSetStall                           0x08007f99   Thumb Code   136  stm32f1xx_ll_usb.o(.text.USB_EPSetStall)
-    USB_EPStartXfer                          0x08008021   Thumb Code  3606  stm32f1xx_ll_usb.o(.text.USB_EPStartXfer)
-    USB_EnableGlobalInt                      0x08008e39   Thumb Code    30  stm32f1xx_ll_usb.o(.text.USB_EnableGlobalInt)
-    USB_LP_CAN1_RX0_IRQHandler               0x08008e59   Thumb Code    16  stm32f1xx_it.o(.text.USB_LP_CAN1_RX0_IRQHandler)
-    USB_ReadInterrupts                       0x08008e69   Thumb Code    18  stm32f1xx_ll_usb.o(.text.USB_ReadInterrupts)
-    USB_ReadPMA                              0x08008e7d   Thumb Code   140  stm32f1xx_ll_usb.o(.text.USB_ReadPMA)
-    USB_SetCurrentMode                       0x08008f09   Thumb Code    14  stm32f1xx_ll_usb.o(.text.USB_SetCurrentMode)
-    USB_SetDevAddress                        0x08008f19   Thumb Code    32  stm32f1xx_ll_usb.o(.text.USB_SetDevAddress)
-    USB_WritePMA                             0x08008f39   Thumb Code   130  stm32f1xx_ll_usb.o(.text.USB_WritePMA)
-    UsageFault_Handler                       0x08008fbd   Thumb Code     4  stm32f1xx_it.o(.text.UsageFault_Handler)
-    main                                     0x08009081   Thumb Code   284  main.o(.text.main)
-    AHBPrescTable                            0x0800919c   Data          16  system_stm32f1xx.o(.rodata.AHBPrescTable)
-    APBPrescTable                            0x080091ac   Data           8  system_stm32f1xx.o(.rodata.APBPrescTable)
-    CRC08_Table                              0x080091b4   Data         256  crcs.o(.rodata.CRC08_Table)
-    Region$$Table$$Base                      0x08009308   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08009328   Number         0  anon$$obj.o(Region$$Table)
+    DMA1_Channel5_IRQHandler                 0x08000621   Thumb Code    16  stm32f1xx_it.o(.text.DMA1_Channel5_IRQHandler)
+    DebugMon_Handler                         0x08000681   Thumb Code     2  stm32f1xx_it.o(.text.DebugMon_Handler)
+    Error_Handler                            0x08000685   Thumb Code    14  main.o(.text.Error_Handler)
+    HAL_DMA_Abort                            0x080006f1   Thumb Code   124  stm32f1xx_hal_dma.o(.text.HAL_DMA_Abort)
+    HAL_DMA_Abort_IT                         0x0800076d   Thumb Code   284  stm32f1xx_hal_dma.o(.text.HAL_DMA_Abort_IT)
+    HAL_DMA_IRQHandler                       0x08000889   Thumb Code   646  stm32f1xx_hal_dma.o(.text.HAL_DMA_IRQHandler)
+    HAL_DMA_Init                             0x08000b11   Thumb Code   174  stm32f1xx_hal_dma.o(.text.HAL_DMA_Init)
+    HAL_DMA_Start_IT                         0x08000bc1   Thumb Code   202  stm32f1xx_hal_dma.o(.text.HAL_DMA_Start_IT)
+    HAL_GPIO_Init                            0x08000c8d   Thumb Code   798  stm32f1xx_hal_gpio.o(.text.HAL_GPIO_Init)
+    HAL_GPIO_TogglePin                       0x08000fad   Thumb Code    38  stm32f1xx_hal_gpio.o(.text.HAL_GPIO_TogglePin)
+    HAL_GPIO_WritePin                        0x08000fd5   Thumb Code    46  stm32f1xx_hal_gpio.o(.text.HAL_GPIO_WritePin)
+    HAL_GetTick                              0x08001005   Thumb Code    12  stm32f1xx_hal.o(.text.HAL_GetTick)
+    HAL_IncTick                              0x08001011   Thumb Code    26  stm32f1xx_hal.o(.text.HAL_IncTick)
+    HAL_Init                                 0x0800102d   Thumb Code    38  stm32f1xx_hal.o(.text.HAL_Init)
+    HAL_InitTick                             0x08001055   Thumb Code   112  stm32f1xx_hal.o(.text.HAL_InitTick)
+    HAL_MspInit                              0x080010c5   Thumb Code   100  stm32f1xx_hal_msp.o(.text.HAL_MspInit)
+    HAL_NVIC_EnableIRQ                       0x08001129   Thumb Code    20  stm32f1xx_hal_cortex.o(.text.HAL_NVIC_EnableIRQ)
+    HAL_NVIC_SetPriority                     0x0800113d   Thumb Code    50  stm32f1xx_hal_cortex.o(.text.HAL_NVIC_SetPriority)
+    HAL_NVIC_SetPriorityGrouping             0x08001171   Thumb Code    16  stm32f1xx_hal_cortex.o(.text.HAL_NVIC_SetPriorityGrouping)
+    HAL_PCDEx_PMAConfig                      0x08001181   Thumb Code   122  stm32f1xx_hal_pcd_ex.o(.text.HAL_PCDEx_PMAConfig)
+    HAL_PCDEx_SetConnectionState             0x080011fd   Thumb Code    26  usbd_conf.o(.text.HAL_PCDEx_SetConnectionState)
+    HAL_PCD_DataInStageCallback              0x08001219   Thumb Code    38  usbd_conf.o(.text.HAL_PCD_DataInStageCallback)
+    HAL_PCD_DataOutStageCallback             0x08001241   Thumb Code    40  usbd_conf.o(.text.HAL_PCD_DataOutStageCallback)
+    HAL_PCD_EP_Close                         0x08001269   Thumb Code   168  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Close)
+    HAL_PCD_EP_ClrStall                      0x08001311   Thumb Code   200  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_ClrStall)
+    HAL_PCD_EP_GetRxCount                    0x08001d21   Thumb Code    34  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_GetRxCount)
+    HAL_PCD_EP_Open                          0x08001d45   Thumb Code   218  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Open)
+    HAL_PCD_EP_Receive                       0x08001e21   Thumb Code    90  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Receive)
+    HAL_PCD_EP_SetStall                      0x08001e7d   Thumb Code   220  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_SetStall)
+    HAL_PCD_EP_Transmit                      0x08001f59   Thumb Code   102  stm32f1xx_hal_pcd.o(.text.HAL_PCD_EP_Transmit)
+    HAL_PCD_IRQHandler                       0x08001fc1   Thumb Code   516  stm32f1xx_hal_pcd.o(.text.HAL_PCD_IRQHandler)
+    HAL_PCD_Init                             0x080021c5   Thumb Code   516  stm32f1xx_hal_pcd.o(.text.HAL_PCD_Init)
+    HAL_PCD_MspInit                          0x080023c9   Thumb Code    78  usbd_conf.o(.text.HAL_PCD_MspInit)
+    HAL_PCD_ResetCallback                    0x08002419   Thumb Code    56  usbd_conf.o(.text.HAL_PCD_ResetCallback)
+    HAL_PCD_ResumeCallback                   0x08002451   Thumb Code    20  usbd_conf.o(.text.HAL_PCD_ResumeCallback)
+    HAL_PCD_SOFCallback                      0x08002465   Thumb Code    20  usbd_conf.o(.text.HAL_PCD_SOFCallback)
+    HAL_PCD_SetAddress                       0x08002479   Thumb Code    92  stm32f1xx_hal_pcd.o(.text.HAL_PCD_SetAddress)
+    HAL_PCD_SetupStageCallback               0x080024d5   Thumb Code    24  usbd_conf.o(.text.HAL_PCD_SetupStageCallback)
+    HAL_PCD_Start                            0x080024ed   Thumb Code    92  stm32f1xx_hal_pcd.o(.text.HAL_PCD_Start)
+    HAL_PCD_SuspendCallback                  0x08002549   Thumb Code    46  usbd_conf.o(.text.HAL_PCD_SuspendCallback)
+    HAL_RCCEx_PeriphCLKConfig                0x08002579   Thumb Code   456  stm32f1xx_hal_rcc_ex.o(.text.HAL_RCCEx_PeriphCLKConfig)
+    HAL_RCC_ClockConfig                      0x08002741   Thumb Code   598  stm32f1xx_hal_rcc.o(.text.HAL_RCC_ClockConfig)
+    HAL_RCC_GetHCLKFreq                      0x08002999   Thumb Code    12  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetHCLKFreq)
+    HAL_RCC_GetPCLK1Freq                     0x080029a5   Thumb Code    34  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetPCLK1Freq)
+    HAL_RCC_GetPCLK2Freq                     0x080029c9   Thumb Code    34  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetPCLK2Freq)
+    HAL_RCC_GetSysClockFreq                  0x080029ed   Thumb Code   188  stm32f1xx_hal_rcc.o(.text.HAL_RCC_GetSysClockFreq)
+    HAL_RCC_OscConfig                        0x08002aa9   Thumb Code  1658  stm32f1xx_hal_rcc.o(.text.HAL_RCC_OscConfig)
+    HAL_SYSTICK_Config                       0x08003125   Thumb Code    16  stm32f1xx_hal_cortex.o(.text.HAL_SYSTICK_Config)
+    HAL_TIMEx_MasterConfigSynchronization    0x08003135   Thumb Code   220  stm32f1xx_hal_tim_ex.o(.text.HAL_TIMEx_MasterConfigSynchronization)
+    HAL_TIM_Base_Init                        0x08003211   Thumb Code   156  stm32f1xx_hal_tim.o(.text.HAL_TIM_Base_Init)
+    HAL_TIM_Base_MspInit                     0x080032ad   Thumb Code    52  stm32f1xx_hal_msp.o(.text.HAL_TIM_Base_MspInit)
+    HAL_TIM_ConfigClockSource                0x080032e1   Thumb Code   388  stm32f1xx_hal_tim.o(.text.HAL_TIM_ConfigClockSource)
+    HAL_TIM_MspPostInit                      0x08003465   Thumb Code    88  stm32f1xx_hal_msp.o(.text.HAL_TIM_MspPostInit)
+    HAL_TIM_PWM_ConfigChannel                0x080034bd   Thumb Code   322  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_ConfigChannel)
+    HAL_TIM_PWM_Init                         0x08003601   Thumb Code   156  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_Init)
+    HAL_TIM_PWM_MspInit                      0x0800369d   Thumb Code     8  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_MspInit)
+    HAL_TIM_PWM_Start                        0x080036a5   Thumb Code   352  stm32f1xx_hal_tim.o(.text.HAL_TIM_PWM_Start)
+    HAL_UARTEx_RxEventCallback               0x08003805   Thumb Code    12  stm32f1xx_hal_uart.o(.text.HAL_UARTEx_RxEventCallback)
+    HAL_UART_ErrorCallback                   0x08003811   Thumb Code     8  stm32f1xx_hal_uart.o(.text.HAL_UART_ErrorCallback)
+    HAL_UART_IRQHandler                      0x08003819   Thumb Code  1066  stm32f1xx_hal_uart.o(.text.HAL_UART_IRQHandler)
+    HAL_UART_Init                            0x08003c45   Thumb Code   158  stm32f1xx_hal_uart.o(.text.HAL_UART_Init)
+    HAL_UART_MspInit                         0x08003ce5   Thumb Code   242  stm32f1xx_hal_msp.o(.text.HAL_UART_MspInit)
+    HAL_UART_Receive_DMA                     0x08003dd9   Thumb Code    86  stm32f1xx_hal_uart.o(.text.HAL_UART_Receive_DMA)
+    HAL_UART_RxCpltCallback                  0x08003e31   Thumb Code   118  main.o(.text.HAL_UART_RxCpltCallback)
+    HAL_UART_RxHalfCpltCallback              0x08003ea9   Thumb Code     8  stm32f1xx_hal_uart.o(.text.HAL_UART_RxHalfCpltCallback)
+    HAL_UART_Transmit                        0x08003eb1   Thumb Code   304  stm32f1xx_hal_uart.o(.text.HAL_UART_Transmit)
+    HAL_UART_TxCpltCallback                  0x08003fe1   Thumb Code     8  stm32f1xx_hal_uart.o(.text.HAL_UART_TxCpltCallback)
+    HardFault_Handler                        0x08003fe9   Thumb Code     4  stm32f1xx_it.o(.text.HardFault_Handler)
+    MX_USB_DEVICE_Init                       0x08004251   Thumb Code   118  usb_device.o(.text.MX_USB_DEVICE_Init)
+    MemManage_Handler                        0x080042c9   Thumb Code     4  stm32f1xx_it.o(.text.MemManage_Handler)
+    NMI_Handler                              0x080042cd   Thumb Code     4  stm32f1xx_it.o(.text.NMI_Handler)
+    PendSV_Handler                           0x08004a49   Thumb Code     2  stm32f1xx_it.o(.text.PendSV_Handler)
+    SVC_Handler                              0x08004a89   Thumb Code     2  stm32f1xx_it.o(.text.SVC_Handler)
+    SysTick_Handler                          0x08004ae1   Thumb Code     8  stm32f1xx_it.o(.text.SysTick_Handler)
+    SystemClock_Config                       0x08004ae9   Thumb Code   142  main.o(.text.SystemClock_Config)
+    SystemInit                               0x08004b79   Thumb Code     2  system_stm32f1xx.o(.text.SystemInit)
+    TIM_Base_SetConfig                       0x08004b7d   Thumb Code   262  stm32f1xx_hal_tim.o(.text.TIM_Base_SetConfig)
+    TIM_CCxChannelCmd                        0x08004c85   Thumb Code    54  stm32f1xx_hal_tim.o(.text.TIM_CCxChannelCmd)
+    TIM_ETR_SetConfig                        0x08004cbd   Thumb Code    52  stm32f1xx_hal_tim.o(.text.TIM_ETR_SetConfig)
+    TIM_OC2_SetConfig                        0x08004ded   Thumb Code   216  stm32f1xx_hal_tim.o(.text.TIM_OC2_SetConfig)
+    UART_Start_Receive_DMA                   0x080055b9   Thumb Code   268  stm32f1xx_hal_uart.o(.text.UART_Start_Receive_DMA)
+    USART1_IRQHandler                        0x08005835   Thumb Code    16  stm32f1xx_it.o(.text.USART1_IRQHandler)
+    USBD_CDC_GetDeviceQualifierDescriptor    0x080059f5   Thumb Code    22  usbd_cdc.o(.text.USBD_CDC_GetDeviceQualifierDescriptor)
+    USBD_CDC_ReceivePacket                   0x08005b51   Thumb Code    94  usbd_cdc.o(.text.USBD_CDC_ReceivePacket)
+    USBD_CDC_RegisterInterface               0x08005bb1   Thumb Code    42  usbd_cdc.o(.text.USBD_CDC_RegisterInterface)
+    USBD_CDC_SetRxBuffer                     0x08005bdd   Thumb Code    28  usbd_cdc.o(.text.USBD_CDC_SetRxBuffer)
+    USBD_CDC_SetTxBuffer                     0x08005bf9   Thumb Code    42  usbd_cdc.o(.text.USBD_CDC_SetTxBuffer)
+    USBD_CDC_TransmitPacket                  0x08005d85   Thumb Code   102  usbd_cdc.o(.text.USBD_CDC_TransmitPacket)
+    USBD_ClrClassConfig                      0x08005ded   Thumb Code    30  usbd_core.o(.text.USBD_ClrClassConfig)
+    USBD_CtlContinueRx                       0x08005e4d   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlContinueRx)
+    USBD_CtlContinueSendData                 0x08005e71   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlContinueSendData)
+    USBD_CtlError                            0x08005e95   Thumb Code    28  usbd_ctlreq.o(.text.USBD_CtlError)
+    USBD_CtlPrepareRx                        0x08005eb1   Thumb Code    62  usbd_ioreq.o(.text.USBD_CtlPrepareRx)
+    USBD_CtlReceiveStatus                    0x08005ef1   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlReceiveStatus)
+    USBD_CtlSendData                         0x08005f15   Thumb Code    58  usbd_ioreq.o(.text.USBD_CtlSendData)
+    USBD_CtlSendStatus                       0x08005f51   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlSendStatus)
+    USBD_FS_ConfigStrDescriptor              0x08005f75   Thumb Code    78  usbd_desc.o(.text.USBD_FS_ConfigStrDescriptor)
+    USBD_FS_DeviceDescriptor                 0x08005fc5   Thumb Code    26  usbd_desc.o(.text.USBD_FS_DeviceDescriptor)
+    USBD_FS_InterfaceStrDescriptor           0x08005fe1   Thumb Code    78  usbd_desc.o(.text.USBD_FS_InterfaceStrDescriptor)
+    USBD_FS_LangIDStrDescriptor              0x08006031   Thumb Code    26  usbd_desc.o(.text.USBD_FS_LangIDStrDescriptor)
+    USBD_FS_ManufacturerStrDescriptor        0x0800604d   Thumb Code    40  usbd_desc.o(.text.USBD_FS_ManufacturerStrDescriptor)
+    USBD_FS_ProductStrDescriptor             0x08006075   Thumb Code    78  usbd_desc.o(.text.USBD_FS_ProductStrDescriptor)
+    USBD_FS_SerialStrDescriptor              0x080060c5   Thumb Code    32  usbd_desc.o(.text.USBD_FS_SerialStrDescriptor)
+    USBD_GetString                           0x080064b5   Thumb Code   130  usbd_ctlreq.o(.text.USBD_GetString)
+    USBD_Init                                0x0800658d   Thumb Code   100  usbd_core.o(.text.USBD_Init)
+    USBD_LL_ClearStallEP                     0x080065f1   Thumb Code    58  usbd_conf.o(.text.USBD_LL_ClearStallEP)
+    USBD_LL_CloseEP                          0x0800662d   Thumb Code    58  usbd_conf.o(.text.USBD_LL_CloseEP)
+    USBD_LL_DataInStage                      0x08006669   Thumb Code   354  usbd_core.o(.text.USBD_LL_DataInStage)
+    USBD_LL_DataOutStage                     0x080067cd   Thumb Code   258  usbd_core.o(.text.USBD_LL_DataOutStage)
+    USBD_LL_GetRxDataSize                    0x080068d1   Thumb Code    28  usbd_conf.o(.text.USBD_LL_GetRxDataSize)
+    USBD_LL_Init                             0x080068ed   Thumb Code   160  usbd_conf.o(.text.USBD_LL_Init)
+    USBD_LL_IsStallEP                        0x0800698d   Thumb Code    90  usbd_conf.o(.text.USBD_LL_IsStallEP)
+    USBD_LL_OpenEP                           0x080069e9   Thumb Code    74  usbd_conf.o(.text.USBD_LL_OpenEP)
+    USBD_LL_PrepareReceive                   0x08006a35   Thumb Code    70  usbd_conf.o(.text.USBD_LL_PrepareReceive)
+    USBD_LL_Reset                            0x08006a7d   Thumb Code   116  usbd_core.o(.text.USBD_LL_Reset)
+    USBD_LL_Resume                           0x08006af1   Thumb Code    34  usbd_core.o(.text.USBD_LL_Resume)
+    USBD_LL_SOF                              0x08006b15   Thumb Code    50  usbd_core.o(.text.USBD_LL_SOF)
+    USBD_LL_SetSpeed                         0x08006b49   Thumb Code    22  usbd_core.o(.text.USBD_LL_SetSpeed)
+    USBD_LL_SetUSBAddress                    0x08006b61   Thumb Code    58  usbd_conf.o(.text.USBD_LL_SetUSBAddress)
+    USBD_LL_SetupStage                       0x08006b9d   Thumb Code   130  usbd_core.o(.text.USBD_LL_SetupStage)
+    USBD_LL_StallEP                          0x08006c21   Thumb Code    58  usbd_conf.o(.text.USBD_LL_StallEP)
+    USBD_LL_Start                            0x08006c5d   Thumb Code    50  usbd_conf.o(.text.USBD_LL_Start)
+    USBD_LL_Suspend                          0x08006c91   Thumb Code    28  usbd_core.o(.text.USBD_LL_Suspend)
+    USBD_LL_Transmit                         0x08006cad   Thumb Code    70  usbd_conf.o(.text.USBD_LL_Transmit)
+    USBD_ParseSetupRequest                   0x08006cf5   Thumb Code    68  usbd_ctlreq.o(.text.USBD_ParseSetupRequest)
+    USBD_RegisterClass                       0x08006d39   Thumb Code    50  usbd_core.o(.text.USBD_RegisterClass)
+    USBD_RunTestMode                         0x08006d6d   Thumb Code    10  usbd_core.o(.text.USBD_RunTestMode)
+    USBD_SetClassConfig                      0x08006e05   Thumb Code    62  usbd_core.o(.text.USBD_SetClassConfig)
+    USBD_Start                               0x08006fa5   Thumb Code    18  usbd_core.o(.text.USBD_Start)
+    USBD_StdDevReq                           0x08006fb9   Thumb Code   188  usbd_ctlreq.o(.text.USBD_StdDevReq)
+    USBD_StdEPReq                            0x08007075   Thumb Code   822  usbd_ctlreq.o(.text.USBD_StdEPReq)
+    USBD_StdItfReq                           0x080073ad   Thumb Code   152  usbd_ctlreq.o(.text.USBD_StdItfReq)
+    USBD_static_free                         0x08007445   Thumb Code     8  usbd_conf.o(.text.USBD_static_free)
+    USBD_static_malloc                       0x0800744d   Thumb Code    16  usbd_conf.o(.text.USBD_static_malloc)
+    USB_ActivateEndpoint                     0x0800745d   Thumb Code  1686  stm32f1xx_ll_usb.o(.text.USB_ActivateEndpoint)
+    USB_CoreInit                             0x08007af5   Thumb Code    32  stm32f1xx_ll_usb.o(.text.USB_CoreInit)
+    USB_DeactivateEndpoint                   0x08007b15   Thumb Code   864  stm32f1xx_ll_usb.o(.text.USB_DeactivateEndpoint)
+    USB_DevConnect                           0x08007e75   Thumb Code    10  stm32f1xx_ll_usb.o(.text.USB_DevConnect)
+    USB_DevDisconnect                        0x08007e81   Thumb Code    10  stm32f1xx_ll_usb.o(.text.USB_DevDisconnect)
+    USB_DevInit                              0x08007e8d   Thumb Code    58  stm32f1xx_ll_usb.o(.text.USB_DevInit)
+    USB_DisableGlobalInt                     0x08007ec9   Thumb Code    30  stm32f1xx_ll_usb.o(.text.USB_DisableGlobalInt)
+    USB_EP0_OutStart                         0x08007ee9   Thumb Code    12  stm32f1xx_ll_usb.o(.text.USB_EP0_OutStart)
+    USB_EPClearStall                         0x08007ef5   Thumb Code   328  stm32f1xx_ll_usb.o(.text.USB_EPClearStall)
+    USB_EPSetStall                           0x0800803d   Thumb Code   136  stm32f1xx_ll_usb.o(.text.USB_EPSetStall)
+    USB_EPStartXfer                          0x080080c5   Thumb Code  3606  stm32f1xx_ll_usb.o(.text.USB_EPStartXfer)
+    USB_EnableGlobalInt                      0x08008edd   Thumb Code    30  stm32f1xx_ll_usb.o(.text.USB_EnableGlobalInt)
+    USB_LP_CAN1_RX0_IRQHandler               0x08008efd   Thumb Code    16  stm32f1xx_it.o(.text.USB_LP_CAN1_RX0_IRQHandler)
+    USB_ReadInterrupts                       0x08008f0d   Thumb Code    18  stm32f1xx_ll_usb.o(.text.USB_ReadInterrupts)
+    USB_ReadPMA                              0x08008f21   Thumb Code   140  stm32f1xx_ll_usb.o(.text.USB_ReadPMA)
+    USB_SetCurrentMode                       0x08008fad   Thumb Code    14  stm32f1xx_ll_usb.o(.text.USB_SetCurrentMode)
+    USB_SetDevAddress                        0x08008fbd   Thumb Code    32  stm32f1xx_ll_usb.o(.text.USB_SetDevAddress)
+    USB_WritePMA                             0x08008fdd   Thumb Code   130  stm32f1xx_ll_usb.o(.text.USB_WritePMA)
+    UsageFault_Handler                       0x08009061   Thumb Code     4  stm32f1xx_it.o(.text.UsageFault_Handler)
+    main                                     0x08009125   Thumb Code   336  main.o(.text.main)
+    AHBPrescTable                            0x08009274   Data          16  system_stm32f1xx.o(.rodata.AHBPrescTable)
+    APBPrescTable                            0x08009284   Data           8  system_stm32f1xx.o(.rodata.APBPrescTable)
+    CRC08_Table                              0x0800928c   Data         256  crcs.o(.rodata.CRC08_Table)
+    Region$$Table$$Base                      0x080093e0   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08009400   Number         0  anon$$obj.o(Region$$Table)
     FS_Desc                                  0x20000000   Data          28  usbd_desc.o(.data.FS_Desc)
     SystemCoreClock                          0x2000001c   Data           4  system_stm32f1xx.o(.data.SystemCoreClock)
     USBD_CDC                                 0x20000020   Data          56  usbd_cdc.o(.data.USBD_CDC)
@@ -3210,7 +3209,6 @@ Image Symbol Table
     uwTickFreq                               0x20000172   Data           1  stm32f1xx_hal.o(.data.uwTickFreq)
     uwTickPrio                               0x20000174   Data           4  stm32f1xx_hal.o(.data.uwTickPrio)
     __libspace_start                         0x20000178   Data          96  libspace.o(.bss)
-    CDC_RX_buf_len                           0x200001d8   Data           1  main.o(.bss.CDC_RX_buf_len)
     __temporary_stack_top$libspace           0x200001d8   Data           0  libspace.o(.bss)
     USBD_StrDesc                             0x200001dc   Data         512  usbd_desc.o(.bss.USBD_StrDesc)
     UserRxBufferFS                           0x200005fc   Data        1024  usbd_cdc_if.o(.bss.UserRxBufferFS)
@@ -3223,7 +3221,10 @@ Image Symbol Table
     rx_done                                  0x2000146c   Data           1  main.o(.bss.rx_done)
     servo_angle                              0x2000146d   Data           1  main.o(.bss.servo_angle)
     usart_rx_buf                             0x2000146e   Data           3  main.o(.bss.usart_rx_buf)
+    usb_error_count                          0x20001474   Data           4  usbd_cdc_if.o(.bss.usb_error_count)
     usb_rx_copy                              0x20001478   Data          64  usbd_cdc_if.o(.bss.usb_rx_copy)
+    usb_rx_len                               0x200014b8   Data           4  usbd_cdc_if.o(.bss.usb_rx_len)
+    usb_rx_pending                           0x200014bc   Data           4  usbd_cdc_if.o(.bss.usb_rx_pending)
     uwTick                                   0x200014c0   Data           4  stm32f1xx_hal.o(.bss.uwTick)
 
 
@@ -3234,456 +3235,457 @@ Memory Map of the image
 
   Image Entry point : 0x080000ed
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x000094a0, Max: 0x00010000, ABSOLUTE, COMPRESSED[0x000093e8])
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00009578, Max: 0x00010000, ABSOLUTE, COMPRESSED[0x000094c0])
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00009328, Max: 0x00010000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00009400, Max: 0x00010000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x000000ec   Data   RO            3    RESET               startup_stm32f103xb.o
-    0x080000ec   0x080000ec   0x00000008   Code   RO         1445  * !!!main             c_w.l(__main.o)
-    0x080000f4   0x080000f4   0x0000005c   Code   RO         1614    !!!scatter          c_w.l(__scatter.o)
-    0x08000150   0x08000150   0x0000005a   Code   RO         1612    !!dczerorl2         c_w.l(__dczerorl2.o)
+    0x080000ec   0x080000ec   0x00000008   Code   RO         1443  * !!!main             c_w.l(__main.o)
+    0x080000f4   0x080000f4   0x0000005c   Code   RO         1612    !!!scatter          c_w.l(__scatter.o)
+    0x08000150   0x08000150   0x0000005a   Code   RO         1610    !!dczerorl2         c_w.l(__dczerorl2.o)
     0x080001aa   0x080001aa   0x00000002   PAD
-    0x080001ac   0x080001ac   0x00000002   Code   RO         1615    !!handler_null      c_w.l(__scatter.o)
+    0x080001ac   0x080001ac   0x00000002   Code   RO         1613    !!handler_null      c_w.l(__scatter.o)
     0x080001ae   0x080001ae   0x00000002   PAD
-    0x080001b0   0x080001b0   0x0000001c   Code   RO         1618    !!handler_zi        c_w.l(__scatter_zi.o)
-    0x080001cc   0x080001cc   0x00000002   Code   RO         1474    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1481    .ARM.Collect$$libinit$$00000002  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1483    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1485    .ARM.Collect$$libinit$$00000006  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1488    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1490    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1492    .ARM.Collect$$libinit$$00000010  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1495    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1497    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1499    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1501    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1503    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1505    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1507    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1509    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1511    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1513    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1515    .ARM.Collect$$libinit$$00000027  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1519    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1521    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1523    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000000   Code   RO         1525    .ARM.Collect$$libinit$$00000034  c_w.l(libinit2.o)
-    0x080001ce   0x080001ce   0x00000002   Code   RO         1526    .ARM.Collect$$libinit$$00000035  c_w.l(libinit2.o)
-    0x080001d0   0x080001d0   0x00000002   Code   RO         1548    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
-    0x080001d2   0x080001d2   0x00000000   Code   RO         1563    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
-    0x080001d2   0x080001d2   0x00000000   Code   RO         1565    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
-    0x080001d2   0x080001d2   0x00000000   Code   RO         1568    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
-    0x080001d2   0x080001d2   0x00000000   Code   RO         1571    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
-    0x080001d2   0x080001d2   0x00000000   Code   RO         1573    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
-    0x080001d2   0x080001d2   0x00000000   Code   RO         1576    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
-    0x080001d2   0x080001d2   0x00000002   Code   RO         1577    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
-    0x080001d4   0x080001d4   0x00000000   Code   RO         1447    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
-    0x080001d4   0x080001d4   0x00000000   Code   RO         1451    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
-    0x080001d4   0x080001d4   0x00000006   Code   RO         1463    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
-    0x080001da   0x080001da   0x00000000   Code   RO         1453    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
-    0x080001da   0x080001da   0x00000004   Code   RO         1454    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
-    0x080001de   0x080001de   0x00000000   Code   RO         1456    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
-    0x080001de   0x080001de   0x00000008   Code   RO         1457    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
-    0x080001e6   0x080001e6   0x00000002   Code   RO         1478    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
-    0x080001e8   0x080001e8   0x00000000   Code   RO         1528    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
-    0x080001e8   0x080001e8   0x00000004   Code   RO         1529    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
-    0x080001ec   0x080001ec   0x00000006   Code   RO         1530    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
+    0x080001b0   0x080001b0   0x0000001c   Code   RO         1616    !!handler_zi        c_w.l(__scatter_zi.o)
+    0x080001cc   0x080001cc   0x00000002   Code   RO         1472    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1479    .ARM.Collect$$libinit$$00000002  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1481    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1483    .ARM.Collect$$libinit$$00000006  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1486    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1488    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1490    .ARM.Collect$$libinit$$00000010  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1493    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1495    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1497    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1499    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1501    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1503    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1505    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1507    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1509    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1511    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1513    .ARM.Collect$$libinit$$00000027  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1517    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1519    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1521    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000000   Code   RO         1523    .ARM.Collect$$libinit$$00000034  c_w.l(libinit2.o)
+    0x080001ce   0x080001ce   0x00000002   Code   RO         1524    .ARM.Collect$$libinit$$00000035  c_w.l(libinit2.o)
+    0x080001d0   0x080001d0   0x00000002   Code   RO         1546    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
+    0x080001d2   0x080001d2   0x00000000   Code   RO         1561    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
+    0x080001d2   0x080001d2   0x00000000   Code   RO         1563    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
+    0x080001d2   0x080001d2   0x00000000   Code   RO         1566    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
+    0x080001d2   0x080001d2   0x00000000   Code   RO         1569    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
+    0x080001d2   0x080001d2   0x00000000   Code   RO         1571    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
+    0x080001d2   0x080001d2   0x00000000   Code   RO         1574    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
+    0x080001d2   0x080001d2   0x00000002   Code   RO         1575    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
+    0x080001d4   0x080001d4   0x00000000   Code   RO         1445    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
+    0x080001d4   0x080001d4   0x00000000   Code   RO         1449    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
+    0x080001d4   0x080001d4   0x00000006   Code   RO         1461    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
+    0x080001da   0x080001da   0x00000000   Code   RO         1451    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
+    0x080001da   0x080001da   0x00000004   Code   RO         1452    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
+    0x080001de   0x080001de   0x00000000   Code   RO         1454    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
+    0x080001de   0x080001de   0x00000008   Code   RO         1455    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
+    0x080001e6   0x080001e6   0x00000002   Code   RO         1476    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
+    0x080001e8   0x080001e8   0x00000000   Code   RO         1526    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
+    0x080001e8   0x080001e8   0x00000004   Code   RO         1527    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
+    0x080001ec   0x080001ec   0x00000006   Code   RO         1528    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
     0x080001f2   0x080001f2   0x00000002   PAD
     0x080001f4   0x080001f4   0x00000040   Code   RO            4    .text               startup_stm32f103xb.o
-    0x08000234   0x08000234   0x0000008a   Code   RO         1439    .text               c_w.l(rt_memcpy_v6.o)
-    0x080002be   0x080002be   0x0000004e   Code   RO         1441    .text               c_w.l(rt_memclr_w.o)
-    0x0800030c   0x0800030c   0x00000006   Code   RO         1443    .text               c_w.l(heapauxi.o)
-    0x08000312   0x08000312   0x00000064   Code   RO         1448    .text               c_w.l(rt_memcpy_w.o)
-    0x08000376   0x08000376   0x0000004a   Code   RO         1465    .text               c_w.l(sys_stackheap_outer.o)
-    0x080003c0   0x080003c0   0x00000012   Code   RO         1467    .text               c_w.l(exit.o)
+    0x08000234   0x08000234   0x0000008a   Code   RO         1437    .text               c_w.l(rt_memcpy_v6.o)
+    0x080002be   0x080002be   0x0000004e   Code   RO         1439    .text               c_w.l(rt_memclr_w.o)
+    0x0800030c   0x0800030c   0x00000006   Code   RO         1441    .text               c_w.l(heapauxi.o)
+    0x08000312   0x08000312   0x00000064   Code   RO         1446    .text               c_w.l(rt_memcpy_w.o)
+    0x08000376   0x08000376   0x0000004a   Code   RO         1463    .text               c_w.l(sys_stackheap_outer.o)
+    0x080003c0   0x080003c0   0x00000012   Code   RO         1465    .text               c_w.l(exit.o)
     0x080003d2   0x080003d2   0x00000002   PAD
-    0x080003d4   0x080003d4   0x00000008   Code   RO         1475    .text               c_w.l(libspace.o)
-    0x080003dc   0x080003dc   0x0000000c   Code   RO         1538    .text               c_w.l(sys_exit.o)
-    0x080003e8   0x080003e8   0x00000002   Code   RO         1553    .text               c_w.l(use_no_semi.o)
-    0x080003ea   0x080003ea   0x00000000   Code   RO         1555    .text               c_w.l(indicate_semi.o)
+    0x080003d4   0x080003d4   0x00000008   Code   RO         1473    .text               c_w.l(libspace.o)
+    0x080003dc   0x080003dc   0x0000000c   Code   RO         1536    .text               c_w.l(sys_exit.o)
+    0x080003e8   0x080003e8   0x00000002   Code   RO         1551    .text               c_w.l(use_no_semi.o)
+    0x080003ea   0x080003ea   0x00000000   Code   RO         1553    .text               c_w.l(indicate_semi.o)
     0x080003ea   0x080003ea   0x00000002   PAD
     0x080003ec   0x080003ec   0x00000036   Code   RO           36    .text.Angle_to_CCR  main.o
     0x08000422   0x08000422   0x00000002   PAD
-    0x08000424   0x08000424   0x00000004   Code   RO           77    .text.BusFault_Handler  stm32f1xx_it.o
-    0x08000428   0x08000428   0x0000005c   Code   RO         1196    .text.CDC_Control_FS  usbd_cdc_if.o
-    0x08000484   0x08000484   0x00000018   Code   RO         1194    .text.CDC_DeInit_FS  usbd_cdc_if.o
-    0x0800049c   0x0800049c   0x00000046   Code   RO         1192    .text.CDC_Init_FS   usbd_cdc_if.o
+    0x08000424   0x08000424   0x00000004   Code   RO           75    .text.BusFault_Handler  stm32f1xx_it.o
+    0x08000428   0x08000428   0x0000005c   Code   RO         1194    .text.CDC_Control_FS  usbd_cdc_if.o
+    0x08000484   0x08000484   0x00000018   Code   RO         1192    .text.CDC_DeInit_FS  usbd_cdc_if.o
+    0x0800049c   0x0800049c   0x00000046   Code   RO         1190    .text.CDC_Init_FS   usbd_cdc_if.o
     0x080004e2   0x080004e2   0x00000002   PAD
-    0x080004e4   0x080004e4   0x0000009a   Code   RO         1198    .text.CDC_Receive_FS  usbd_cdc_if.o
+    0x080004e4   0x080004e4   0x0000009a   Code   RO         1196    .text.CDC_Receive_FS  usbd_cdc_if.o
     0x0800057e   0x0800057e   0x00000002   PAD
-    0x08000580   0x08000580   0x00000060   Code   RO         1200    .text.CDC_Transmit_FS  usbd_cdc_if.o
+    0x08000580   0x08000580   0x00000060   Code   RO         1198    .text.CDC_Transmit_FS  usbd_cdc_if.o
     0x080005e0   0x080005e0   0x0000003e   Code   RO           11    .text.CRC08_Calculate  crcs.o
     0x0800061e   0x0800061e   0x00000002   PAD
-    0x08000620   0x08000620   0x00000042   Code   RO           13    .text.CRC08_Verify  crcs.o
-    0x08000662   0x08000662   0x00000002   PAD
-    0x08000664   0x08000664   0x00000010   Code   RO           89    .text.DMA1_Channel5_IRQHandler  stm32f1xx_it.o
-    0x08000674   0x08000674   0x00000050   Code   RO          436    .text.DMA_SetConfig  stm32f1xx_hal_dma.o
-    0x080006c4   0x080006c4   0x00000002   Code   RO           83    .text.DebugMon_Handler  stm32f1xx_it.o
-    0x080006c6   0x080006c6   0x00000002   PAD
-    0x080006c8   0x080006c8   0x0000000e   Code   RO           50    .text.Error_Handler  main.o
-    0x080006d6   0x080006d6   0x00000002   PAD
-    0x080006d8   0x080006d8   0x0000005c   Code   RO         1175    .text.Get_SerialNum  usbd_desc.o
-    0x08000734   0x08000734   0x0000007c   Code   RO          440    .text.HAL_DMA_Abort  stm32f1xx_hal_dma.o
-    0x080007b0   0x080007b0   0x0000011c   Code   RO          442    .text.HAL_DMA_Abort_IT  stm32f1xx_hal_dma.o
-    0x080008cc   0x080008cc   0x00000286   Code   RO          446    .text.HAL_DMA_IRQHandler  stm32f1xx_hal_dma.o
-    0x08000b52   0x08000b52   0x00000002   PAD
-    0x08000b54   0x08000b54   0x000000ae   Code   RO          430    .text.HAL_DMA_Init  stm32f1xx_hal_dma.o
-    0x08000c02   0x08000c02   0x00000002   PAD
-    0x08000c04   0x08000c04   0x000000ca   Code   RO          438    .text.HAL_DMA_Start_IT  stm32f1xx_hal_dma.o
-    0x08000cce   0x08000cce   0x00000002   PAD
-    0x08000cd0   0x08000cd0   0x0000031e   Code   RO          407    .text.HAL_GPIO_Init  stm32f1xx_hal_gpio.o
-    0x08000fee   0x08000fee   0x00000002   PAD
-    0x08000ff0   0x08000ff0   0x0000000c   Code   RO          305    .text.HAL_GetTick   stm32f1xx_hal.o
-    0x08000ffc   0x08000ffc   0x0000001a   Code   RO          303    .text.HAL_IncTick   stm32f1xx_hal.o
-    0x08001016   0x08001016   0x00000002   PAD
-    0x08001018   0x08001018   0x00000026   Code   RO          293    .text.HAL_Init      stm32f1xx_hal.o
-    0x0800103e   0x0800103e   0x00000002   PAD
-    0x08001040   0x08001040   0x00000070   Code   RO          295    .text.HAL_InitTick  stm32f1xx_hal.o
-    0x080010b0   0x080010b0   0x00000064   Code   RO          102    .text.HAL_MspInit   stm32f1xx_hal_msp.o
-    0x08001114   0x08001114   0x00000014   Code   RO          475    .text.HAL_NVIC_EnableIRQ  stm32f1xx_hal_cortex.o
-    0x08001128   0x08001128   0x00000032   Code   RO          467    .text.HAL_NVIC_SetPriority  stm32f1xx_hal_cortex.o
-    0x0800115a   0x0800115a   0x00000002   PAD
-    0x0800115c   0x0800115c   0x00000010   Code   RO          463    .text.HAL_NVIC_SetPriorityGrouping  stm32f1xx_hal_cortex.o
-    0x0800116c   0x0800116c   0x0000007a   Code   RO          215    .text.HAL_PCDEx_PMAConfig  stm32f1xx_hal_pcd_ex.o
-    0x080011e6   0x080011e6   0x00000002   PAD
-    0x080011e8   0x080011e8   0x0000001a   Code   RO         1281    .text.HAL_PCDEx_SetConnectionState  usbd_conf.o
-    0x08001202   0x08001202   0x00000002   PAD
-    0x08001204   0x08001204   0x00000026   Code   RO         1227    .text.HAL_PCD_DataInStageCallback  usbd_conf.o
-    0x0800122a   0x0800122a   0x00000002   PAD
-    0x0800122c   0x0800122c   0x00000028   Code   RO         1225    .text.HAL_PCD_DataOutStageCallback  usbd_conf.o
-    0x08001254   0x08001254   0x000000a8   Code   RO          182    .text.HAL_PCD_EP_Close  stm32f1xx_hal_pcd.o
-    0x080012fc   0x080012fc   0x000000c8   Code   RO          192    .text.HAL_PCD_EP_ClrStall  stm32f1xx_hal_pcd.o
-    0x080013c4   0x080013c4   0x000001fc   Code   RO          204    .text.HAL_PCD_EP_DB_Receive  stm32f1xx_hal_pcd.o
-    0x080015c0   0x080015c0   0x0000074c   Code   RO          206    .text.HAL_PCD_EP_DB_Transmit  stm32f1xx_hal_pcd.o
-    0x08001d0c   0x08001d0c   0x00000022   Code   RO          186    .text.HAL_PCD_EP_GetRxCount  stm32f1xx_hal_pcd.o
-    0x08001d2e   0x08001d2e   0x00000002   PAD
-    0x08001d30   0x08001d30   0x000000da   Code   RO          180    .text.HAL_PCD_EP_Open  stm32f1xx_hal_pcd.o
-    0x08001e0a   0x08001e0a   0x00000002   PAD
-    0x08001e0c   0x08001e0c   0x0000005a   Code   RO          184    .text.HAL_PCD_EP_Receive  stm32f1xx_hal_pcd.o
-    0x08001e66   0x08001e66   0x00000002   PAD
-    0x08001e68   0x08001e68   0x000000dc   Code   RO          190    .text.HAL_PCD_EP_SetStall  stm32f1xx_hal_pcd.o
-    0x08001f44   0x08001f44   0x00000066   Code   RO          188    .text.HAL_PCD_EP_Transmit  stm32f1xx_hal_pcd.o
-    0x08001faa   0x08001faa   0x00000002   PAD
-    0x08001fac   0x08001fac   0x00000204   Code   RO          146    .text.HAL_PCD_IRQHandler  stm32f1xx_hal_pcd.o
-    0x080021b0   0x080021b0   0x00000204   Code   RO          134    .text.HAL_PCD_Init  stm32f1xx_hal_pcd.o
-    0x080023b4   0x080023b4   0x0000004e   Code   RO         1219    .text.HAL_PCD_MspInit  usbd_conf.o
-    0x08002402   0x08002402   0x00000002   PAD
-    0x08002404   0x08002404   0x00000038   Code   RO         1231    .text.HAL_PCD_ResetCallback  usbd_conf.o
-    0x0800243c   0x0800243c   0x00000014   Code   RO         1235    .text.HAL_PCD_ResumeCallback  usbd_conf.o
-    0x08002450   0x08002450   0x00000014   Code   RO         1229    .text.HAL_PCD_SOFCallback  usbd_conf.o
-    0x08002464   0x08002464   0x0000005c   Code   RO          152    .text.HAL_PCD_SetAddress  stm32f1xx_hal_pcd.o
-    0x080024c0   0x080024c0   0x00000018   Code   RO         1223    .text.HAL_PCD_SetupStageCallback  usbd_conf.o
-    0x080024d8   0x080024d8   0x0000005c   Code   RO          142    .text.HAL_PCD_Start  stm32f1xx_hal_pcd.o
-    0x08002534   0x08002534   0x0000002e   Code   RO         1233    .text.HAL_PCD_SuspendCallback  usbd_conf.o
-    0x08002562   0x08002562   0x00000002   PAD
-    0x08002564   0x08002564   0x000001c8   Code   RO          392    .text.HAL_RCCEx_PeriphCLKConfig  stm32f1xx_hal_rcc_ex.o
-    0x0800272c   0x0800272c   0x00000256   Code   RO          359    .text.HAL_RCC_ClockConfig  stm32f1xx_hal_rcc.o
-    0x08002982   0x08002982   0x00000002   PAD
-    0x08002984   0x08002984   0x0000000c   Code   RO          369    .text.HAL_RCC_GetHCLKFreq  stm32f1xx_hal_rcc.o
-    0x08002990   0x08002990   0x00000022   Code   RO          371    .text.HAL_RCC_GetPCLK1Freq  stm32f1xx_hal_rcc.o
-    0x080029b2   0x080029b2   0x00000002   PAD
-    0x080029b4   0x080029b4   0x00000022   Code   RO          373    .text.HAL_RCC_GetPCLK2Freq  stm32f1xx_hal_rcc.o
-    0x080029d6   0x080029d6   0x00000002   PAD
-    0x080029d8   0x080029d8   0x000000bc   Code   RO          361    .text.HAL_RCC_GetSysClockFreq  stm32f1xx_hal_rcc.o
-    0x08002a94   0x08002a94   0x0000067a   Code   RO          355    .text.HAL_RCC_OscConfig  stm32f1xx_hal_rcc.o
-    0x0800310e   0x0800310e   0x00000002   PAD
-    0x08003110   0x08003110   0x00000010   Code   RO          487    .text.HAL_SYSTICK_Config  stm32f1xx_hal_cortex.o
-    0x08003120   0x08003120   0x000000dc   Code   RO          984    .text.HAL_TIMEx_MasterConfigSynchronization  stm32f1xx_hal_tim_ex.o
-    0x080031fc   0x080031fc   0x0000009c   Code   RO          671    .text.HAL_TIM_Base_Init  stm32f1xx_hal_tim.o
-    0x08003298   0x08003298   0x00000034   Code   RO          104    .text.HAL_TIM_Base_MspInit  stm32f1xx_hal_msp.o
-    0x080032cc   0x080032cc   0x00000184   Code   RO          863    .text.HAL_TIM_ConfigClockSource  stm32f1xx_hal_tim.o
-    0x08003450   0x08003450   0x00000058   Code   RO          106    .text.HAL_TIM_MspPostInit  stm32f1xx_hal_msp.o
-    0x080034a8   0x080034a8   0x00000142   Code   RO          837    .text.HAL_TIM_PWM_ConfigChannel  stm32f1xx_hal_tim.o
-    0x080035ea   0x080035ea   0x00000002   PAD
-    0x080035ec   0x080035ec   0x0000009c   Code   RO          725    .text.HAL_TIM_PWM_Init  stm32f1xx_hal_tim.o
-    0x08003688   0x08003688   0x00000008   Code   RO          727    .text.HAL_TIM_PWM_MspInit  stm32f1xx_hal_tim.o
-    0x08003690   0x08003690   0x00000160   Code   RO          733    .text.HAL_TIM_PWM_Start  stm32f1xx_hal_tim.o
-    0x080037f0   0x080037f0   0x0000000c   Code   RO         1099    .text.HAL_UARTEx_RxEventCallback  stm32f1xx_hal_uart.o
-    0x080037fc   0x080037fc   0x00000008   Code   RO         1097    .text.HAL_UART_ErrorCallback  stm32f1xx_hal_uart.o
-    0x08003804   0x08003804   0x0000042a   Code   RO         1091    .text.HAL_UART_IRQHandler  stm32f1xx_hal_uart.o
-    0x08003c2e   0x08003c2e   0x00000002   PAD
-    0x08003c30   0x08003c30   0x0000009e   Code   RO         1007    .text.HAL_UART_Init  stm32f1xx_hal_uart.o
-    0x08003cce   0x08003cce   0x00000002   PAD
-    0x08003cd0   0x08003cd0   0x000000f2   Code   RO          110    .text.HAL_UART_MspInit  stm32f1xx_hal_msp.o
-    0x08003dc2   0x08003dc2   0x00000002   PAD
-    0x08003dc4   0x08003dc4   0x00000056   Code   RO         1043    .text.HAL_UART_Receive_DMA  stm32f1xx_hal_uart.o
-    0x08003e1a   0x08003e1a   0x00000002   PAD
-    0x08003e1c   0x08003e1c   0x00000040   Code   RO           52    .text.HAL_UART_RxCpltCallback  main.o
-    0x08003e5c   0x08003e5c   0x00000008   Code   RO         1111    .text.HAL_UART_RxHalfCpltCallback  stm32f1xx_hal_uart.o
-    0x08003e64   0x08003e64   0x00000130   Code   RO         1023    .text.HAL_UART_Transmit  stm32f1xx_hal_uart.o
-    0x08003f94   0x08003f94   0x00000008   Code   RO         1105    .text.HAL_UART_TxCpltCallback  stm32f1xx_hal_uart.o
-    0x08003f9c   0x08003f9c   0x00000004   Code   RO           73    .text.HardFault_Handler  stm32f1xx_it.o
-    0x08003fa0   0x08003fa0   0x0000007a   Code   RO         1177    .text.IntToUnicode  usbd_desc.o
-    0x0800401a   0x0800401a   0x00000002   PAD
-    0x0800401c   0x0800401c   0x00000038   Code   RO           44    .text.MX_DMA_Init   main.o
-    0x08004054   0x08004054   0x00000042   Code   RO           42    .text.MX_GPIO_Init  main.o
-    0x08004096   0x08004096   0x00000002   PAD
-    0x08004098   0x08004098   0x000000d4   Code   RO           46    .text.MX_TIM2_Init  main.o
-    0x0800416c   0x0800416c   0x00000040   Code   RO           48    .text.MX_USART1_UART_Init  main.o
-    0x080041ac   0x080041ac   0x00000076   Code   RO         1152    .text.MX_USB_DEVICE_Init  usb_device.o
-    0x08004222   0x08004222   0x00000002   PAD
-    0x08004224   0x08004224   0x00000004   Code   RO           75    .text.MemManage_Handler  stm32f1xx_it.o
-    0x08004228   0x08004228   0x00000004   Code   RO           71    .text.NMI_Handler   stm32f1xx_it.o
-    0x0800422c   0x0800422c   0x0000006c   Code   RO          473    .text.NVIC_EncodePriority  stm32f1xx_hal_cortex.o
-    0x08004298   0x08004298   0x0000070c   Code   RO          148    .text.PCD_EP_ISR_Handler  stm32f1xx_hal_pcd.o
-    0x080049a4   0x080049a4   0x00000002   Code   RO           85    .text.PendSV_Handler  stm32f1xx_it.o
-    0x080049a6   0x080049a6   0x00000002   PAD
-    0x080049a8   0x080049a8   0x0000003a   Code   RO          357    .text.RCC_Delay     stm32f1xx_hal_rcc.o
-    0x080049e2   0x080049e2   0x00000002   PAD
-    0x080049e4   0x080049e4   0x00000002   Code   RO           81    .text.SVC_Handler   stm32f1xx_it.o
-    0x080049e6   0x080049e6   0x00000002   PAD
-    0x080049e8   0x080049e8   0x00000052   Code   RO          489    .text.SysTick_Config  stm32f1xx_hal_cortex.o
-    0x08004a3a   0x08004a3a   0x00000002   PAD
-    0x08004a3c   0x08004a3c   0x00000008   Code   RO           87    .text.SysTick_Handler  stm32f1xx_it.o
-    0x08004a44   0x08004a44   0x0000008e   Code   RO           40    .text.SystemClock_Config  main.o
-    0x08004ad2   0x08004ad2   0x00000002   PAD
-    0x08004ad4   0x08004ad4   0x00000002   Code   RO         1138    .text.SystemInit    system_stm32f1xx.o
-    0x08004ad6   0x08004ad6   0x00000002   PAD
-    0x08004ad8   0x08004ad8   0x00000106   Code   RO          675    .text.TIM_Base_SetConfig  stm32f1xx_hal_tim.o
-    0x08004bde   0x08004bde   0x00000002   PAD
-    0x08004be0   0x08004be0   0x00000036   Code   RO          709    .text.TIM_CCxChannelCmd  stm32f1xx_hal_tim.o
-    0x08004c16   0x08004c16   0x00000002   PAD
-    0x08004c18   0x08004c18   0x00000034   Code   RO          861    .text.TIM_ETR_SetConfig  stm32f1xx_hal_tim.o
-    0x08004c4c   0x08004c4c   0x0000002a   Code   RO          867    .text.TIM_ITRx_SetConfig  stm32f1xx_hal_tim.o
-    0x08004c76   0x08004c76   0x00000002   PAD
-    0x08004c78   0x08004c78   0x000000ce   Code   RO          819    .text.TIM_OC1_SetConfig  stm32f1xx_hal_tim.o
-    0x08004d46   0x08004d46   0x00000002   PAD
-    0x08004d48   0x08004d48   0x000000d8   Code   RO          821    .text.TIM_OC2_SetConfig  stm32f1xx_hal_tim.o
-    0x08004e20   0x08004e20   0x000000d6   Code   RO          823    .text.TIM_OC3_SetConfig  stm32f1xx_hal_tim.o
-    0x08004ef6   0x08004ef6   0x00000002   PAD
-    0x08004ef8   0x08004ef8   0x00000096   Code   RO          825    .text.TIM_OC4_SetConfig  stm32f1xx_hal_tim.o
-    0x08004f8e   0x08004f8e   0x00000002   PAD
-    0x08004f90   0x08004f90   0x00000050   Code   RO          865    .text.TIM_TI1_ConfigInputStage  stm32f1xx_hal_tim.o
-    0x08004fe0   0x08004fe0   0x00000052   Code   RO          869    .text.TIM_TI2_ConfigInputStage  stm32f1xx_hal_tim.o
+    0x08000620   0x08000620   0x00000010   Code   RO           87    .text.DMA1_Channel5_IRQHandler  stm32f1xx_it.o
+    0x08000630   0x08000630   0x00000050   Code   RO          434    .text.DMA_SetConfig  stm32f1xx_hal_dma.o
+    0x08000680   0x08000680   0x00000002   Code   RO           81    .text.DebugMon_Handler  stm32f1xx_it.o
+    0x08000682   0x08000682   0x00000002   PAD
+    0x08000684   0x08000684   0x0000000e   Code   RO           50    .text.Error_Handler  main.o
+    0x08000692   0x08000692   0x00000002   PAD
+    0x08000694   0x08000694   0x0000005c   Code   RO         1173    .text.Get_SerialNum  usbd_desc.o
+    0x080006f0   0x080006f0   0x0000007c   Code   RO          438    .text.HAL_DMA_Abort  stm32f1xx_hal_dma.o
+    0x0800076c   0x0800076c   0x0000011c   Code   RO          440    .text.HAL_DMA_Abort_IT  stm32f1xx_hal_dma.o
+    0x08000888   0x08000888   0x00000286   Code   RO          444    .text.HAL_DMA_IRQHandler  stm32f1xx_hal_dma.o
+    0x08000b0e   0x08000b0e   0x00000002   PAD
+    0x08000b10   0x08000b10   0x000000ae   Code   RO          428    .text.HAL_DMA_Init  stm32f1xx_hal_dma.o
+    0x08000bbe   0x08000bbe   0x00000002   PAD
+    0x08000bc0   0x08000bc0   0x000000ca   Code   RO          436    .text.HAL_DMA_Start_IT  stm32f1xx_hal_dma.o
+    0x08000c8a   0x08000c8a   0x00000002   PAD
+    0x08000c8c   0x08000c8c   0x0000031e   Code   RO          405    .text.HAL_GPIO_Init  stm32f1xx_hal_gpio.o
+    0x08000faa   0x08000faa   0x00000002   PAD
+    0x08000fac   0x08000fac   0x00000026   Code   RO          413    .text.HAL_GPIO_TogglePin  stm32f1xx_hal_gpio.o
+    0x08000fd2   0x08000fd2   0x00000002   PAD
+    0x08000fd4   0x08000fd4   0x0000002e   Code   RO          411    .text.HAL_GPIO_WritePin  stm32f1xx_hal_gpio.o
+    0x08001002   0x08001002   0x00000002   PAD
+    0x08001004   0x08001004   0x0000000c   Code   RO          303    .text.HAL_GetTick   stm32f1xx_hal.o
+    0x08001010   0x08001010   0x0000001a   Code   RO          301    .text.HAL_IncTick   stm32f1xx_hal.o
+    0x0800102a   0x0800102a   0x00000002   PAD
+    0x0800102c   0x0800102c   0x00000026   Code   RO          291    .text.HAL_Init      stm32f1xx_hal.o
+    0x08001052   0x08001052   0x00000002   PAD
+    0x08001054   0x08001054   0x00000070   Code   RO          293    .text.HAL_InitTick  stm32f1xx_hal.o
+    0x080010c4   0x080010c4   0x00000064   Code   RO          100    .text.HAL_MspInit   stm32f1xx_hal_msp.o
+    0x08001128   0x08001128   0x00000014   Code   RO          473    .text.HAL_NVIC_EnableIRQ  stm32f1xx_hal_cortex.o
+    0x0800113c   0x0800113c   0x00000032   Code   RO          465    .text.HAL_NVIC_SetPriority  stm32f1xx_hal_cortex.o
+    0x0800116e   0x0800116e   0x00000002   PAD
+    0x08001170   0x08001170   0x00000010   Code   RO          461    .text.HAL_NVIC_SetPriorityGrouping  stm32f1xx_hal_cortex.o
+    0x08001180   0x08001180   0x0000007a   Code   RO          213    .text.HAL_PCDEx_PMAConfig  stm32f1xx_hal_pcd_ex.o
+    0x080011fa   0x080011fa   0x00000002   PAD
+    0x080011fc   0x080011fc   0x0000001a   Code   RO         1279    .text.HAL_PCDEx_SetConnectionState  usbd_conf.o
+    0x08001216   0x08001216   0x00000002   PAD
+    0x08001218   0x08001218   0x00000026   Code   RO         1225    .text.HAL_PCD_DataInStageCallback  usbd_conf.o
+    0x0800123e   0x0800123e   0x00000002   PAD
+    0x08001240   0x08001240   0x00000028   Code   RO         1223    .text.HAL_PCD_DataOutStageCallback  usbd_conf.o
+    0x08001268   0x08001268   0x000000a8   Code   RO          180    .text.HAL_PCD_EP_Close  stm32f1xx_hal_pcd.o
+    0x08001310   0x08001310   0x000000c8   Code   RO          190    .text.HAL_PCD_EP_ClrStall  stm32f1xx_hal_pcd.o
+    0x080013d8   0x080013d8   0x000001fc   Code   RO          202    .text.HAL_PCD_EP_DB_Receive  stm32f1xx_hal_pcd.o
+    0x080015d4   0x080015d4   0x0000074c   Code   RO          204    .text.HAL_PCD_EP_DB_Transmit  stm32f1xx_hal_pcd.o
+    0x08001d20   0x08001d20   0x00000022   Code   RO          184    .text.HAL_PCD_EP_GetRxCount  stm32f1xx_hal_pcd.o
+    0x08001d42   0x08001d42   0x00000002   PAD
+    0x08001d44   0x08001d44   0x000000da   Code   RO          178    .text.HAL_PCD_EP_Open  stm32f1xx_hal_pcd.o
+    0x08001e1e   0x08001e1e   0x00000002   PAD
+    0x08001e20   0x08001e20   0x0000005a   Code   RO          182    .text.HAL_PCD_EP_Receive  stm32f1xx_hal_pcd.o
+    0x08001e7a   0x08001e7a   0x00000002   PAD
+    0x08001e7c   0x08001e7c   0x000000dc   Code   RO          188    .text.HAL_PCD_EP_SetStall  stm32f1xx_hal_pcd.o
+    0x08001f58   0x08001f58   0x00000066   Code   RO          186    .text.HAL_PCD_EP_Transmit  stm32f1xx_hal_pcd.o
+    0x08001fbe   0x08001fbe   0x00000002   PAD
+    0x08001fc0   0x08001fc0   0x00000204   Code   RO          144    .text.HAL_PCD_IRQHandler  stm32f1xx_hal_pcd.o
+    0x080021c4   0x080021c4   0x00000204   Code   RO          132    .text.HAL_PCD_Init  stm32f1xx_hal_pcd.o
+    0x080023c8   0x080023c8   0x0000004e   Code   RO         1217    .text.HAL_PCD_MspInit  usbd_conf.o
+    0x08002416   0x08002416   0x00000002   PAD
+    0x08002418   0x08002418   0x00000038   Code   RO         1229    .text.HAL_PCD_ResetCallback  usbd_conf.o
+    0x08002450   0x08002450   0x00000014   Code   RO         1233    .text.HAL_PCD_ResumeCallback  usbd_conf.o
+    0x08002464   0x08002464   0x00000014   Code   RO         1227    .text.HAL_PCD_SOFCallback  usbd_conf.o
+    0x08002478   0x08002478   0x0000005c   Code   RO          150    .text.HAL_PCD_SetAddress  stm32f1xx_hal_pcd.o
+    0x080024d4   0x080024d4   0x00000018   Code   RO         1221    .text.HAL_PCD_SetupStageCallback  usbd_conf.o
+    0x080024ec   0x080024ec   0x0000005c   Code   RO          140    .text.HAL_PCD_Start  stm32f1xx_hal_pcd.o
+    0x08002548   0x08002548   0x0000002e   Code   RO         1231    .text.HAL_PCD_SuspendCallback  usbd_conf.o
+    0x08002576   0x08002576   0x00000002   PAD
+    0x08002578   0x08002578   0x000001c8   Code   RO          390    .text.HAL_RCCEx_PeriphCLKConfig  stm32f1xx_hal_rcc_ex.o
+    0x08002740   0x08002740   0x00000256   Code   RO          357    .text.HAL_RCC_ClockConfig  stm32f1xx_hal_rcc.o
+    0x08002996   0x08002996   0x00000002   PAD
+    0x08002998   0x08002998   0x0000000c   Code   RO          367    .text.HAL_RCC_GetHCLKFreq  stm32f1xx_hal_rcc.o
+    0x080029a4   0x080029a4   0x00000022   Code   RO          369    .text.HAL_RCC_GetPCLK1Freq  stm32f1xx_hal_rcc.o
+    0x080029c6   0x080029c6   0x00000002   PAD
+    0x080029c8   0x080029c8   0x00000022   Code   RO          371    .text.HAL_RCC_GetPCLK2Freq  stm32f1xx_hal_rcc.o
+    0x080029ea   0x080029ea   0x00000002   PAD
+    0x080029ec   0x080029ec   0x000000bc   Code   RO          359    .text.HAL_RCC_GetSysClockFreq  stm32f1xx_hal_rcc.o
+    0x08002aa8   0x08002aa8   0x0000067a   Code   RO          353    .text.HAL_RCC_OscConfig  stm32f1xx_hal_rcc.o
+    0x08003122   0x08003122   0x00000002   PAD
+    0x08003124   0x08003124   0x00000010   Code   RO          485    .text.HAL_SYSTICK_Config  stm32f1xx_hal_cortex.o
+    0x08003134   0x08003134   0x000000dc   Code   RO          982    .text.HAL_TIMEx_MasterConfigSynchronization  stm32f1xx_hal_tim_ex.o
+    0x08003210   0x08003210   0x0000009c   Code   RO          669    .text.HAL_TIM_Base_Init  stm32f1xx_hal_tim.o
+    0x080032ac   0x080032ac   0x00000034   Code   RO          102    .text.HAL_TIM_Base_MspInit  stm32f1xx_hal_msp.o
+    0x080032e0   0x080032e0   0x00000184   Code   RO          861    .text.HAL_TIM_ConfigClockSource  stm32f1xx_hal_tim.o
+    0x08003464   0x08003464   0x00000058   Code   RO          104    .text.HAL_TIM_MspPostInit  stm32f1xx_hal_msp.o
+    0x080034bc   0x080034bc   0x00000142   Code   RO          835    .text.HAL_TIM_PWM_ConfigChannel  stm32f1xx_hal_tim.o
+    0x080035fe   0x080035fe   0x00000002   PAD
+    0x08003600   0x08003600   0x0000009c   Code   RO          723    .text.HAL_TIM_PWM_Init  stm32f1xx_hal_tim.o
+    0x0800369c   0x0800369c   0x00000008   Code   RO          725    .text.HAL_TIM_PWM_MspInit  stm32f1xx_hal_tim.o
+    0x080036a4   0x080036a4   0x00000160   Code   RO          731    .text.HAL_TIM_PWM_Start  stm32f1xx_hal_tim.o
+    0x08003804   0x08003804   0x0000000c   Code   RO         1097    .text.HAL_UARTEx_RxEventCallback  stm32f1xx_hal_uart.o
+    0x08003810   0x08003810   0x00000008   Code   RO         1095    .text.HAL_UART_ErrorCallback  stm32f1xx_hal_uart.o
+    0x08003818   0x08003818   0x0000042a   Code   RO         1089    .text.HAL_UART_IRQHandler  stm32f1xx_hal_uart.o
+    0x08003c42   0x08003c42   0x00000002   PAD
+    0x08003c44   0x08003c44   0x0000009e   Code   RO         1005    .text.HAL_UART_Init  stm32f1xx_hal_uart.o
+    0x08003ce2   0x08003ce2   0x00000002   PAD
+    0x08003ce4   0x08003ce4   0x000000f2   Code   RO          108    .text.HAL_UART_MspInit  stm32f1xx_hal_msp.o
+    0x08003dd6   0x08003dd6   0x00000002   PAD
+    0x08003dd8   0x08003dd8   0x00000056   Code   RO         1041    .text.HAL_UART_Receive_DMA  stm32f1xx_hal_uart.o
+    0x08003e2e   0x08003e2e   0x00000002   PAD
+    0x08003e30   0x08003e30   0x00000076   Code   RO           52    .text.HAL_UART_RxCpltCallback  main.o
+    0x08003ea6   0x08003ea6   0x00000002   PAD
+    0x08003ea8   0x08003ea8   0x00000008   Code   RO         1109    .text.HAL_UART_RxHalfCpltCallback  stm32f1xx_hal_uart.o
+    0x08003eb0   0x08003eb0   0x00000130   Code   RO         1021    .text.HAL_UART_Transmit  stm32f1xx_hal_uart.o
+    0x08003fe0   0x08003fe0   0x00000008   Code   RO         1103    .text.HAL_UART_TxCpltCallback  stm32f1xx_hal_uart.o
+    0x08003fe8   0x08003fe8   0x00000004   Code   RO           71    .text.HardFault_Handler  stm32f1xx_it.o
+    0x08003fec   0x08003fec   0x0000007a   Code   RO         1175    .text.IntToUnicode  usbd_desc.o
+    0x08004066   0x08004066   0x00000002   PAD
+    0x08004068   0x08004068   0x00000038   Code   RO           44    .text.MX_DMA_Init   main.o
+    0x080040a0   0x080040a0   0x0000009c   Code   RO           42    .text.MX_GPIO_Init  main.o
+    0x0800413c   0x0800413c   0x000000d4   Code   RO           46    .text.MX_TIM2_Init  main.o
+    0x08004210   0x08004210   0x00000040   Code   RO           48    .text.MX_USART1_UART_Init  main.o
+    0x08004250   0x08004250   0x00000076   Code   RO         1150    .text.MX_USB_DEVICE_Init  usb_device.o
+    0x080042c6   0x080042c6   0x00000002   PAD
+    0x080042c8   0x080042c8   0x00000004   Code   RO           73    .text.MemManage_Handler  stm32f1xx_it.o
+    0x080042cc   0x080042cc   0x00000004   Code   RO           69    .text.NMI_Handler   stm32f1xx_it.o
+    0x080042d0   0x080042d0   0x0000006c   Code   RO          471    .text.NVIC_EncodePriority  stm32f1xx_hal_cortex.o
+    0x0800433c   0x0800433c   0x0000070c   Code   RO          146    .text.PCD_EP_ISR_Handler  stm32f1xx_hal_pcd.o
+    0x08004a48   0x08004a48   0x00000002   Code   RO           83    .text.PendSV_Handler  stm32f1xx_it.o
+    0x08004a4a   0x08004a4a   0x00000002   PAD
+    0x08004a4c   0x08004a4c   0x0000003a   Code   RO          355    .text.RCC_Delay     stm32f1xx_hal_rcc.o
+    0x08004a86   0x08004a86   0x00000002   PAD
+    0x08004a88   0x08004a88   0x00000002   Code   RO           79    .text.SVC_Handler   stm32f1xx_it.o
+    0x08004a8a   0x08004a8a   0x00000002   PAD
+    0x08004a8c   0x08004a8c   0x00000052   Code   RO          487    .text.SysTick_Config  stm32f1xx_hal_cortex.o
+    0x08004ade   0x08004ade   0x00000002   PAD
+    0x08004ae0   0x08004ae0   0x00000008   Code   RO           85    .text.SysTick_Handler  stm32f1xx_it.o
+    0x08004ae8   0x08004ae8   0x0000008e   Code   RO           40    .text.SystemClock_Config  main.o
+    0x08004b76   0x08004b76   0x00000002   PAD
+    0x08004b78   0x08004b78   0x00000002   Code   RO         1136    .text.SystemInit    system_stm32f1xx.o
+    0x08004b7a   0x08004b7a   0x00000002   PAD
+    0x08004b7c   0x08004b7c   0x00000106   Code   RO          673    .text.TIM_Base_SetConfig  stm32f1xx_hal_tim.o
+    0x08004c82   0x08004c82   0x00000002   PAD
+    0x08004c84   0x08004c84   0x00000036   Code   RO          707    .text.TIM_CCxChannelCmd  stm32f1xx_hal_tim.o
+    0x08004cba   0x08004cba   0x00000002   PAD
+    0x08004cbc   0x08004cbc   0x00000034   Code   RO          859    .text.TIM_ETR_SetConfig  stm32f1xx_hal_tim.o
+    0x08004cf0   0x08004cf0   0x0000002a   Code   RO          865    .text.TIM_ITRx_SetConfig  stm32f1xx_hal_tim.o
+    0x08004d1a   0x08004d1a   0x00000002   PAD
+    0x08004d1c   0x08004d1c   0x000000ce   Code   RO          817    .text.TIM_OC1_SetConfig  stm32f1xx_hal_tim.o
+    0x08004dea   0x08004dea   0x00000002   PAD
+    0x08004dec   0x08004dec   0x000000d8   Code   RO          819    .text.TIM_OC2_SetConfig  stm32f1xx_hal_tim.o
+    0x08004ec4   0x08004ec4   0x000000d6   Code   RO          821    .text.TIM_OC3_SetConfig  stm32f1xx_hal_tim.o
+    0x08004f9a   0x08004f9a   0x00000002   PAD
+    0x08004f9c   0x08004f9c   0x00000096   Code   RO          823    .text.TIM_OC4_SetConfig  stm32f1xx_hal_tim.o
     0x08005032   0x08005032   0x00000002   PAD
-    0x08005034   0x08005034   0x00000020   Code   RO         1095    .text.UART_DMAAbortOnError  stm32f1xx_hal_uart.o
-    0x08005054   0x08005054   0x0000007c   Code   RO         1041    .text.UART_DMAError  stm32f1xx_hal_uart.o
-    0x080050d0   0x080050d0   0x000000f4   Code   RO         1127    .text.UART_DMAReceiveCplt  stm32f1xx_hal_uart.o
-    0x080051c4   0x080051c4   0x00000034   Code   RO         1129    .text.UART_DMARxHalfCplt  stm32f1xx_hal_uart.o
-    0x080051f8   0x080051f8   0x00000094   Code   RO         1055    .text.UART_EndRxTransfer  stm32f1xx_hal_uart.o
-    0x0800528c   0x0800528c   0x00000026   Code   RO         1103    .text.UART_EndTransmit_IT  stm32f1xx_hal_uart.o
-    0x080052b2   0x080052b2   0x00000002   PAD
-    0x080052b4   0x080052b4   0x00000036   Code   RO         1053    .text.UART_EndTxTransfer  stm32f1xx_hal_uart.o
-    0x080052ea   0x080052ea   0x00000002   PAD
-    0x080052ec   0x080052ec   0x0000016a   Code   RO         1093    .text.UART_Receive_IT  stm32f1xx_hal_uart.o
-    0x08005456   0x08005456   0x00000002   PAD
-    0x08005458   0x08005458   0x000000ba   Code   RO         1011    .text.UART_SetConfig  stm32f1xx_hal_uart.o
-    0x08005512   0x08005512   0x00000002   PAD
-    0x08005514   0x08005514   0x0000010c   Code   RO         1045    .text.UART_Start_Receive_DMA  stm32f1xx_hal_uart.o
-    0x08005620   0x08005620   0x00000094   Code   RO         1101    .text.UART_Transmit_IT  stm32f1xx_hal_uart.o
-    0x080056b4   0x080056b4   0x000000da   Code   RO         1025    .text.UART_WaitOnFlagUntilTimeout  stm32f1xx_hal_uart.o
-    0x0800578e   0x0800578e   0x00000002   PAD
-    0x08005790   0x08005790   0x00000010   Code   RO           93    .text.USART1_IRQHandler  stm32f1xx_it.o
-    0x080057a0   0x080057a0   0x0000009e   Code   RO         1404    .text.USBD_CDC_DataIn  usbd_cdc.o
-    0x0800583e   0x0800583e   0x00000002   PAD
-    0x08005840   0x08005840   0x00000058   Code   RO         1406    .text.USBD_CDC_DataOut  usbd_cdc.o
-    0x08005898   0x08005898   0x0000006e   Code   RO         1398    .text.USBD_CDC_DeInit  usbd_cdc.o
-    0x08005906   0x08005906   0x00000002   PAD
-    0x08005908   0x08005908   0x00000048   Code   RO         1402    .text.USBD_CDC_EP0_RxReady  usbd_cdc.o
-    0x08005950   0x08005950   0x00000016   Code   RO         1414    .text.USBD_CDC_GetDeviceQualifierDescriptor  usbd_cdc.o
-    0x08005966   0x08005966   0x00000002   PAD
-    0x08005968   0x08005968   0x00000016   Code   RO         1410    .text.USBD_CDC_GetFSCfgDesc  usbd_cdc.o
-    0x0800597e   0x0800597e   0x00000002   PAD
-    0x08005980   0x08005980   0x00000016   Code   RO         1408    .text.USBD_CDC_GetHSCfgDesc  usbd_cdc.o
-    0x08005996   0x08005996   0x00000002   PAD
-    0x08005998   0x08005998   0x00000016   Code   RO         1412    .text.USBD_CDC_GetOtherSpeedCfgDesc  usbd_cdc.o
-    0x080059ae   0x080059ae   0x00000002   PAD
-    0x080059b0   0x080059b0   0x000000fc   Code   RO         1396    .text.USBD_CDC_Init  usbd_cdc.o
-    0x08005aac   0x08005aac   0x0000005e   Code   RO         1424    .text.USBD_CDC_ReceivePacket  usbd_cdc.o
-    0x08005b0a   0x08005b0a   0x00000002   PAD
-    0x08005b0c   0x08005b0c   0x0000002a   Code   RO         1416    .text.USBD_CDC_RegisterInterface  usbd_cdc.o
-    0x08005b36   0x08005b36   0x00000002   PAD
-    0x08005b38   0x08005b38   0x0000001c   Code   RO         1420    .text.USBD_CDC_SetRxBuffer  usbd_cdc.o
-    0x08005b54   0x08005b54   0x0000002a   Code   RO         1418    .text.USBD_CDC_SetTxBuffer  usbd_cdc.o
-    0x08005b7e   0x08005b7e   0x00000002   PAD
-    0x08005b80   0x08005b80   0x0000015e   Code   RO         1400    .text.USBD_CDC_Setup  usbd_cdc.o
-    0x08005cde   0x08005cde   0x00000002   PAD
-    0x08005ce0   0x08005ce0   0x00000066   Code   RO         1422    .text.USBD_CDC_TransmitPacket  usbd_cdc.o
-    0x08005d46   0x08005d46   0x00000002   PAD
-    0x08005d48   0x08005d48   0x0000001e   Code   RO         1306    .text.USBD_ClrClassConfig  usbd_core.o
-    0x08005d66   0x08005d66   0x00000002   PAD
-    0x08005d68   0x08005d68   0x00000040   Code   RO         1353    .text.USBD_ClrFeature  usbd_ctlreq.o
-    0x08005da8   0x08005da8   0x00000022   Code   RO         1381    .text.USBD_CtlContinueRx  usbd_ioreq.o
-    0x08005dca   0x08005dca   0x00000002   PAD
-    0x08005dcc   0x08005dcc   0x00000022   Code   RO         1377    .text.USBD_CtlContinueSendData  usbd_ioreq.o
-    0x08005dee   0x08005dee   0x00000002   PAD
-    0x08005df0   0x08005df0   0x0000001c   Code   RO         1355    .text.USBD_CtlError  usbd_ctlreq.o
-    0x08005e0c   0x08005e0c   0x0000003e   Code   RO         1379    .text.USBD_CtlPrepareRx  usbd_ioreq.o
-    0x08005e4a   0x08005e4a   0x00000002   PAD
-    0x08005e4c   0x08005e4c   0x00000022   Code   RO         1385    .text.USBD_CtlReceiveStatus  usbd_ioreq.o
+    0x08005034   0x08005034   0x00000050   Code   RO          863    .text.TIM_TI1_ConfigInputStage  stm32f1xx_hal_tim.o
+    0x08005084   0x08005084   0x00000052   Code   RO          867    .text.TIM_TI2_ConfigInputStage  stm32f1xx_hal_tim.o
+    0x080050d6   0x080050d6   0x00000002   PAD
+    0x080050d8   0x080050d8   0x00000020   Code   RO         1093    .text.UART_DMAAbortOnError  stm32f1xx_hal_uart.o
+    0x080050f8   0x080050f8   0x0000007c   Code   RO         1039    .text.UART_DMAError  stm32f1xx_hal_uart.o
+    0x08005174   0x08005174   0x000000f4   Code   RO         1125    .text.UART_DMAReceiveCplt  stm32f1xx_hal_uart.o
+    0x08005268   0x08005268   0x00000034   Code   RO         1127    .text.UART_DMARxHalfCplt  stm32f1xx_hal_uart.o
+    0x0800529c   0x0800529c   0x00000094   Code   RO         1053    .text.UART_EndRxTransfer  stm32f1xx_hal_uart.o
+    0x08005330   0x08005330   0x00000026   Code   RO         1101    .text.UART_EndTransmit_IT  stm32f1xx_hal_uart.o
+    0x08005356   0x08005356   0x00000002   PAD
+    0x08005358   0x08005358   0x00000036   Code   RO         1051    .text.UART_EndTxTransfer  stm32f1xx_hal_uart.o
+    0x0800538e   0x0800538e   0x00000002   PAD
+    0x08005390   0x08005390   0x0000016a   Code   RO         1091    .text.UART_Receive_IT  stm32f1xx_hal_uart.o
+    0x080054fa   0x080054fa   0x00000002   PAD
+    0x080054fc   0x080054fc   0x000000ba   Code   RO         1009    .text.UART_SetConfig  stm32f1xx_hal_uart.o
+    0x080055b6   0x080055b6   0x00000002   PAD
+    0x080055b8   0x080055b8   0x0000010c   Code   RO         1043    .text.UART_Start_Receive_DMA  stm32f1xx_hal_uart.o
+    0x080056c4   0x080056c4   0x00000094   Code   RO         1099    .text.UART_Transmit_IT  stm32f1xx_hal_uart.o
+    0x08005758   0x08005758   0x000000da   Code   RO         1023    .text.UART_WaitOnFlagUntilTimeout  stm32f1xx_hal_uart.o
+    0x08005832   0x08005832   0x00000002   PAD
+    0x08005834   0x08005834   0x00000010   Code   RO           91    .text.USART1_IRQHandler  stm32f1xx_it.o
+    0x08005844   0x08005844   0x0000009e   Code   RO         1402    .text.USBD_CDC_DataIn  usbd_cdc.o
+    0x080058e2   0x080058e2   0x00000002   PAD
+    0x080058e4   0x080058e4   0x00000058   Code   RO         1404    .text.USBD_CDC_DataOut  usbd_cdc.o
+    0x0800593c   0x0800593c   0x0000006e   Code   RO         1396    .text.USBD_CDC_DeInit  usbd_cdc.o
+    0x080059aa   0x080059aa   0x00000002   PAD
+    0x080059ac   0x080059ac   0x00000048   Code   RO         1400    .text.USBD_CDC_EP0_RxReady  usbd_cdc.o
+    0x080059f4   0x080059f4   0x00000016   Code   RO         1412    .text.USBD_CDC_GetDeviceQualifierDescriptor  usbd_cdc.o
+    0x08005a0a   0x08005a0a   0x00000002   PAD
+    0x08005a0c   0x08005a0c   0x00000016   Code   RO         1408    .text.USBD_CDC_GetFSCfgDesc  usbd_cdc.o
+    0x08005a22   0x08005a22   0x00000002   PAD
+    0x08005a24   0x08005a24   0x00000016   Code   RO         1406    .text.USBD_CDC_GetHSCfgDesc  usbd_cdc.o
+    0x08005a3a   0x08005a3a   0x00000002   PAD
+    0x08005a3c   0x08005a3c   0x00000016   Code   RO         1410    .text.USBD_CDC_GetOtherSpeedCfgDesc  usbd_cdc.o
+    0x08005a52   0x08005a52   0x00000002   PAD
+    0x08005a54   0x08005a54   0x000000fc   Code   RO         1394    .text.USBD_CDC_Init  usbd_cdc.o
+    0x08005b50   0x08005b50   0x0000005e   Code   RO         1422    .text.USBD_CDC_ReceivePacket  usbd_cdc.o
+    0x08005bae   0x08005bae   0x00000002   PAD
+    0x08005bb0   0x08005bb0   0x0000002a   Code   RO         1414    .text.USBD_CDC_RegisterInterface  usbd_cdc.o
+    0x08005bda   0x08005bda   0x00000002   PAD
+    0x08005bdc   0x08005bdc   0x0000001c   Code   RO         1418    .text.USBD_CDC_SetRxBuffer  usbd_cdc.o
+    0x08005bf8   0x08005bf8   0x0000002a   Code   RO         1416    .text.USBD_CDC_SetTxBuffer  usbd_cdc.o
+    0x08005c22   0x08005c22   0x00000002   PAD
+    0x08005c24   0x08005c24   0x0000015e   Code   RO         1398    .text.USBD_CDC_Setup  usbd_cdc.o
+    0x08005d82   0x08005d82   0x00000002   PAD
+    0x08005d84   0x08005d84   0x00000066   Code   RO         1420    .text.USBD_CDC_TransmitPacket  usbd_cdc.o
+    0x08005dea   0x08005dea   0x00000002   PAD
+    0x08005dec   0x08005dec   0x0000001e   Code   RO         1304    .text.USBD_ClrClassConfig  usbd_core.o
+    0x08005e0a   0x08005e0a   0x00000002   PAD
+    0x08005e0c   0x08005e0c   0x00000040   Code   RO         1351    .text.USBD_ClrFeature  usbd_ctlreq.o
+    0x08005e4c   0x08005e4c   0x00000022   Code   RO         1379    .text.USBD_CtlContinueRx  usbd_ioreq.o
     0x08005e6e   0x08005e6e   0x00000002   PAD
-    0x08005e70   0x08005e70   0x0000003a   Code   RO         1375    .text.USBD_CtlSendData  usbd_ioreq.o
-    0x08005eaa   0x08005eaa   0x00000002   PAD
-    0x08005eac   0x08005eac   0x00000022   Code   RO         1383    .text.USBD_CtlSendStatus  usbd_ioreq.o
-    0x08005ece   0x08005ece   0x00000002   PAD
-    0x08005ed0   0x08005ed0   0x0000004e   Code   RO         1171    .text.USBD_FS_ConfigStrDescriptor  usbd_desc.o
-    0x08005f1e   0x08005f1e   0x00000002   PAD
-    0x08005f20   0x08005f20   0x0000001a   Code   RO         1161    .text.USBD_FS_DeviceDescriptor  usbd_desc.o
-    0x08005f3a   0x08005f3a   0x00000002   PAD
-    0x08005f3c   0x08005f3c   0x0000004e   Code   RO         1173    .text.USBD_FS_InterfaceStrDescriptor  usbd_desc.o
-    0x08005f8a   0x08005f8a   0x00000002   PAD
-    0x08005f8c   0x08005f8c   0x0000001a   Code   RO         1163    .text.USBD_FS_LangIDStrDescriptor  usbd_desc.o
-    0x08005fa6   0x08005fa6   0x00000002   PAD
-    0x08005fa8   0x08005fa8   0x00000028   Code   RO         1165    .text.USBD_FS_ManufacturerStrDescriptor  usbd_desc.o
-    0x08005fd0   0x08005fd0   0x0000004e   Code   RO         1167    .text.USBD_FS_ProductStrDescriptor  usbd_desc.o
-    0x0800601e   0x0800601e   0x00000002   PAD
-    0x08006020   0x08006020   0x00000020   Code   RO         1169    .text.USBD_FS_SerialStrDescriptor  usbd_desc.o
-    0x08006040   0x08006040   0x00000064   Code   RO         1347    .text.USBD_GetConfig  usbd_ctlreq.o
-    0x080060a4   0x080060a4   0x000002d6   Code   RO         1341    .text.USBD_GetDescriptor  usbd_ctlreq.o
-    0x0800637a   0x0800637a   0x00000002   PAD
-    0x0800637c   0x0800637c   0x0000002e   Code   RO         1365    .text.USBD_GetLen   usbd_ctlreq.o
-    0x080063aa   0x080063aa   0x00000002   PAD
-    0x080063ac   0x080063ac   0x00000062   Code   RO         1349    .text.USBD_GetStatus  usbd_ctlreq.o
-    0x0800640e   0x0800640e   0x00000002   PAD
-    0x08006410   0x08006410   0x00000082   Code   RO         1363    .text.USBD_GetString  usbd_ctlreq.o
-    0x08006492   0x08006492   0x00000002   PAD
-    0x08006494   0x08006494   0x00000052   Code   RO         1249    .text.USBD_Get_USB_Status  usbd_conf.o
-    0x080064e6   0x080064e6   0x00000002   PAD
-    0x080064e8   0x080064e8   0x00000064   Code   RO         1292    .text.USBD_Init     usbd_core.o
-    0x0800654c   0x0800654c   0x0000003a   Code   RO         1263    .text.USBD_LL_ClearStallEP  usbd_conf.o
-    0x08006586   0x08006586   0x00000002   PAD
-    0x08006588   0x08006588   0x0000003a   Code   RO         1257    .text.USBD_LL_CloseEP  usbd_conf.o
-    0x080065c2   0x080065c2   0x00000002   PAD
-    0x080065c4   0x080065c4   0x00000162   Code   RO         1312    .text.USBD_LL_DataInStage  usbd_core.o
-    0x08006726   0x08006726   0x00000002   PAD
-    0x08006728   0x08006728   0x00000102   Code   RO         1310    .text.USBD_LL_DataOutStage  usbd_core.o
-    0x0800682a   0x0800682a   0x00000002   PAD
-    0x0800682c   0x0800682c   0x0000001c   Code   RO         1273    .text.USBD_LL_GetRxDataSize  usbd_conf.o
-    0x08006848   0x08006848   0x000000a0   Code   RO         1245    .text.USBD_LL_Init  usbd_conf.o
-    0x080068e8   0x080068e8   0x0000005a   Code   RO         1265    .text.USBD_LL_IsStallEP  usbd_conf.o
-    0x08006942   0x08006942   0x00000002   PAD
-    0x08006944   0x08006944   0x0000004a   Code   RO         1255    .text.USBD_LL_OpenEP  usbd_conf.o
-    0x0800698e   0x0800698e   0x00000002   PAD
-    0x08006990   0x08006990   0x00000046   Code   RO         1271    .text.USBD_LL_PrepareReceive  usbd_conf.o
-    0x080069d6   0x080069d6   0x00000002   PAD
-    0x080069d8   0x080069d8   0x00000074   Code   RO         1314    .text.USBD_LL_Reset  usbd_core.o
-    0x08006a4c   0x08006a4c   0x00000022   Code   RO         1320    .text.USBD_LL_Resume  usbd_core.o
-    0x08006a6e   0x08006a6e   0x00000002   PAD
-    0x08006a70   0x08006a70   0x00000032   Code   RO         1322    .text.USBD_LL_SOF   usbd_core.o
-    0x08006aa2   0x08006aa2   0x00000002   PAD
-    0x08006aa4   0x08006aa4   0x00000016   Code   RO         1316    .text.USBD_LL_SetSpeed  usbd_core.o
-    0x08006aba   0x08006aba   0x00000002   PAD
-    0x08006abc   0x08006abc   0x0000003a   Code   RO         1267    .text.USBD_LL_SetUSBAddress  usbd_conf.o
-    0x08006af6   0x08006af6   0x00000002   PAD
-    0x08006af8   0x08006af8   0x00000082   Code   RO         1308    .text.USBD_LL_SetupStage  usbd_core.o
-    0x08006b7a   0x08006b7a   0x00000002   PAD
-    0x08006b7c   0x08006b7c   0x0000003a   Code   RO         1261    .text.USBD_LL_StallEP  usbd_conf.o
-    0x08006bb6   0x08006bb6   0x00000002   PAD
-    0x08006bb8   0x08006bb8   0x00000032   Code   RO         1251    .text.USBD_LL_Start  usbd_conf.o
-    0x08006bea   0x08006bea   0x00000002   PAD
-    0x08006bec   0x08006bec   0x0000001c   Code   RO         1318    .text.USBD_LL_Suspend  usbd_core.o
-    0x08006c08   0x08006c08   0x00000046   Code   RO         1269    .text.USBD_LL_Transmit  usbd_conf.o
-    0x08006c4e   0x08006c4e   0x00000002   PAD
-    0x08006c50   0x08006c50   0x00000044   Code   RO         1361    .text.USBD_ParseSetupRequest  usbd_ctlreq.o
-    0x08006c94   0x08006c94   0x00000032   Code   RO         1296    .text.USBD_RegisterClass  usbd_core.o
-    0x08006cc6   0x08006cc6   0x00000002   PAD
-    0x08006cc8   0x08006cc8   0x0000000a   Code   RO         1302    .text.USBD_RunTestMode  usbd_core.o
-    0x08006cd2   0x08006cd2   0x00000002   PAD
-    0x08006cd4   0x08006cd4   0x0000008c   Code   RO         1343    .text.USBD_SetAddress  usbd_ctlreq.o
-    0x08006d60   0x08006d60   0x0000003e   Code   RO         1304    .text.USBD_SetClassConfig  usbd_core.o
-    0x08006d9e   0x08006d9e   0x00000002   PAD
-    0x08006da0   0x08006da0   0x00000138   Code   RO         1345    .text.USBD_SetConfig  usbd_ctlreq.o
-    0x08006ed8   0x08006ed8   0x00000026   Code   RO         1351    .text.USBD_SetFeature  usbd_ctlreq.o
-    0x08006efe   0x08006efe   0x00000002   PAD
-    0x08006f00   0x08006f00   0x00000012   Code   RO         1298    .text.USBD_Start    usbd_core.o
-    0x08006f12   0x08006f12   0x00000002   PAD
-    0x08006f14   0x08006f14   0x000000bc   Code   RO         1339    .text.USBD_StdDevReq  usbd_ctlreq.o
-    0x08006fd0   0x08006fd0   0x00000336   Code   RO         1359    .text.USBD_StdEPReq  usbd_ctlreq.o
-    0x08007306   0x08007306   0x00000002   PAD
-    0x08007308   0x08007308   0x00000098   Code   RO         1357    .text.USBD_StdItfReq  usbd_ctlreq.o
-    0x080073a0   0x080073a0   0x00000008   Code   RO         1279    .text.USBD_static_free  usbd_conf.o
-    0x080073a8   0x080073a8   0x00000010   Code   RO         1277    .text.USBD_static_malloc  usbd_conf.o
-    0x080073b8   0x080073b8   0x00000696   Code   RO          244    .text.USB_ActivateEndpoint  stm32f1xx_ll_usb.o
-    0x08007a4e   0x08007a4e   0x00000002   PAD
-    0x08007a50   0x08007a50   0x00000020   Code   RO          230    .text.USB_CoreInit  stm32f1xx_ll_usb.o
-    0x08007a70   0x08007a70   0x00000360   Code   RO          246    .text.USB_DeactivateEndpoint  stm32f1xx_ll_usb.o
-    0x08007dd0   0x08007dd0   0x0000000a   Code   RO          262    .text.USB_DevConnect  stm32f1xx_ll_usb.o
-    0x08007dda   0x08007dda   0x00000002   PAD
-    0x08007ddc   0x08007ddc   0x0000000a   Code   RO          264    .text.USB_DevDisconnect  stm32f1xx_ll_usb.o
-    0x08007de6   0x08007de6   0x00000002   PAD
-    0x08007de8   0x08007de8   0x0000003a   Code   RO          238    .text.USB_DevInit   stm32f1xx_ll_usb.o
-    0x08007e22   0x08007e22   0x00000002   PAD
-    0x08007e24   0x08007e24   0x0000001e   Code   RO          234    .text.USB_DisableGlobalInt  stm32f1xx_ll_usb.o
-    0x08007e42   0x08007e42   0x00000002   PAD
-    0x08007e44   0x08007e44   0x0000000c   Code   RO          278    .text.USB_EP0_OutStart  stm32f1xx_ll_usb.o
-    0x08007e50   0x08007e50   0x00000148   Code   RO          254    .text.USB_EPClearStall  stm32f1xx_ll_usb.o
-    0x08007f98   0x08007f98   0x00000088   Code   RO          252    .text.USB_EPSetStall  stm32f1xx_ll_usb.o
-    0x08008020   0x08008020   0x00000e16   Code   RO          248    .text.USB_EPStartXfer  stm32f1xx_ll_usb.o
-    0x08008e36   0x08008e36   0x00000002   PAD
-    0x08008e38   0x08008e38   0x0000001e   Code   RO          232    .text.USB_EnableGlobalInt  stm32f1xx_ll_usb.o
-    0x08008e56   0x08008e56   0x00000002   PAD
-    0x08008e58   0x08008e58   0x00000010   Code   RO           91    .text.USB_LP_CAN1_RX0_IRQHandler  stm32f1xx_it.o
-    0x08008e68   0x08008e68   0x00000012   Code   RO          266    .text.USB_ReadInterrupts  stm32f1xx_ll_usb.o
-    0x08008e7a   0x08008e7a   0x00000002   PAD
-    0x08008e7c   0x08008e7c   0x0000008c   Code   RO          284    .text.USB_ReadPMA   stm32f1xx_ll_usb.o
-    0x08008f08   0x08008f08   0x0000000e   Code   RO          236    .text.USB_SetCurrentMode  stm32f1xx_ll_usb.o
-    0x08008f16   0x08008f16   0x00000002   PAD
-    0x08008f18   0x08008f18   0x00000020   Code   RO          260    .text.USB_SetDevAddress  stm32f1xx_ll_usb.o
-    0x08008f38   0x08008f38   0x00000082   Code   RO          250    .text.USB_WritePMA  stm32f1xx_ll_usb.o
+    0x08005e70   0x08005e70   0x00000022   Code   RO         1375    .text.USBD_CtlContinueSendData  usbd_ioreq.o
+    0x08005e92   0x08005e92   0x00000002   PAD
+    0x08005e94   0x08005e94   0x0000001c   Code   RO         1353    .text.USBD_CtlError  usbd_ctlreq.o
+    0x08005eb0   0x08005eb0   0x0000003e   Code   RO         1377    .text.USBD_CtlPrepareRx  usbd_ioreq.o
+    0x08005eee   0x08005eee   0x00000002   PAD
+    0x08005ef0   0x08005ef0   0x00000022   Code   RO         1383    .text.USBD_CtlReceiveStatus  usbd_ioreq.o
+    0x08005f12   0x08005f12   0x00000002   PAD
+    0x08005f14   0x08005f14   0x0000003a   Code   RO         1373    .text.USBD_CtlSendData  usbd_ioreq.o
+    0x08005f4e   0x08005f4e   0x00000002   PAD
+    0x08005f50   0x08005f50   0x00000022   Code   RO         1381    .text.USBD_CtlSendStatus  usbd_ioreq.o
+    0x08005f72   0x08005f72   0x00000002   PAD
+    0x08005f74   0x08005f74   0x0000004e   Code   RO         1169    .text.USBD_FS_ConfigStrDescriptor  usbd_desc.o
+    0x08005fc2   0x08005fc2   0x00000002   PAD
+    0x08005fc4   0x08005fc4   0x0000001a   Code   RO         1159    .text.USBD_FS_DeviceDescriptor  usbd_desc.o
+    0x08005fde   0x08005fde   0x00000002   PAD
+    0x08005fe0   0x08005fe0   0x0000004e   Code   RO         1171    .text.USBD_FS_InterfaceStrDescriptor  usbd_desc.o
+    0x0800602e   0x0800602e   0x00000002   PAD
+    0x08006030   0x08006030   0x0000001a   Code   RO         1161    .text.USBD_FS_LangIDStrDescriptor  usbd_desc.o
+    0x0800604a   0x0800604a   0x00000002   PAD
+    0x0800604c   0x0800604c   0x00000028   Code   RO         1163    .text.USBD_FS_ManufacturerStrDescriptor  usbd_desc.o
+    0x08006074   0x08006074   0x0000004e   Code   RO         1165    .text.USBD_FS_ProductStrDescriptor  usbd_desc.o
+    0x080060c2   0x080060c2   0x00000002   PAD
+    0x080060c4   0x080060c4   0x00000020   Code   RO         1167    .text.USBD_FS_SerialStrDescriptor  usbd_desc.o
+    0x080060e4   0x080060e4   0x00000064   Code   RO         1345    .text.USBD_GetConfig  usbd_ctlreq.o
+    0x08006148   0x08006148   0x000002d6   Code   RO         1339    .text.USBD_GetDescriptor  usbd_ctlreq.o
+    0x0800641e   0x0800641e   0x00000002   PAD
+    0x08006420   0x08006420   0x0000002e   Code   RO         1363    .text.USBD_GetLen   usbd_ctlreq.o
+    0x0800644e   0x0800644e   0x00000002   PAD
+    0x08006450   0x08006450   0x00000062   Code   RO         1347    .text.USBD_GetStatus  usbd_ctlreq.o
+    0x080064b2   0x080064b2   0x00000002   PAD
+    0x080064b4   0x080064b4   0x00000082   Code   RO         1361    .text.USBD_GetString  usbd_ctlreq.o
+    0x08006536   0x08006536   0x00000002   PAD
+    0x08006538   0x08006538   0x00000052   Code   RO         1247    .text.USBD_Get_USB_Status  usbd_conf.o
+    0x0800658a   0x0800658a   0x00000002   PAD
+    0x0800658c   0x0800658c   0x00000064   Code   RO         1290    .text.USBD_Init     usbd_core.o
+    0x080065f0   0x080065f0   0x0000003a   Code   RO         1261    .text.USBD_LL_ClearStallEP  usbd_conf.o
+    0x0800662a   0x0800662a   0x00000002   PAD
+    0x0800662c   0x0800662c   0x0000003a   Code   RO         1255    .text.USBD_LL_CloseEP  usbd_conf.o
+    0x08006666   0x08006666   0x00000002   PAD
+    0x08006668   0x08006668   0x00000162   Code   RO         1310    .text.USBD_LL_DataInStage  usbd_core.o
+    0x080067ca   0x080067ca   0x00000002   PAD
+    0x080067cc   0x080067cc   0x00000102   Code   RO         1308    .text.USBD_LL_DataOutStage  usbd_core.o
+    0x080068ce   0x080068ce   0x00000002   PAD
+    0x080068d0   0x080068d0   0x0000001c   Code   RO         1271    .text.USBD_LL_GetRxDataSize  usbd_conf.o
+    0x080068ec   0x080068ec   0x000000a0   Code   RO         1243    .text.USBD_LL_Init  usbd_conf.o
+    0x0800698c   0x0800698c   0x0000005a   Code   RO         1263    .text.USBD_LL_IsStallEP  usbd_conf.o
+    0x080069e6   0x080069e6   0x00000002   PAD
+    0x080069e8   0x080069e8   0x0000004a   Code   RO         1253    .text.USBD_LL_OpenEP  usbd_conf.o
+    0x08006a32   0x08006a32   0x00000002   PAD
+    0x08006a34   0x08006a34   0x00000046   Code   RO         1269    .text.USBD_LL_PrepareReceive  usbd_conf.o
+    0x08006a7a   0x08006a7a   0x00000002   PAD
+    0x08006a7c   0x08006a7c   0x00000074   Code   RO         1312    .text.USBD_LL_Reset  usbd_core.o
+    0x08006af0   0x08006af0   0x00000022   Code   RO         1318    .text.USBD_LL_Resume  usbd_core.o
+    0x08006b12   0x08006b12   0x00000002   PAD
+    0x08006b14   0x08006b14   0x00000032   Code   RO         1320    .text.USBD_LL_SOF   usbd_core.o
+    0x08006b46   0x08006b46   0x00000002   PAD
+    0x08006b48   0x08006b48   0x00000016   Code   RO         1314    .text.USBD_LL_SetSpeed  usbd_core.o
+    0x08006b5e   0x08006b5e   0x00000002   PAD
+    0x08006b60   0x08006b60   0x0000003a   Code   RO         1265    .text.USBD_LL_SetUSBAddress  usbd_conf.o
+    0x08006b9a   0x08006b9a   0x00000002   PAD
+    0x08006b9c   0x08006b9c   0x00000082   Code   RO         1306    .text.USBD_LL_SetupStage  usbd_core.o
+    0x08006c1e   0x08006c1e   0x00000002   PAD
+    0x08006c20   0x08006c20   0x0000003a   Code   RO         1259    .text.USBD_LL_StallEP  usbd_conf.o
+    0x08006c5a   0x08006c5a   0x00000002   PAD
+    0x08006c5c   0x08006c5c   0x00000032   Code   RO         1249    .text.USBD_LL_Start  usbd_conf.o
+    0x08006c8e   0x08006c8e   0x00000002   PAD
+    0x08006c90   0x08006c90   0x0000001c   Code   RO         1316    .text.USBD_LL_Suspend  usbd_core.o
+    0x08006cac   0x08006cac   0x00000046   Code   RO         1267    .text.USBD_LL_Transmit  usbd_conf.o
+    0x08006cf2   0x08006cf2   0x00000002   PAD
+    0x08006cf4   0x08006cf4   0x00000044   Code   RO         1359    .text.USBD_ParseSetupRequest  usbd_ctlreq.o
+    0x08006d38   0x08006d38   0x00000032   Code   RO         1294    .text.USBD_RegisterClass  usbd_core.o
+    0x08006d6a   0x08006d6a   0x00000002   PAD
+    0x08006d6c   0x08006d6c   0x0000000a   Code   RO         1300    .text.USBD_RunTestMode  usbd_core.o
+    0x08006d76   0x08006d76   0x00000002   PAD
+    0x08006d78   0x08006d78   0x0000008c   Code   RO         1341    .text.USBD_SetAddress  usbd_ctlreq.o
+    0x08006e04   0x08006e04   0x0000003e   Code   RO         1302    .text.USBD_SetClassConfig  usbd_core.o
+    0x08006e42   0x08006e42   0x00000002   PAD
+    0x08006e44   0x08006e44   0x00000138   Code   RO         1343    .text.USBD_SetConfig  usbd_ctlreq.o
+    0x08006f7c   0x08006f7c   0x00000026   Code   RO         1349    .text.USBD_SetFeature  usbd_ctlreq.o
+    0x08006fa2   0x08006fa2   0x00000002   PAD
+    0x08006fa4   0x08006fa4   0x00000012   Code   RO         1296    .text.USBD_Start    usbd_core.o
+    0x08006fb6   0x08006fb6   0x00000002   PAD
+    0x08006fb8   0x08006fb8   0x000000bc   Code   RO         1337    .text.USBD_StdDevReq  usbd_ctlreq.o
+    0x08007074   0x08007074   0x00000336   Code   RO         1357    .text.USBD_StdEPReq  usbd_ctlreq.o
+    0x080073aa   0x080073aa   0x00000002   PAD
+    0x080073ac   0x080073ac   0x00000098   Code   RO         1355    .text.USBD_StdItfReq  usbd_ctlreq.o
+    0x08007444   0x08007444   0x00000008   Code   RO         1277    .text.USBD_static_free  usbd_conf.o
+    0x0800744c   0x0800744c   0x00000010   Code   RO         1275    .text.USBD_static_malloc  usbd_conf.o
+    0x0800745c   0x0800745c   0x00000696   Code   RO          242    .text.USB_ActivateEndpoint  stm32f1xx_ll_usb.o
+    0x08007af2   0x08007af2   0x00000002   PAD
+    0x08007af4   0x08007af4   0x00000020   Code   RO          228    .text.USB_CoreInit  stm32f1xx_ll_usb.o
+    0x08007b14   0x08007b14   0x00000360   Code   RO          244    .text.USB_DeactivateEndpoint  stm32f1xx_ll_usb.o
+    0x08007e74   0x08007e74   0x0000000a   Code   RO          260    .text.USB_DevConnect  stm32f1xx_ll_usb.o
+    0x08007e7e   0x08007e7e   0x00000002   PAD
+    0x08007e80   0x08007e80   0x0000000a   Code   RO          262    .text.USB_DevDisconnect  stm32f1xx_ll_usb.o
+    0x08007e8a   0x08007e8a   0x00000002   PAD
+    0x08007e8c   0x08007e8c   0x0000003a   Code   RO          236    .text.USB_DevInit   stm32f1xx_ll_usb.o
+    0x08007ec6   0x08007ec6   0x00000002   PAD
+    0x08007ec8   0x08007ec8   0x0000001e   Code   RO          232    .text.USB_DisableGlobalInt  stm32f1xx_ll_usb.o
+    0x08007ee6   0x08007ee6   0x00000002   PAD
+    0x08007ee8   0x08007ee8   0x0000000c   Code   RO          276    .text.USB_EP0_OutStart  stm32f1xx_ll_usb.o
+    0x08007ef4   0x08007ef4   0x00000148   Code   RO          252    .text.USB_EPClearStall  stm32f1xx_ll_usb.o
+    0x0800803c   0x0800803c   0x00000088   Code   RO          250    .text.USB_EPSetStall  stm32f1xx_ll_usb.o
+    0x080080c4   0x080080c4   0x00000e16   Code   RO          246    .text.USB_EPStartXfer  stm32f1xx_ll_usb.o
+    0x08008eda   0x08008eda   0x00000002   PAD
+    0x08008edc   0x08008edc   0x0000001e   Code   RO          230    .text.USB_EnableGlobalInt  stm32f1xx_ll_usb.o
+    0x08008efa   0x08008efa   0x00000002   PAD
+    0x08008efc   0x08008efc   0x00000010   Code   RO           89    .text.USB_LP_CAN1_RX0_IRQHandler  stm32f1xx_it.o
+    0x08008f0c   0x08008f0c   0x00000012   Code   RO          264    .text.USB_ReadInterrupts  stm32f1xx_ll_usb.o
+    0x08008f1e   0x08008f1e   0x00000002   PAD
+    0x08008f20   0x08008f20   0x0000008c   Code   RO          282    .text.USB_ReadPMA   stm32f1xx_ll_usb.o
+    0x08008fac   0x08008fac   0x0000000e   Code   RO          234    .text.USB_SetCurrentMode  stm32f1xx_ll_usb.o
     0x08008fba   0x08008fba   0x00000002   PAD
-    0x08008fbc   0x08008fbc   0x00000004   Code   RO           79    .text.UsageFault_Handler  stm32f1xx_it.o
-    0x08008fc0   0x08008fc0   0x00000030   Code   RO          477    .text.__NVIC_EnableIRQ  stm32f1xx_hal_cortex.o
-    0x08008ff0   0x08008ff0   0x00000010   Code   RO          469    .text.__NVIC_GetPriorityGrouping  stm32f1xx_hal_cortex.o
-    0x08009000   0x08009000   0x00000042   Code   RO          471    .text.__NVIC_SetPriority  stm32f1xx_hal_cortex.o
-    0x08009042   0x08009042   0x00000002   PAD
-    0x08009044   0x08009044   0x0000003c   Code   RO          465    .text.__NVIC_SetPriorityGrouping  stm32f1xx_hal_cortex.o
-    0x08009080   0x08009080   0x0000011c   Code   RO           38    .text.main          main.o
-    0x0800919c   0x0800919c   0x00000010   Data   RO         1143    .rodata.AHBPrescTable  system_stm32f1xx.o
-    0x080091ac   0x080091ac   0x00000008   Data   RO         1144    .rodata.APBPrescTable  system_stm32f1xx.o
-    0x080091b4   0x080091b4   0x00000100   Data   RO           27    .rodata.CRC08_Table  crcs.o
-    0x080092b4   0x080092b4   0x00000010   Data   RO          383    .rodata.HAL_RCC_GetSysClockFreq.aPLLMULFactorTable  stm32f1xx_hal_rcc.o
-    0x080092c4   0x080092c4   0x00000002   Data   RO          384    .rodata.HAL_RCC_GetSysClockFreq.aPredivFactorTable  stm32f1xx_hal_rcc.o
-    0x080092c6   0x080092c6   0x00000042   Data   RO         1183    .rodata.str1.1      usbd_desc.o
-    0x08009308   0x08009308   0x00000020   Data   RO         1611    Region$$Table       anon$$obj.o
+    0x08008fbc   0x08008fbc   0x00000020   Code   RO          258    .text.USB_SetDevAddress  stm32f1xx_ll_usb.o
+    0x08008fdc   0x08008fdc   0x00000082   Code   RO          248    .text.USB_WritePMA  stm32f1xx_ll_usb.o
+    0x0800905e   0x0800905e   0x00000002   PAD
+    0x08009060   0x08009060   0x00000004   Code   RO           77    .text.UsageFault_Handler  stm32f1xx_it.o
+    0x08009064   0x08009064   0x00000030   Code   RO          475    .text.__NVIC_EnableIRQ  stm32f1xx_hal_cortex.o
+    0x08009094   0x08009094   0x00000010   Code   RO          467    .text.__NVIC_GetPriorityGrouping  stm32f1xx_hal_cortex.o
+    0x080090a4   0x080090a4   0x00000042   Code   RO          469    .text.__NVIC_SetPriority  stm32f1xx_hal_cortex.o
+    0x080090e6   0x080090e6   0x00000002   PAD
+    0x080090e8   0x080090e8   0x0000003c   Code   RO          463    .text.__NVIC_SetPriorityGrouping  stm32f1xx_hal_cortex.o
+    0x08009124   0x08009124   0x00000150   Code   RO           38    .text.main          main.o
+    0x08009274   0x08009274   0x00000010   Data   RO         1141    .rodata.AHBPrescTable  system_stm32f1xx.o
+    0x08009284   0x08009284   0x00000008   Data   RO         1142    .rodata.APBPrescTable  system_stm32f1xx.o
+    0x0800928c   0x0800928c   0x00000100   Data   RO           27    .rodata.CRC08_Table  crcs.o
+    0x0800938c   0x0800938c   0x00000010   Data   RO          381    .rodata.HAL_RCC_GetSysClockFreq.aPLLMULFactorTable  stm32f1xx_hal_rcc.o
+    0x0800939c   0x0800939c   0x00000002   Data   RO          382    .rodata.HAL_RCC_GetSysClockFreq.aPredivFactorTable  stm32f1xx_hal_rcc.o
+    0x0800939e   0x0800939e   0x00000042   Data   RO         1181    .rodata.str1.1      usbd_desc.o
+    0x080093e0   0x080093e0   0x00000020   Data   RO         1609    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08009328, Size: 0x00001ac8, Max: 0x00005000, ABSOLUTE, COMPRESSED[0x000000c0])
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08009400, Size: 0x00001ac8, Max: 0x00005000, ABSOLUTE, COMPRESSED[0x000000c0])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   COMPRESSED   0x0000001c   Data   RW         1179    .data.FS_Desc       usbd_desc.o
-    0x2000001c   COMPRESSED   0x00000004   Data   RW         1142    .data.SystemCoreClock  system_stm32f1xx.o
-    0x20000020   COMPRESSED   0x00000038   Data   RW         1426    .data.USBD_CDC      usbd_cdc.o
-    0x20000058   COMPRESSED   0x00000043   Data   RW         1428    .data.USBD_CDC_CfgFSDesc  usbd_cdc.o
+    0x20000000   COMPRESSED   0x0000001c   Data   RW         1177    .data.FS_Desc       usbd_desc.o
+    0x2000001c   COMPRESSED   0x00000004   Data   RW         1140    .data.SystemCoreClock  system_stm32f1xx.o
+    0x20000020   COMPRESSED   0x00000038   Data   RW         1424    .data.USBD_CDC      usbd_cdc.o
+    0x20000058   COMPRESSED   0x00000043   Data   RW         1426    .data.USBD_CDC_CfgFSDesc  usbd_cdc.o
     0x2000009b   COMPRESSED   0x00000001   PAD
-    0x2000009c   COMPRESSED   0x00000043   Data   RW         1427    .data.USBD_CDC_CfgHSDesc  usbd_cdc.o
+    0x2000009c   COMPRESSED   0x00000043   Data   RW         1425    .data.USBD_CDC_CfgHSDesc  usbd_cdc.o
     0x200000df   COMPRESSED   0x00000001   PAD
-    0x200000e0   COMPRESSED   0x0000000a   Data   RW         1430    .data.USBD_CDC_DeviceQualifierDesc  usbd_cdc.o
+    0x200000e0   COMPRESSED   0x0000000a   Data   RW         1428    .data.USBD_CDC_DeviceQualifierDesc  usbd_cdc.o
     0x200000ea   COMPRESSED   0x00000002   PAD
-    0x200000ec   COMPRESSED   0x00000043   Data   RW         1429    .data.USBD_CDC_OtherSpeedCfgDesc  usbd_cdc.o
+    0x200000ec   COMPRESSED   0x00000043   Data   RW         1427    .data.USBD_CDC_OtherSpeedCfgDesc  usbd_cdc.o
     0x2000012f   COMPRESSED   0x00000001   PAD
-    0x20000130   COMPRESSED   0x00000012   Data   RW         1180    .data.USBD_FS_DeviceDesc  usbd_desc.o
+    0x20000130   COMPRESSED   0x00000012   Data   RW         1178    .data.USBD_FS_DeviceDesc  usbd_desc.o
     0x20000142   COMPRESSED   0x00000002   PAD
-    0x20000144   COMPRESSED   0x00000010   Data   RW         1204    .data.USBD_Interface_fops_FS  usbd_cdc_if.o
-    0x20000154   COMPRESSED   0x00000004   Data   RW         1181    .data.USBD_LangIDDesc  usbd_desc.o
-    0x20000158   COMPRESSED   0x0000001a   Data   RW         1182    .data.USBD_StringSerial  usbd_desc.o
-    0x20000172   COMPRESSED   0x00000001   Data   RW          344    .data.uwTickFreq    stm32f1xx_hal.o
+    0x20000144   COMPRESSED   0x00000010   Data   RW         1205    .data.USBD_Interface_fops_FS  usbd_cdc_if.o
+    0x20000154   COMPRESSED   0x00000004   Data   RW         1179    .data.USBD_LangIDDesc  usbd_desc.o
+    0x20000158   COMPRESSED   0x0000001a   Data   RW         1180    .data.USBD_StringSerial  usbd_desc.o
+    0x20000172   COMPRESSED   0x00000001   Data   RW          342    .data.uwTickFreq    stm32f1xx_hal.o
     0x20000173   COMPRESSED   0x00000001   PAD
-    0x20000174   COMPRESSED   0x00000004   Data   RW          343    .data.uwTickPrio    stm32f1xx_hal.o
-    0x20000178        -       0x00000060   Zero   RW         1476    .bss                c_w.l(libspace.o)
-    0x200001d8        -       0x00000001   Zero   RW           56    .bss.CDC_RX_buf_len  main.o
-    0x200001d9        -       0x00000001   Zero   RW         1367    .bss.USBD_SetConfig.cfgidx  usbd_ctlreq.o
-    0x200001da   COMPRESSED   0x00000002   PAD
-    0x200001dc        -       0x00000200   Zero   RW         1184    .bss.USBD_StrDesc   usbd_desc.o
-    0x200003dc        -       0x00000220   Zero   RW         1284    .bss.USBD_static_malloc.mem  usbd_conf.o
-    0x200005fc        -       0x00000400   Zero   RW         1209    .bss.UserRxBufferFS  usbd_cdc_if.o
-    0x200009fc        -       0x00000400   Zero   RW         1211    .bss.UserTxBufferFS  usbd_cdc_if.o
-    0x20000dfc        -       0x000002c4   Zero   RW         1154    .bss.hUsbDeviceFS   usb_device.o
-    0x200010c0        -       0x00000044   Zero   RW           61    .bss.hdma_usart1_rx  main.o
-    0x20001104        -       0x000002d8   Zero   RW         1283    .bss.hpcd_USB_FS    usbd_conf.o
-    0x200013dc        -       0x00000048   Zero   RW           58    .bss.htim2          main.o
-    0x20001424        -       0x00000048   Zero   RW           59    .bss.huart1         main.o
+    0x20000174   COMPRESSED   0x00000004   Data   RW          341    .data.uwTickPrio    stm32f1xx_hal.o
+    0x20000178        -       0x00000060   Zero   RW         1474    .bss                c_w.l(libspace.o)
+    0x200001d8        -       0x00000001   Zero   RW         1365    .bss.USBD_SetConfig.cfgidx  usbd_ctlreq.o
+    0x200001d9   COMPRESSED   0x00000003   PAD
+    0x200001dc        -       0x00000200   Zero   RW         1182    .bss.USBD_StrDesc   usbd_desc.o
+    0x200003dc        -       0x00000220   Zero   RW         1282    .bss.USBD_static_malloc.mem  usbd_conf.o
+    0x200005fc        -       0x00000400   Zero   RW         1208    .bss.UserRxBufferFS  usbd_cdc_if.o
+    0x200009fc        -       0x00000400   Zero   RW         1209    .bss.UserTxBufferFS  usbd_cdc_if.o
+    0x20000dfc        -       0x000002c4   Zero   RW         1152    .bss.hUsbDeviceFS   usb_device.o
+    0x200010c0        -       0x00000044   Zero   RW           60    .bss.hdma_usart1_rx  main.o
+    0x20001104        -       0x000002d8   Zero   RW         1281    .bss.hpcd_USB_FS    usbd_conf.o
+    0x200013dc        -       0x00000048   Zero   RW           57    .bss.htim2          main.o
+    0x20001424        -       0x00000048   Zero   RW           58    .bss.huart1         main.o
     0x2000146c        -       0x00000001   Zero   RW           55    .bss.rx_done        main.o
-    0x2000146d        -       0x00000001   Zero   RW           57    .bss.servo_angle    main.o
-    0x2000146e        -       0x00000003   Zero   RW           60    .bss.usart_rx_buf   main.o
+    0x2000146d        -       0x00000001   Zero   RW           56    .bss.servo_angle    main.o
+    0x2000146e        -       0x00000003   Zero   RW           59    .bss.usart_rx_buf   main.o
     0x20001471   COMPRESSED   0x00000003   PAD
-    0x20001474        -       0x00000004   Zero   RW         1210    .bss.usb_error_count  usbd_cdc_if.o
-    0x20001478        -       0x00000040   Zero   RW         1208    .bss.usb_rx_copy    usbd_cdc_if.o
-    0x200014b8        -       0x00000004   Zero   RW         1206    .bss.usb_rx_len     usbd_cdc_if.o
-    0x200014bc        -       0x00000004   Zero   RW         1205    .bss.usb_rx_pending  usbd_cdc_if.o
-    0x200014c0        -       0x00000004   Zero   RW          345    .bss.uwTick         stm32f1xx_hal.o
+    0x20001474        -       0x00000004   Zero   RW         1204    .bss.usb_error_count  usbd_cdc_if.o
+    0x20001478        -       0x00000040   Zero   RW         1207    .bss.usb_rx_copy    usbd_cdc_if.o
+    0x200014b8        -       0x00000004   Zero   RW         1203    .bss.usb_rx_len     usbd_cdc_if.o
+    0x200014bc        -       0x00000004   Zero   RW         1202    .bss.usb_rx_pending  usbd_cdc_if.o
+    0x200014c0        -       0x00000004   Zero   RW          343    .bss.uwTick         stm32f1xx_hal.o
     0x200014c4   COMPRESSED   0x00000004   PAD
     0x200014c8        -       0x00000200   Zero   RW            2    HEAP                startup_stm32f103xb.o
     0x200016c8        -       0x00000400   Zero   RW            1    STACK               startup_stm32f103xb.o
@@ -3696,13 +3698,13 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       128          0        256          0          0       2444   crcs.o
-       956          0          0          0        218       9103   main.o
+        62          0        256          0          0       2444   crcs.o
+      1152          0          0          0        217       9563   main.o
         64         26        236          0       1536        840   startup_stm32f103xb.o
        188          0          0          5          4       5620   stm32f1xx_hal.o
        482          0          0          0          0       7606   stm32f1xx_hal_cortex.o
       1510          0          0          0          0       6359   stm32f1xx_hal_dma.o
-       798          0          0          0          0       4284   stm32f1xx_hal_gpio.o
+       882          0          0          0          0       4284   stm32f1xx_hal_gpio.o
        482          0          0          0          0       7547   stm32f1xx_hal_msp.o
       6428          0          0          0          0      14083   stm32f1xx_hal_pcd.o
        122          0          0          0          0       4113   stm32f1xx_hal_pcd_ex.o
@@ -3716,7 +3718,7 @@ Image component sizes
          2          0         24          4          0       1627   system_stm32f1xx.o
        118          0          0          0        708       2902   usb_device.o
       1426          0          0        267          0       9234   usbd_cdc.o
-       436         36          0         16       2124       3344   usbd_cdc_if.o
+       436         36          0         16       2124       3329   usbd_cdc_if.o
       1228          4          0          0       1272      12561   usbd_conf.o
       1262          0          0          0          0       6654   usbd_core.o
       2912         30          0          0          1       7571   usbd_ctlreq.o
@@ -3724,9 +3726,9 @@ Image component sizes
        256          0          0          0          0       3956   usbd_ioreq.o
 
     ----------------------------------------------------------------------
-     36336        114        632        376       6384     208175   Object Totals
+     36552        114        632        376       6384     208620   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-       226          0          0          8          9          0   (incl. Padding)
+       228          0          0          8         10          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -3776,15 +3778,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     37040        130        632        376       6480     208311   Grand Totals
-     37040        130        632        192       6480     208311   ELF Image Totals (compressed)
-     37040        130        632        192          0          0   ROM Totals
+     37256        130        632        376       6480     208756   Grand Totals
+     37256        130        632        192       6480     208756   ELF Image Totals (compressed)
+     37256        130        632        192          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                37672 (  36.79kB)
+    Total RO  Size (Code + RO Data)                37888 (  37.00kB)
     Total RW  Size (RW Data + ZI Data)              6856 (   6.70kB)
-    Total ROM Size (Code + RO Data + RW Data)      37864 (  36.98kB)
+    Total ROM Size (Code + RO Data + RW Data)      38080 (  37.19kB)
 
 ==============================================================================
 

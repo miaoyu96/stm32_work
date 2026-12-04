@@ -19,8 +19,8 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "usb_device.h"
-#include "CRCs.h"
 #include "usbd_cdc_if.h"
+#include "CRCs.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -49,20 +49,13 @@ DMA_HandleTypeDef hdma_usart1_rx;
 
 /* USER CODE BEGIN PV */
 uint8_t usart_rx_buf[3];//串口接收缓冲区
-uint8_t USB_RX_buf[3];//USB接收缓冲区
 uint8_t tx_done = 0;//TX 标志位
 uint8_t rx_done = 0;//RX 标志位
-uint8_t CDC_RX_buf_len = 0;//USB接收数据长度
 uint8_t servo_angle = 0;//舵机角度
 
-uint16_t Angle_to_CCR(uint8_t angle)
-{
-  if(angle > 180)
-  {
-    angle = 180;
-  }
-  return 500 + (uint16_t)angle * 2000/180 ;
-}
+extern uint8_t usb_rx_copy[64];
+extern uint32_t usb_rx_pending;
+extern uint32_t usb_rx_len;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -72,7 +65,15 @@ static void MX_DMA_Init(void);
 static void MX_TIM2_Init(void);
 static void MX_USART1_UART_Init(void);
 /* USER CODE BEGIN PFP */
-extern uint8_t usb_rx_copy[64];
+uint16_t Angle_to_CCR(uint8_t angle)
+{
+  if(angle > 180)
+  {
+    angle = 180;
+  }
+  return 500 + (uint16_t)angle * 2000/180 ;
+}
+
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -123,21 +124,28 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    
-   if(CDC_RX_buf_len == 3)
+  if(usb_rx_pending == 1U)
+  {
+    HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
+    if(usb_rx_len == 3)
    {
+
     if(usb_rx_copy[0] == 0xA5)
     {
+      uint8_t calc = CRC08_Calculate(usb_rx_copy, 2);
 
-      if(CRC08_Verify(usb_rx_copy, 3))
+      if(calc == usb_rx_copy[2])
       {
         servo_angle = usb_rx_copy[1];
         __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, Angle_to_CCR(servo_angle));
         CDC_Transmit_FS(&servo_angle, 1);
       }
+
     }
-    CDC_RX_buf_len = 0;
+    usb_rx_pending = 0U;
    }
+  }
+   
 
 
     if(rx_done == 1)
@@ -145,7 +153,7 @@ int main(void)
     rx_done = 0;
     servo_angle = usart_rx_buf[1];
     __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, Angle_to_CCR(servo_angle));
-    HAL_UART_Transmit(&huart1 , &servo_angle, 1, 100);
+    HAL_UART_Transmit(&huart1 , &servo_angle, 1, 1000);
    }
     /* USER CODE END WHILE */
 
@@ -315,13 +323,25 @@ static void MX_DMA_Init(void)
   */
 static void MX_GPIO_Init(void)
 {
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
   /* USER CODE BEGIN MX_GPIO_Init_1 */
 
   /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
+  __HAL_RCC_GPIOC_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
+
+  /*Configure GPIO pin : PC13 */
+  GPIO_InitStruct.Pin = GPIO_PIN_13;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
@@ -333,14 +353,14 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
   if(huart->Instance == USART1)
   { 
-    // if(usart_rx_buf[0] == 0xA5)
-    // {
-    //   if(CRC08_Verify(usart_rx_buf, 3))
-    //   {
-    //     rx_done = 1;
-    //   }
-    // }
-    rx_done = 1;
+    if(usart_rx_buf[0] == 0xA5)
+    {
+      uint8_t calc = CRC08_Calculate(usart_rx_buf, 2);
+      if(calc == usart_rx_buf[2])
+      {
+        rx_done = 1;
+      }
+    }
       HAL_UART_Receive_DMA(&huart1, usart_rx_buf, sizeof(usart_rx_buf));//重启接收
 
   }
