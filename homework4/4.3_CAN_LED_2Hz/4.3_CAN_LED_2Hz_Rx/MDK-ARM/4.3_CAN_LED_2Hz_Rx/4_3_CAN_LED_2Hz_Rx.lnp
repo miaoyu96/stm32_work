@@ -1,0 +1,22 @@
+--cpu Cortex-M3
+"4.3_can_led_2hz_rx\startup_stm32f103xb.o"
+"4.3_can_led_2hz_rx\main.o"
+"4.3_can_led_2hz_rx\stm32f1xx_it.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal_msp.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal_gpio_ex.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal_can.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal_rcc.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal_rcc_ex.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal_gpio.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal_dma.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal_cortex.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal_pwr.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal_flash.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal_flash_ex.o"
+"4.3_can_led_2hz_rx\stm32f1xx_hal_exti.o"
+"4.3_can_led_2hz_rx\system_stm32f1xx.o"
+--strict --scatter "4.3_CAN_LED_2Hz_Rx\4_3_CAN_LED_2Hz_Rx.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "4_3_CAN_LED_2Hz_Rx.map" -o 4.3_CAN_LED_2Hz_Rx\4_3_CAN_LED_2Hz_Rx.axf
